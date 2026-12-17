@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hatched by Jihyun</title>
+<title>메인 페이지 코드 시안</title>
 <meta name="claude:search" content="김지현 포트폴리오 메인 한 페이지 코드 시안: 첫 화면 큰 알이 떨어져 헤더에서 토끼가 부화하고 툴 라벨이 튀어나옴, 글자를 밟고 뛰는 토끼, Selected Works 목차·목업 호버 미리보기와 토끼들, ABOUT 궤도 호버와 빼꼼 토끼. 메뉴바 텍스트 스크램블, 스크롤 배경색 전환.">
 <!-- 폰트: 큰 영문 Lusitana / 메뉴·캡션 Pretendard / 툴 라벨 IBM Plex Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,14 +19,15 @@
 
 <!-- ===== 공통 메뉴바 (피그마 위치 그대로, Pretendard + 텍스트 스크램블) ===== -->
 <nav class="site-nav" aria-label="메뉴">
-  <a class="logo" href="#intro" style="left:89px;top:7px">Hatched by Jihyun</a>
-  <a href="#" style="left:277px;top:13px">Sketch</a>
-  <a href="#about" style="left:349px;top:12px">About</a>
-  <a href="#works" style="left:414px;top:12px">Medongaule Garden</a>
-  <a href="#works" style="left:567px;top:12px">ZARA Timeless</a>
-  <a href="#works" style="left:688px;top:12px">H&amp;M Home</a>
-  <a href="#works" style="left:774px;top:12px">Dewytree</a>
-  <a href="#works" style="left:861px;top:12px">Innisfree</a>
+  <a class="home" href="#intro" aria-label="처음으로"><i></i></a>
+  <a class="logo" href="#intro" style="left:46px;top:7px">Hatched by Jihyun</a>
+  <a href="#" style="left:234px;top:12px">Sketch</a>
+  <a href="#about" style="left:300px;top:12px">About</a>
+  <a href="detail/medongaule.html" style="left:362px;top:12px">Medongaule Garden</a>
+  <a href="detail/zara.html" style="left:500px;top:12px">ZARA Timeless</a>
+  <a href="detail/hm.html" style="left:607px;top:12px">H&amp;M Home</a>
+  <a href="detail/dewytree.html" style="left:697px;top:12px">Dewytree</a>
+  <a href="detail/innisfree.html" style="left:778px;top:12px">Innisfree</a>
   <a class="contact" href="#about" style="left:1818px;top:11px">Contact</a>
 </nav>
 
@@ -48,24 +49,48 @@
 </section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="pores" patternUnits="userSpaceOnUse" width="61" height="53" patternTransform="rotate(17)"><g fill="#81171C"><circle cx="19.8" cy="8.0" r="1.02"/><circle cx="4.4" cy="28.4" r="0.84"/><circle cx="3.5" cy="26.9" r="0.62"/><circle cx="26.5" cy="3.7" r="0.66"/><circle cx="25.9" cy="43.8" r="0.68"/><circle cx="13.6" cy="33.3" r="1.22"/></g></pattern></defs></svg>
 
-<!-- ===== 2. header_01 글자 밟는 토끼 (회색) ===== -->
-<section class="sec" id="header01" data-bg="gray" aria-label="소개 문장">
+<!-- ===== 2. ABOUT (회색, 아래 버건디 띠) — 2026-12-17 지현: 첫 화면 다음으로 옮김 ===== -->
+<section class="sec" id="about" data-bg="gray" aria-label="About">
+<div class="ab-wrap"><div class="ab-st">
+
+<svg viewBox="0 0 1920 900"><defs><clipPath id="ab-cp"><rect width="1920" height="661"/></clipPath></defs>
+<g clip-path="url(#ab-cp)"><ellipse class="e" id="ab-el" cx="960" cy="677.5" rx="392" ry="535.5" style="--d:-1"/><ellipse class="e" id="ab-ef" cx="660.5" cy="671" rx="299.5" ry="420" style="--d:1"/><ellipse class="e" id="ab-es" cx="1259.5" cy="671" rx="299.5" ry="420" style="--d:-1"/><ellipse class="e" id="ab-eg" cx="367.5" cy="671" rx="200.5" ry="280" style="--d:1"/><ellipse class="e" id="ab-en" cx="1552.5" cy="671" rx="200.5" ry="280" style="--d:-1"/></g>
+<g clip-path="url(#ab-cp)"><path class="fill" id="ab-fl" d="M 568.0 677.5 A 392 535.5 0 0 1 1352.0 677.5"/><path class="fill" id="ab-ff" d="M 361.0 671 A 299.5 420 0 0 1 960.0 671"/><path class="fill" id="ab-fs" d="M 960.0 671 A 299.5 420 0 0 1 1559.0 671"/><path class="fill" id="ab-fg" d="M 167.0 671 A 200.5 280 0 0 1 568.0 671"/><path class="fill" id="ab-fn" d="M 1352.0 671 A 200.5 280 0 0 1 1753.0 671"/></g>
+<path class="v" transform="translate(170 466)" d="M 0 197 C 73 150.36 278.39 0 789.75 0 C 1301.11 0 1511 151.48 1585 197"/>
+<circle class="dt" id="ab-dl" cx="960" cy="142" r="5.5"/><circle class="hit" data-k="l" cx="960" cy="142" r="18"/><circle class="dt" id="ab-df" cx="716.08" cy="258.3" r="5.5"/><circle class="hit" data-k="f" cx="716.08" cy="258.3" r="18"/><circle class="dt" id="ab-ds" cx="1203.92" cy="258.3" r="5.5"/><circle class="hit" data-k="s" cx="1203.92" cy="258.3" r="18"/><circle class="dt" id="ab-dg" cx="429.01" cy="404.5" r="5.5"/><circle class="hit" data-k="g" cx="429.01" cy="404.5" r="18"/><circle class="dt" id="ab-dn" cx="1490.99" cy="404.5" r="5.5"/><circle class="hit" data-k="n" cx="1490.99" cy="404.5" r="18"/></svg>
+<div class="ab-band"></div>
+<div class="ab-egg"><img src="img/about/egg.jpg" alt="첫 화면 알"></div>
+<img class="ab ab-rbB" alt="">
+<div class="ab-box"><div class="ab-ph">사진 자리</div><img data-p="g" src="img/about/photo_exhibition.jpg" alt="졸업전시"><img data-p="g" src="img/about/photo_graduation.jpg" alt="졸업식"><img data-p="f" src="img/about/photo_vmd_window.jpg" alt="VMD 쇼윈도"><img data-p="f" src="img/about/photo_vmd_glory.jpg" alt="VMD 매장"><img data-p="ns" src="img/about/photo_nest_white.jpg" alt="하얀 식탁"><img data-p="ns" src="img/about/photo_nest_xmas.jpg" alt="크리스마스 식탁"><img data-p="l" src="img/about/photo_leap_rabbits.jpg" alt="토끼 그림"></div>
+<img class="ab ab-rbP" alt="">
+<div class="z" data-k="l" style="left:956px;top:108px;width:66px;height:26px"></div><div class="z" data-k="f" style="left:649px;top:221px;width:72px;height:26px"></div><div class="z" data-k="s" style="left:1198px;top:221px;width:74px;height:26px"></div><div class="z" data-k="g" style="left:349px;top:367px;width:85px;height:26px"></div><div class="z" data-k="n" style="left:1486px;top:367px;width:61px;height:26px"></div><div class="z bz" data-k="l" style="left:960px;top:696px;width:208px;height:100px"></div><div class="z bz" data-k="g" style="left:1196px;top:696px;width:200px;height:100px"></div><div class="z bz" data-k="f" style="left:1405px;top:696px;width:215px;height:100px"></div><div class="z bz" data-k="n" style="left:1631px;top:696px;width:208px;height:100px"></div>
+
+</div></div>
+</section>
+
+<!-- ABOUT 아래 버건디 띠가 이어지는 구간(2026-12-17 지현 "버건디를 연장해") -->
+<div class="sec" id="ab-after" data-bg="burgundy" data-bg-from="1.0" data-bg-to="0.98" aria-hidden="true"></div>
+
+<!-- ===== 3. header_01 글자 밟는 토끼 (회색) ===== -->
+<section class="sec" id="header01" data-bg="gray" data-bg-from="0.5" data-bg-to="0" aria-label="소개 문장">
   <div class="h01-wrap"><div class="h01-stage">
     <span class="h01-sig">PORTFOLIO BY KIM JIHYUN, 2026</span>
     <div class="h01-sh"></div><img class="h01-r" alt="">
   </div></div>
 </section>
 
-<!-- ===== 3. Selected Works (버건디) ===== -->
+<!-- ===== 4. Selected Works (버건디, 끝) ===== -->
 <section class="sec" id="works" data-bg="burgundy" aria-label="Selected Works">
 <div id="sw-wrap"><div id="sw-st">
+
+<h2 id="sw-title" aria-label="Selected Works"><span class="w"><span>SELECTED</span></span> <span class="w"><span>WORKS</span></span></h2>
 
 <img id="sw-gr" alt="" style="z-index:7;position:absolute;left:1702.75px;top:2746px;width:103.5px;height:199px;pointer-events:none">
 <div id="sw-idx">
 <p class="lead">I start with the people who will use it, then plan, then design.
-Five projects from six months of study :  a garden website, an event page,
-                                            a motion piece,
-                                            a set of banners and a team film.</p>
+<span class="k">Five projects from six months of study :  </span><span class="r">a garden website, an event page,
+a motion piece,
+a set of banners and a team film.</span></p>
 <div class="est">©EST 2026</div>
 <ol>
 <li data-w="0" style="top:137px"><span class="t">Medongaule Garden</span><span class="c">WEB REDESIGN</span></li>
@@ -84,26 +109,10 @@ Five projects from six months of study :  a garden website, an event page,
 </div></div>
 </section>
 
-<!-- ===== 4. ABOUT + 끝(회색, 아래 버건디 띠) ===== -->
-<section class="sec" id="about" data-bg="gray" aria-label="About">
-<div class="ab-wrap"><div class="ab-st">
-
-<svg viewBox="0 0 1920 900"><defs><clipPath id="ab-cp"><rect width="1920" height="661"/></clipPath></defs>
-<g clip-path="url(#ab-cp)"><ellipse class="e" id="ab-el" cx="960" cy="671" rx="392" ry="535.5" style="--d:-1"/><ellipse class="e" id="ab-ef" cx="660.5" cy="671" rx="299.5" ry="420" style="--d:1"/><ellipse class="e" id="ab-es" cx="1259.5" cy="671" rx="299.5" ry="420" style="--d:-1"/><ellipse class="e" id="ab-eg" cx="367.5" cy="671" rx="200.5" ry="280" style="--d:1"/><ellipse class="e" id="ab-en" cx="1552.5" cy="671" rx="200.5" ry="280" style="--d:-1"/></g>
-<g clip-path="url(#ab-cp)"><path class="fill" id="ab-fl" d="M 568.0 671 A 392 535.5 0 0 1 1352.0 671"/><path class="fill" id="ab-ff" d="M 361.0 671 A 299.5 420 0 0 1 960.0 671"/><path class="fill" id="ab-fs" d="M 960.0 671 A 299.5 420 0 0 1 1559.0 671"/><path class="fill" id="ab-fg" d="M 167.0 671 A 200.5 280 0 0 1 568.0 671"/><path class="fill" id="ab-fn" d="M 1352.0 671 A 200.5 280 0 0 1 1753.0 671"/></g>
-<path class="v" transform="translate(170 466)" d="M 0 197 C 73 150.36 278.39 0 789.75 0 C 1301.11 0 1511 151.48 1585 197"/>
-<circle class="dt" id="ab-dl" cx="960" cy="143" r="5.5"/><circle class="hit" data-k="l" cx="960" cy="143" r="18"/><circle class="dt" id="ab-df" cx="716" cy="259" r="5.5"/><circle class="hit" data-k="f" cx="716" cy="259" r="18"/><circle class="dt" id="ab-ds" cx="1203" cy="259" r="5.5"/><circle class="hit" data-k="s" cx="1203" cy="259" r="18"/><circle class="dt" id="ab-dg" cx="429" cy="406" r="5.5"/><circle class="hit" data-k="g" cx="429" cy="406" r="18"/><circle class="dt" id="ab-dn" cx="1491" cy="406" r="5.5"/><circle class="hit" data-k="n" cx="1491" cy="406" r="18"/></svg>
-<div class="ab-egg"><img src="img/about/egg.jpg" alt="첫 화면 알"></div>
-<img class="ab ab-rbB" alt="">
-<div class="ab-box"><div class="ab-ph">사진 자리</div><img src="img/about/photo_exhibition.jpg" alt="졸업전시"><img src="img/about/photo_graduation.jpg" alt="졸업식"></div>
-<img class="ab ab-rbP" alt="">
-<div class="z" data-k="l" style="left:955px;top:111px;width:87px;height:26px"></div><div class="z" data-k="f" style="left:635px;top:223px;width:100px;height:26px"></div><div class="z" data-k="s" style="left:1198px;top:223px;width:98px;height:26px"></div><div class="z" data-k="g" style="left:338px;top:361px;width:112px;height:26px"></div><div class="z" data-k="n" style="left:1486px;top:361px;width:91px;height:26px"></div><div class="z" data-k="g" style="left:956px;top:696px;width:208px;height:100px"></div><div class="z" data-k="f" style="left:1181px;top:696px;width:208px;height:100px"></div><div class="z" data-k="n" style="left:1406px;top:696px;width:208px;height:100px"></div><div class="z" data-k="l" style="left:1631px;top:696px;width:208px;height:100px"></div>
-
-</div></div>
-</section>
-
 <script src="js/bg-scroll.js"></script>
+<script src="js/smooth-scroll.js"></script>
 <script src="js/nav-scramble.js"></script>
+<script src="js/home-rabbit.js"></script>
 <script src="sections/intro/intro-parts.js"></script>
 <script src="sections/intro/intro.js"></script>
 <script src="sections/header01/header01-data.js"></script>

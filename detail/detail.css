@@ -1,0 +1,11 @@
+/* 상세페이지 공통(2026-12-17 1차: 피그마 캡처 그림을 1920 기준 무대에 쌓고 화면 폭에 맞춰 축소) */
+html,body{background:#B6B6B6}
+.dt{position:relative;overflow:hidden}
+.dt-st{position:absolute;left:0;top:0;width:1920px;transform-origin:0 0}
+.dt-st img{position:absolute;left:0;display:block;width:1920px;user-select:none;-webkit-user-drag:none}
+.dt-mark{position:absolute;left:0;width:1px;height:1px}
+.site-nav a[aria-current]{text-decoration:underline;text-underline-offset:3px}
+/* 12-17 레퍼런스 효과: 글자 덮개(아래부터 드러남)·사진 점 막(픽셀 디졸브). 색은 지금 배경색 */
+.fx-t{position:absolute;background:var(--page-bg);transform-origin:50% 0;pointer-events:none;z-index:2}
+.fx-i{position:absolute;image-rendering:pixelated;pointer-events:none;z-index:2}
+@media (prefers-reduced-motion:reduce){.fx-t,.fx-i{display:none}}

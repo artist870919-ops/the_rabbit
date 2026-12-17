@@ -22,7 +22,9 @@ PARTS.eggs.forEach(p => {
   const d = document.createElement('div');
   d.className = 'e';
   Object.assign(d.style, {left: p.x + 'px', top: p.y + 'px', width: p.w + 'px', height: p.h + 'px'});
-  d.innerHTML = `<div class="shake">${p.svg}</div>`;
+  // 지현 12-17: 알 속 토끼도 알과 따로 아주 미묘하게(숨쉬기 + 알 흔들릴 때 반 박자 늦게 따라옴)
+  const sv = p.svg.replace(/(<svg[^>]*>)([\s\S]*?)(<path[^>]*stroke-width[^>]*>)/, '$1<g class="sway"><g class="bun">$2</g></g>$3');
+  d.innerHTML = `<div class="shake">${sv}</div>`;
   d.querySelector('svg').setAttribute('aria-hidden', 'true');
   frame.insertBefore(d, type);
   p.el = d;
@@ -241,7 +243,7 @@ function land() {
 stopHatch();
 
 // 알 착지 자리 = header_intro 부화 01의 껍데기(가로 183.4, 바닥 y863.6, 가운데 x959.7)
-const EW0 = 431, EH0 = 548, EX0 = 745, EY0 = 176;
+const EW0 = 400.3, EH0 = 509.3, EX0 = 760.35, EY0 = 195.35;   // 지현 12-17 알 크기 3번(92.9%)
 // header_intro 1(피그마 260:234)의 알 자리 x865 y151 = 갈라진 문장 사이(x864 y153, 189×240): 알이 이 틈을 지나감
 const EWK = 189, EHK = 240, EXK = 865, EYK = 151;
 // 부화 01 껍데기 곡선에 알 아래쪽을 정확히 겹치게 계산(가로 0.8415, 세로 0.910배 → 화면 185.0×254.7)
@@ -249,18 +251,26 @@ const EWK = 189, EHK = 240, EXK = 865, EYK = 151;
 const EW1 = 185.0 * RAB_K, EH1 = 254.7 * RAB_K, EX1 = rk(865.9, RAB_CX), EY1 = rk(610.3, RAB_BOTTOM);
 const SK = 0.74;   // 알이 문장 틈을 지나는 순간(스크롤 진행도)
 // 헤더 문장: 처음엔 붙어 있다가(원래 헤더) 알이 내려오면 피그마 header_intro 자리로 갈라짐
-const SL = [   // 피그마 header_intro 1(260:234) 갈라진 자리
-  {n:'s1', x:80,  y:141, dx:-117}, {n:'s2', x:1016, y:141, dx:49},    // I LEARNED OBJECTS | THEN DRESSED SPACES
-  {n:'s3', x:244, y:239, dx:-12},  {n:'s4', x:852,  y:239, dx:242},   // KEPT AN EGG | WARM AND QUIETLY
-  {n:'s5', x:395, y:334, dx:-116}, {n:'s7', x:990,  y:334, dx:75}];   // UNTIL IT HATCHED | ON SCREEN.
+const SL = [   // 피그마 header_intro 1(260:234) 갈라진 자리 · 2026-12-17 지현: header_01과 같은 대문자 59px(원래 66px의 0.894배)
+  {n:'s1', x:173.3, y:141, dx:-115.7}, {n:'s2', x:1010.1, y:141, dx:54.9},   // I LEARNED OBJECTS | THEN DRESSED SPACES
+  {n:'s3', x:319.9, y:239, dx:-25.0},  {n:'s4', x:863.5,  y:239, dx:230.5},  // KEPT AN EGG | WARM AND QUIETLY
+  {n:'s5', x:454.9, y:334, dx:-114.8}, {n:'s7', x:986.8,  y:334, dx:78.2}];  // UNTIL IT HATCHED | ON SCREEN.
+// 2026-12-17 지현 "피그마대로": 붙어 있을 땐 피그마 header_intro(2:12) 줄 높이 163/255/346, 갈라질 땐 header_intro 1(260:234) 141/239/334
+const CLOSED_DY = [163 - 141, 255 - 239, 346 - 334];
+const SENT_K = 59 / 66;   // 글자 그림(s1~s7.png)은 예전 66px 크기라 이만큼 줄여서 그림
 const sent = document.getElementById('sent');
 SL.forEach(o => { const im = new Image(); im.src = IMG + o.n + '.png'; im.alt = ''; im.className = 'sl';
   im.style.left = o.x + 'px'; im.style.top = o.y + 'px';
-  im.onload = () => { im.style.width = im.naturalWidth + 'px'; };
-  sent.appendChild(im); o.el = im; });
+  im.onload = () => { im.style.width = im.naturalWidth * SENT_K + 'px'; };
+  sent.appendChild(im); o.el = im; im.style.transform = `translateY(${CLOSED_DY[o.y < 200 ? 0 : o.y < 300 ? 1 : 2]}px)`; });
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = t => t * t * (3 - 2 * t);
-const OPEN_MS = 417, CLOSE_MS = 833;   // 지현: 1.2배 빠르게
+// 2026-12-17 지현 "좀 더 쫀득하게, 닫힐 때 속도 다르게": 떡을 당겼다 놓는 느낌.
+// 벌어질 땐 0.52초, 끝에서 살짝 더 벌어졌다(약 7%) 돌아옴. 닫힐 땐 더 빨리 0.46초에 '착' 붙으며 살짝 지나쳤다(약 8%) 제자리.
+// (이전: 벌어짐 0.42초·닫힘 0.83초, 둘 다 부드럽게 시작·끝)
+const OPEN_MS = 520, CLOSE_MS = 460;
+const backOut = k => t => { const c = t - 1; return 1 + (k + 1) * c * c * c + k * c * c; };   // 끝에서 살짝 넘쳤다 돌아옴
+const openE = backOut(1.4), closeE = t => 1 - Math.pow(1 - t, 4);   // 지현: 닫힐 땐 반동 없이 빠르게 붙고 부드럽게 멈춤
 const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // 부드럽게 시작·끝
 const openAt = [null, null, null]; const closeAt = [null, null, null]; let txRaf = 0;
 function textUpdate(s, top) {
@@ -269,7 +279,7 @@ function textUpdate(s, top) {
   else {
     // 줄마다 차례로 벌어짐(지현): 알 아랫부분이 그 줄 위 260px에 오면 그 줄이 벌어지기 시작
     [141, 239, 334].forEach((lt, i) => { if (openAt[i] === null && top + curH > lt - 260) openAt[i] = now; });
-    [232, 324, 402].forEach((lb, i) => { if (closeAt[i] === null && top > lb) closeAt[i] = now; if (top <= lb - 1 && s < 1) closeAt[i] = null; });
+    [202, 300, 395].forEach((lb, i) => { if (closeAt[i] === null && top > lb) closeAt[i] = now; if (top <= lb - 1 && s < 1) closeAt[i] = null; });
   }
   let busy = false;
   SL.forEach(o => {
@@ -277,12 +287,13 @@ function textUpdate(s, top) {
     const op = openAt[li] === null ? 0 : Math.min(1, (now - openAt[li]) / OPEN_MS);
     const cl = closeAt[li] === null ? 0 : Math.min(1, (now - closeAt[li]) / CLOSE_MS);
     if ((op > 0 && op < 1) || (cl > 0 && cl < 1)) busy = true;
-    o.el.style.transform = `translateX(${o.dx * eio(op) * (1 - eio(cl))}px)`;
+    const f = openE(op) * (1 - closeE(cl));   // 0 = 붙은 문장(피그마 header_intro 2:12 자리), 1 = 갈라진 자리(260:234)
+    o.el.style.transform = `translate(${o.dx * f}px,${CLOSED_DY[li] * (1 - f)}px)`;
   });
   cancelAnimationFrame(txRaf);
   if (busy) txRaf = requestAnimationFrame(() => textUpdate(curS, curTop));
 }
-let curS = 0, curTop = -999, curH = 548;
+let curS = 0, curTop = -999, curH = 509.3;
 let landed = false;
 function render(s) {
   p = s;
@@ -335,7 +346,10 @@ function crackFinish() {
 for (let n = 1; n <= NC; n++) { const im = new Image(); im.src = IMG + 'crack_' + n + '.png'; }
 // 알 떨림(3.4초마다, 40%부터)에 맞춰 떨림 한 번에 4번 '툭툭툭툭' 금이 길어짐 → 3번째 떨림에 완성
 // 화면에 실제로 그려지는 시간만 셈(requestAnimationFrame): 탭·미리보기가 안 보이는 동안엔 멈춰 있다가, 보이기 시작하면 0.6초 뒤 시작
-const CR_AT = [...Array(NC)].map((_, i) => 160 + Math.floor(i / 6) * 1600 + 40 + (i % 6) * 107);
+// 2026-12-17 지현 "알 깨지는 거 조금 더 빠르게": 떨림 2번(약 2.6초)에 나눠 자라던 금을 첫 떨림 한 번에 12번 '툭툭' 자라 완성(58ms 간격),
+// 시작 대기도 0.6→0.2초. 등장 시작부터 금 완성까지 약 4.4초 → 약 2.5초
+// → 지현 "너무 빠르다, 지금과 그 전의 중간": 첫 떨림에 9번, 둘째 떨림에 3번(80ms 간격), 시작 대기 0.3초. 등장부터 완성 약 3.7초
+const CR_AT = [...Array(NC)].map((_, i) => 160 + 40 + (i < 9 ? i * 80 : 1600 + (i - 9) * 80));
 let crEl = 0, crOn = false, crLast = 0, crStarted = false;
 function crTick(now) {
   if (!crOn) return;
@@ -350,10 +364,11 @@ function crTick(now) {
 }
 function playCrack() {
   crackT.forEach(clearTimeout); crackT.length = 0; setCrack(0);
-  crEl = -600; crLast = 0; crStarted = false;
+  crEl = -300; crLast = 0; crStarted = false;
   if (!crOn) { crOn = true; requestAnimationFrame(crTick); }
 }
-if (reduce) setCrack(NC); else playCrack();
+// 지현 12-17: 금은 첫 화면 등장(펜으로 그리기)이 끝날 무렵 시작(아래 startIntro)
+if (reduce) setCrack(NC);
 
 
 // 글자 숨구멍(지현, 아주 살짝): 글자 면 안에만 작은 버건디 점, 투명도 34%
@@ -370,10 +385,48 @@ document.querySelectorAll('#type svg').forEach((sv, i) => {
   u.after(r);
 });
 shOff = 5; paintPlate();   // 글자 그림자 5 (확정)
+// ===== 첫 화면 등장 효과: 지현 12-17 확정 3안 '펜으로 그리기' (로딩 시안 5UhvPK… 그대로, 비교 버튼만 뺌) =====
+// 글자 버건디 테두리를 펜으로 긋듯 그림 → 아이보리 면·숨구멍 채워짐 → 작은 알 테두리 → 속 토끼 스르륵 → 큰 알 떠오름 → 금(약 1.9초)
+// 글자 그림자는 면이 채워질 때 같이 스르륵 나타나고, 끝나면 그대로 유지(5)
+const startIntro = (() => {
+  const L = [...document.querySelectorAll('#type .l')];
+  const E = [...document.querySelectorAll('#intro .frame .e')];
+  const rowOf = el => { const y = parseFloat(el.style.top); return y < 250 ? 0 : y < 500 ? 1 : 2; };
+  L.forEach(l => { const w = document.createElement('div'); w.className = 'rv'; w.style.cssText = 'width:100%;height:100%';
+    w.appendChild(l.firstElementChild); l.appendChild(w); });
+  const EO = 'cubic-bezier(.2,.8,.2,1)';
+  const A = (el, kf, o) => el.animate(kf, Object.assign({fill: 'both'}, o));
+  function eggsDraw(t0, dur) {   // 작은 알: 테두리를 펜처럼 긋고 → 속 토끼가 스르륵
+    E.forEach((e, i) => {
+      const p = e.querySelector('path[stroke-width]'), g = e.querySelector('.sway');
+      if (!p || !g) return;
+      const len = p.getTotalLength();
+      A(p, [{strokeDasharray: len, strokeDashoffset: len}, {strokeDasharray: len, strokeDashoffset: 0}], {duration: dur, delay: t0 + i * 120, easing: 'ease-in-out'});
+      A(g, [{opacity: 0, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}], {duration: 500, delay: t0 + i * 120 + dur * .6, easing: EO});
+    });
+  }
+  return () => {
+    if (reduce) return;
+    const z = 'drop-shadow(5px 5px 1px rgba(0,0,0,0))', on = 'drop-shadow(5px 5px 1px rgba(0,0,0,.25))';
+    type.animate([{filter: z}, {filter: z, offset: .55}, {filter: on}], {duration: 1700, easing: 'ease-out'});
+    L.forEach(l => {
+      const r = rowOf(l), i = L.filter(x => rowOf(x) === r).indexOf(l);
+      const d = r * 160 + i * 45, p = l.querySelector('path[stroke]'); if (!p) return;
+      const len = p.getTotalLength();
+      A(p, [{strokeDasharray: len, strokeDashoffset: len}, {strokeDasharray: len, strokeDashoffset: 0}], {duration: 900, delay: d, easing: 'ease-in-out'});
+      l.querySelectorAll('use[fill], .pore').forEach(f => A(f, [{opacity: 0}, {opacity: f.classList.contains('pore') ? .34 : 1}], {duration: 450, delay: d + 750, easing: 'ease-out'}));
+    });
+    eggsDraw(350, 900);
+    A(big, [{opacity: 0, transform: 'translateY(24px) scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 800, delay: 1100, easing: EO});
+    A(shadow, [{opacity: 0}, {opacity: 1}], {duration: 800, delay: 1100, easing: EO});
+    setTimeout(() => playCrack(), 1900 - 400);
+  };
+})();
 // 중력 낙하(지현): 스크롤을 조금만 해도 알이 스스로 떨어짐(스크롤 양과 무관, 0.9초).
 // 위로 스크롤하면 0.8초에 첫 화면으로 되돌아감.
 const FALL = 1200, RISE = 800;   // 지현: 떨어지는 시간 조금 길고 부드럽게
 let sNow = 0, anim = 0, state = 'top';
+window.INTRO_FREE = () => state === 'down';   // js/smooth-scroll.js: 착지 뒤에만 부드러운 스크롤이 휠을 맡음
 const scrollMax = () => document.getElementById('intro').offsetHeight - innerHeight;
 // 첫 화면 구간 안에선 이 파일이 배경색을 칠함(js/bg-scroll.js는 쉼)
 BG.owner = () => scrollY <= scrollMax() + 1;
@@ -415,5 +468,5 @@ addEventListener('resize', () => { fit(); render(sNow); });
 addEventListener('scroll', onScroll, {passive: true});
 fit();
 if (scrollY > scrollMax()) { state = 'down'; sNow = 1; render(1); }   // 사이트 중간에서 새로고침: 이미 착지한 상태로
-else { if (scrollY > 2) scrollTo(0, 0); render(0); }
+else { if (scrollY > 2) scrollTo(0, 0); render(0); startIntro(); }
 }

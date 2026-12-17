@@ -23,7 +23,7 @@
     // rgb 배열로 칠함. 메뉴 글자색은 '버건디 정도'로 반대색을 섞음
     paint(rgb) {
       const css = `rgb(${rgb.map(Math.round).join(',')})`;
-      document.body.style.background = css; root.style.background = css;
+      document.body.style.background = css; root.style.background = css; root.style.setProperty('--page-bg', css);   // 메뉴바 띠도 같은 색(12-17)
       const b = Math.max(0, Math.min(1, (182 - rgb[0]) / (182 - 129)));   // 0 회색 ~ 1 버건디
       root.style.setProperty('--nav-color', `rgb(${mix(C.burgundy, C.gray, b).map(Math.round).join(',')})`);
     },
@@ -35,7 +35,9 @@
       let col = C[secs[0].dataset.bg];
       for (let i = 1; i < secs.length; i++) {
         const top = secs[i].getBoundingClientRect().top + y;
-        const t = (y - (top - START * vh)) / ((START - END) * vh);
+        // 섹션마다 data-bg-from/to로 구간을 바꿀 수 있음(2026-12-17: ABOUT 아래 버건디 연장 구간은 ABOUT 화면이 가리고 있는 동안 미리 바뀜)
+        const S0 = +(secs[i].dataset.bgFrom || START), S1 = +(secs[i].dataset.bgTo || END);
+        const t = (y - (top - S0 * vh)) / ((S0 - S1) * vh);
         col = mix(col, C[secs[i].dataset.bg], smooth(Math.max(0, Math.min(1, t))));
       }
       BG.paint(col);

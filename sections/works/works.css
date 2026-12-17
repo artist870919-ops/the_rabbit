@@ -1,23 +1,25 @@
 /* Selected Works — 시안 v46 스타일 그대로(아이디만 sw- 붙임)
+   2026-12-17 지현: 글이 잘 안 읽혀 굵기 한 단계씩(Lusitana 작은 글 400→700, Pretendard 400→500). 큰 제목은 그대로. 사진 아래 캡션은 stage_bg 캡처를 새로 뜸
    배경 그림(works/stage_bg.webp)은 피그마 화면 캡처에서 버건디 바탕만 투명하게 뺀 것(목업 사진·글자만 남김, 메뉴 줄도 뺌) */
 
 #works #sw-wrap{position:relative;overflow:hidden}
 #works #sw-st{backface-visibility:hidden;position:absolute;left:0;top:0;width:1920px;height:3152px;transform-origin:0 0;background:url(../../img/works/stage_bg.webp) 0 0/1920px 3152px}
 #works .r{position:absolute;pointer-events:none;will-change:transform,left,top}
 #works #sw-sh{will-change:transform,left,top,width,opacity;position:absolute;height:10px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(3px);pointer-events:none}
-#works #sw-idx{position:absolute;left:21px;top:344px;width:560px;height:400px;color:#B6B6B6}
-#works #sw-idx .lead{position:absolute;left:0;top:0;margin:0;font:400 14px/17.08px Lusitana,Georgia,serif;letter-spacing:-.03em;white-space:pre}
-#works #sw-idx .est{position:absolute;left:0;top:52px;font:400 13px/17px Lusitana,Georgia,serif;letter-spacing:.02em}
+#works #sw-idx{position:absolute;left:9px;top:344px;width:560px;height:400px;color:#B6B6B6}
+#works #sw-idx .lead{position:absolute;left:0;top:0;margin:0;font:700 14px/17.08px Lusitana,Georgia,serif;letter-spacing:-.03em;white-space:pre}
+#works #sw-idx .lead .k{display:inline-block;vertical-align:top}#works #sw-idx .lead .r{display:inline-block;vertical-align:top}
+#works #sw-idx .est{position:absolute;left:0;top:86px;font:700 13px/17px Lusitana,Georgia,serif;letter-spacing:.02em}
 #works #sw-idx ol{list-style:none;margin:0;padding:0}
 #works #sw-idx li{position:absolute;left:0;width:420px;height:39px;cursor:pointer;transition:opacity .18s ease-out}
 #works #sw-idx li .t{position:absolute;left:0;top:0;font:700 14px/18px Lusitana,Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
-#works #sw-idx li .c{position:absolute;left:301px;top:3px;font:400 11px/13px Pretendard,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+#works #sw-idx li .c{position:absolute;left:301px;top:3px;font:500 11px/13px Pretendard,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
 #works #sw-idx li.dim{opacity:.28}
-#works #sw-idx .note{position:absolute;left:0;top:371px;font:400 11px/14px Lusitana,Georgia,serif;letter-spacing:.02em;white-space:nowrap}
+#works #sw-idx .note{position:absolute;left:0;top:371px;font:700 11px/14px Lusitana,Georgia,serif;letter-spacing:.02em;white-space:nowrap}
 #works .veil{position:absolute;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease-out}
 /* v34 목업 호버: 같은 비율(16:9) 작은 화면 창이 마우스를 따라다님 + 오른쪽 위에 매달린 토끼 */
 #works .hit{position:absolute;cursor:pointer}
-#works #sw-pw{position:absolute;left:0;top:0;width:640px;height:360px;pointer-events:none;opacity:0;transform:scale(.94);transform-origin:50% 60%;transition:opacity .28s ease-out,transform .35s cubic-bezier(.2,.7,.2,1);will-change:left,top}
+#works #sw-pw{position:absolute;left:0;top:0;width:427px;height:240px;pointer-events:none;opacity:0;transform:scale(.94);transform-origin:50% 60%;transition:opacity .28s ease-out,transform .35s cubic-bezier(.2,.7,.2,1);will-change:left,top}
 #works #sw-pw.on{opacity:1;transform:none}
 #works #sw-pw .win{position:absolute;inset:0;overflow:hidden;border-radius:4px;background:#B6B6B6;box-shadow:0 10px 30px rgba(0,0,0,.28)}
 #works #sw-pw .it{position:absolute;inset:0;display:none}
@@ -27,4 +29,25 @@
 #works #sw-pw .sc img{display:block;width:100%}
 #works #sw-pw .dw{position:absolute;left:50%;top:0;width:300px;margin-left:-150px;padding:24px 0;display:flex;flex-direction:column;gap:8px;will-change:transform}
 #works #sw-pw .dw img{display:block;width:300px;height:450px}
-#works #sw-pw .pk{position:absolute;right:28px;width:40.8px;height:80px;top:-73.6px}
+#works #sw-pw .pk{position:absolute;right:33px;width:40px;height:78.5px;top:-72.2px}
+
+/* 2026-12-17 지현: 제목 효과(madeinevolve 'SELECTED CASE STUDIES' 응용)
+   단어마다 보이지 않는 창(overflow:hidden) 아래에 숨어 있다가 위로 쑥 올라옴. 단어 사이 0.12초 시차.
+   화면에 들어오면 재생, 위로 다시 빠져나가면 처음 상태로(다시 내려오면 또 재생). 피그마 39:38 위치·크기 그대로 */
+#works #sw-title{position:absolute;left:637px;top:208px;margin:0;font:400 72px/72px Lusitana,Georgia,serif;letter-spacing:-.03em;color:#B6B6B6;white-space:nowrap;z-index:3}
+#works #sw-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+#works #sw-title .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.75,.1,1)}
+#works #sw-title .w:nth-child(2)>span{transition-delay:.12s}
+#works #sw-title.in .w>span{transform:none}
+@media(prefers-reduced-motion:reduce){#works #sw-title .w>span{transform:none;transition:none}}
+
+/* 2026-12-17 픽셀 디졸브 막(미리보기 창 맨 위). 작은 캔버스를 창 크기로 늘리고 점을 각지게(pixelated) */
+#works #sw-pw .dz{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){#works #sw-pw .dz{display:none}}
+/* 2026-12-17 섹션 전체 픽셀 디졸브 막(배경색 점, 4px 칸). 제목은 막 위에서 따로 올라옴 */
+#works .dzall{position:absolute;left:0;top:0;width:1920px;height:3152px;image-rendering:pixelated;pointer-events:none;z-index:8}
+#works #sw-title{z-index:9}
+@media (prefers-reduced-motion:reduce){#works .dzall{display:none}}
+/* 12-17 지현: 미리보기 창 픽셀 효과 없앰 */
+#works #sw-pw .dz{display:none}
+/* 12-17 미리보기 창 크기 3안 비교 버튼(시안용, 정하면 지울 것) */

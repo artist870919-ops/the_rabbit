@@ -5,7 +5,7 @@
    2026-12-16 지현 요청으로 헤더의 '알 토끼'(부화 토끼)만 80%.
    ========================================================= */
 #intro{height:320vh;position:relative}
-#intro .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#intro .stage{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-user-select:none;user-select:none}  /* 그림·글자 위 클릭에 커서·선택 표시 안 생기게 */
 /* 1920x900 피그마 프레임을 화면에 맞춰 축소 */
 #intro .world{position:absolute;left:50%;top:0;width:1920px;height:1800px;transform-origin:0 0}
 #intro .frame{position:absolute;left:0;top:0;width:1920px;height:900px;perspective:2600px}
@@ -28,10 +28,17 @@
 #intro .e .shake{width:100%;height:100%}
 #intro .e:nth-of-type(1) .shake{animation:intro-jit 2.6s ease-in-out infinite}
 #intro .e:nth-of-type(2) .shake{animation:intro-jit 2.6s ease-in-out 1.3s infinite}
+/* 알 속 토끼(지현 12-17): 숨쉬기(바닥 기준 세로 2.5%·가로 1%, 3.8초) + 알 흔들림을 반 박자 늦게 절반 세기로 따라옴 */
+#intro .e .bun{transform-box:fill-box;transform-origin:50% 100%;animation:intro-breath 3.8s ease-in-out infinite}
+#intro .e .sway{transform-box:fill-box;transform-origin:50% 100%;animation:intro-lag 2.6s ease-in-out infinite}
+#intro .e:nth-of-type(2) .bun{animation-delay:-1.7s}
+#intro .e:nth-of-type(2) .sway{animation-delay:1.3s}
+@keyframes intro-breath{0%,100%{transform:scale(1,1)}45%{transform:scale(1.01,1.025)}}
+@keyframes intro-lag{0%,64%,100%{transform:translateX(0) rotate(0)}69%{transform:translateX(1.4px) rotate(1.2deg)}73%{transform:translateX(-1.2px) rotate(-1deg)}77%{transform:translateX(1px) rotate(.8deg)}81%{transform:translateX(-.7px) rotate(-.5deg)}86%{transform:translateX(.3px) rotate(.2deg)}91%{transform:translateX(0) rotate(0)}}
 @keyframes intro-jit{0%,62%,100%{transform:translateX(0)}66%{transform:translateX(-3px)}70%{transform:translateX(3px)}74%{transform:translateX(-2.5px)}78%{transform:translateX(2px)}82%{transform:translateX(-1px)}86%{transform:translateX(0)}}
 
 /* ---- 가운데 큰 알: 흔들림 + 손그림 금 ---- */
-#intro .big{z-index:3;left:745px;top:176px;width:431px;height:548px}
+#intro .big{z-index:3;left:760.35px;top:195.35px;width:400.3px;height:509.3px}
 #intro .big .rock{position:relative;width:100%;height:100%;transform-origin:50% 94%;animation:intro-wob 1.6s ease-in-out infinite}
 #intro .big img{width:100%;height:100%;display:block}
 #intro .crk{position:absolute!important;inset:0;width:100%;height:100%;opacity:0}
@@ -43,7 +50,7 @@
 @keyframes intro-swob{0%,10%,100%{transform:translateX(0)}13.62%{transform:translateX(2px)}17.25%{transform:translateX(-2px)}20.88%{transform:translateX(1.6px)}24.5%{transform:translateX(-1.4px)}28.12%{transform:translateX(1.2px)}31.75%{transform:translateX(-1px)}35.38%{transform:translateX(.8px)}39%{transform:translateX(-.6px)}42.62%{transform:translateX(.4px)}46.25%{transform:translateX(-.2px)}53.5%{transform:translateX(0)}}
 
 /* ---- 떨어지는 알(아래 껍데기 / 윗 껍데기) ---- */
-#intro .drop{position:absolute;z-index:6;left:745px;top:176px;width:431px;height:548px;transform-origin:0 0}
+#intro .drop{position:absolute;z-index:6;left:760.35px;top:195.35px;width:400.3px;height:509.3px;transform-origin:0 0}
 #intro .drop img{position:absolute;inset:0;width:100%;height:100%;display:block}
 #intro .part{position:absolute;inset:0}
 #intro .part.bot{clip-path:polygon(-2% 54.38%, 1.13% 54.38%, 3.84% 45.94%, 6.54% 46.92%, 9.24% 47.12%, 11.94% 46.13%, 14.64% 44.37%, 17.34% 45.74%, 20.04% 47.9%, 22.74% 49.86%, 25.44% 52.41%, 28.14% 52.22%, 30.84% 50.26%, 33.54% 49.08%, 36.24% 49.08%, 38.95% 49.67%, 41.65% 50.45%, 44.35% 51.04%, 47.05% 52.22%, 49.75% 51.24%, 52.45% 51.43%, 55.15% 51.82%, 57.85% 51.04%, 60.55% 50.84%, 63.25% 51.24%, 65.95% 52.02%, 68.65% 52.02%, 71.36% 51.63%, 74.06% 51.43%, 76.76% 51.04%, 79.46% 51.63%, 82.16% 51.82%, 84.86% 50.45%, 87.56% 51.43%, 90.26% 52.41%, 92.96% 53.39%, 95.66% 52.41%, 98.36% 54.38%, 102% 54.38%, 102% 102%, -2% 102%)}
@@ -75,4 +82,4 @@
 #intro #trail{position:absolute;left:0;top:0;width:1920px;height:900px;overflow:visible;pointer-events:none}
 #intro #trail path{fill:none}
 
-@media(prefers-reduced-motion:reduce){#intro .e .shake,#intro .big .rock,#intro .shadow .sw{animation:none}#intro .in,#intro #type{transition:none}}
+@media(prefers-reduced-motion:reduce){#intro .e .bun,#intro .e .sway,#intro .e .shake,#intro .big .rock,#intro .shadow .sw{animation:none}#intro .in,#intro #type{transition:none}}

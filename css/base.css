@@ -10,6 +10,7 @@
   --ivory:#F4F0EA;
   --shadow:#4E3839;           /* 알·토끼 그림자 색 */
   --nav-color:var(--bur);     /* 배경색에 따라 js/bg-scroll.js가 바꿈 */
+  --page-bg:#B6B6B6;          /* 지금 배경색. 메뉴바 띠가 씀(js/bg-scroll.js가 바꿈) */
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -22,7 +23,11 @@ body{
   /* 지현 규칙: 한글은 단어 중간에서 줄바꿈 금지 */
   word-break:keep-all;
   overflow-wrap:break-word;
+  /* 2026-12-17 지현 지적: 첫 화면 알 왼쪽 위에 커서 같은 세로선이 보임
+     = 브라우저 글자 커서(캐럿)가 큰 알 그림 앞에 서 있던 것 → 커서를 안 보이게 */
+  caret-color:transparent;
 }
+input,textarea,[contenteditable]{caret-color:auto}
 img{display:block}
 
 /* ---------- 메뉴바(항상 떠 있음, 8개 한 줄 작은 글씨) ---------- */
@@ -45,6 +50,8 @@ img{display:block}
 .site-nav .logo{font-weight:500;font-size:21px;line-height:26px;letter-spacing:-.06em}
 .site-nav .contact{font-size:15px;line-height:19px}
 .site-nav a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+/* 2026-12-17 지현: 메뉴바에 배경색 띠(아래 내용이 글자와 겹쳐 보이지 않게, 레퍼런스처럼). 지금 배경색과 같은 색이라 경계선은 안 보임 */
+.site-nav::before{content:"";position:absolute;left:-4000px;right:-4000px;top:0;height:40px;background:var(--page-bg);pointer-events:auto}
 
 /* 섹션 공통 */
 .sec{position:relative}
@@ -52,3 +59,13 @@ img{display:block}
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important}
 }
+
+/* 12-17 홈 버튼: 지현 피그마 달리는 토끼 실루엣(run_05, 왼쪽 보고 달림), 메뉴 글자색(--nav-color)을 따라감.
+   호버하면 깡총 한 번: 08(웅크림) → 03(박차기) → 05(체공, 살짝 떠올랐다 내려옴) */
+.site-nav .home{display:block;left:12px;top:0;width:28px;height:28px}
+.site-nav .home i{position:absolute;left:0;bottom:0;width:24.07px;height:16px;background:var(--nav-color);
+  -webkit-mask:url(../img/nav/hop_05.svg) 0 100%/100% 100% no-repeat;mask:url(../img/nav/hop_05.svg) 0 100%/100% 100% no-repeat;
+  transition:transform .55s cubic-bezier(.3,.7,.4,1)}
+.site-nav .home i.f8{width:20.49px;height:23.98px}.site-nav .home i.f3{width:22.08px;height:24.72px}
+.site-nav .home i.f8{-webkit-mask-image:url(../img/nav/hop_08.svg);mask-image:url(../img/nav/hop_08.svg)}
+.site-nav .home i.f3{-webkit-mask-image:url(../img/nav/hop_03.svg);mask-image:url(../img/nav/hop_03.svg)}

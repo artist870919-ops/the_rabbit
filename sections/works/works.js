@@ -15,7 +15,7 @@ const RB='img/works/rabbit/', PV='img/works/preview/';
 const I={"flop_01o":"","flop_01":"","back_01":RB+"back_01.png","back_02":RB+"back_02.png","back_03":RB+"back_03.png","back_04":RB+"back_04.png","back_05":RB+"back_05.png","back_06":RB+"back_06.png","back_07":RB+"back_07.png","back_08":RB+"back_08.png","run_01":RB+"run_01.png","run_02":RB+"run_02.png","run_03":RB+"run_03.png","run_04":RB+"run_04.png","run_05":RB+"run_05.png","run_06":RB+"run_06.png","run_07":RB+"run_07.png","run_08":RB+"run_08.png","run_09":RB+"run_09.png","run_10":RB+"run_10.png","look_01":RB+"look_01.png","look_02":RB+"look_02.png","look_03":RB+"look_03.png","look_04":RB+"look_04.png","look_05":RB+"look_05.png","look_06":RB+"look_06.png","look_07":RB+"look_07.png","look_08":RB+"look_08.png","look_09":RB+"look_09.png","look_10":RB+"look_10.png"},M={"flop":[0,0,0,0],"run": [167.0, 173.9, 95.6, 176.5], "look": [134.6, 173.4, 63.8, 178.3]},BB=[278.5, 472.0, 471.1, 130.4];
 const sec=document.getElementById('works'),st=document.getElementById('sw-st'),wrap=document.getElementById('sw-wrap');
 const secTop=()=>sec.getBoundingClientRect().top+scrollY;   // 한 페이지 안에서 이 섹션의 위치
-let S=1;const fit=()=>{S=innerWidth/1920;st.style.transform=`scale(${S})`;wrap.style.height=3152*S+'px'};fit();addEventListener('resize',fit);
+let S=1;const fit=()=>{S=document.documentElement.clientWidth/1920;st.style.transform=`scale(${S})`;wrap.style.height=3152*S+'px'};fit();addEventListener('resize',fit);
 Object.values(I).forEach(src=>{const im=new Image();im.src=src});
 // back rabbit
 const bk=document.getElementById('sw-bk');{bk.style.width='108px';bk.style.height='183px';bk.style.left='529px';bk.style.top='934px'}
@@ -96,6 +96,8 @@ const tm=null,i=0;
  const pvs=document.getElementById('sw-pvs');
  const V=W.map(r=>{const d=document.createElement('div');d.className='veil';box(d,r);pvs.appendChild(d);return d});
  const Hs=W.map(r=>{const d=document.createElement('div');d.className='hit';box(d,r);pvs.appendChild(d);return d});
+ // 12-17 지현 '상세페이지도 시안 안에': 사진 누르면 그 작업 상세페이지로
+ const DT=['medongaule','zara','innisfree','hm','dewytree'];Hs.forEach((d,i)=>d.addEventListener('click',()=>{location.href='detail/'+DT[i]+'.html'}));
  // 창 안 내용: 0 메덩골(지현 녹화 영상) 1 ZARA(페이지 스크롤 반복) 2 이니스프리(영상) 3 H&M(영상) 4 듀이트리(배너 3종 스크롤 반복)
  const IT=['<video src="'+PV+'pv_medongaule.mp4" muted loop playsinline preload="auto"></video>',
   '<div class="sc"><img src="'+PV+'pv_zara.jpg" alt=""></div>',
@@ -105,7 +107,7 @@ const tm=null,i=0;
  const pw=document.createElement('div');pw.id='sw-pw';
  pw.innerHTML='<img class="pk" src="'+PV+'peek_back.png" alt=""><div class="win">'+IT.map(h=>'<div class="it">'+h+'</div>').join('')+'</div><img class="pk" src="'+PV+'peek_front.png" alt="">';
  pvs.appendChild(pw);const items=[...pw.querySelectorAll('.it')];
- const PW=640,PH=360,TOPROOM=100;
+ let PW=427,PH=240;const TOPROOM=100;window.SW_SIZE=(w,h)=>{PW=w;PH=h;const e=document.getElementById('sw-pw');e.style.width=w+'px';e.style.height=h+'px'}; // 2026-12-17 지현: 미리보기 창 중간(593×334) → 다시 작게 546×307(지현 피그마 값), 매달린 토끼 크기는 그대로
  let act=-1,tx=0,ty=0,cx=0,cy=0,mv=0,sr=0;
  function clamp(i,x,y){const r=W[i];return[Math.min(Math.max(x-PW/2,r[0]+12),r[0]+r[2]-PW-12),Math.min(Math.max(y-PH/2,r[1]+TOPROOM),r[1]+r[3]-PH-12)]}
  function follow(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;pw.style.left=cx+'px';pw.style.top=cy+'px';if(act>=0)mv=requestAnimationFrame(follow)}
@@ -119,7 +121,18 @@ const tm=null,i=0;
  function dwbg(y){if(DWM===1){win.style.background='#F4F0EA';return}if(DWM===3){win.style.background='#5A1013';return}
   const k=Math.min(2,Math.max(0,(y+PH/2-24-225)/458)),a=Math.floor(k),b=Math.min(2,a+1),u=k-a,c=DC[a].map((v,j)=>Math.round(v+(DC[b][j]-v)*u));win.style.background=`rgb(${c})`}
  window.setDWM=m=>{DWM=m;dwbg(0)};
- function show(i,e){win.style.background=i===4?'':'#B6B6B6';if(i===4)dwbg(0);act=i;items.forEach((it,j)=>it.classList.toggle('on',j===i));
+ // 2026-12-17 지현: 픽셀 디졸브(madeinevolve 응용) — 창이 뜰 때 버건디 점 막이 덮고 있다가
+ // 점이 무작위로 하나씩 빠지며 0.7초 만에 화면이 드러남. 점 한 칸 = 3px, 색은 버건디 한 가지.
+ const DZ=3,DZT=900,dz=document.createElement('canvas');dz.className='dz';win.appendChild(dz);
+ let dzW=0,dzH=0,dzR=null,dzImg=null,dzA=0;const dc=dz.getContext('2d');
+ function dzSize(){const w=Math.ceil(PW/DZ),h=Math.ceil(PH/DZ);if(w===dzW&&h===dzH)return;dzW=w;dzH=h;dz.width=w;dz.height=h;
+  dzR=new Float32Array(w*h);for(let k=0;k<dzR.length;k++)dzR[k]=Math.random();dzImg=dc.createImageData(w,h);
+  const d=dzImg.data;for(let k=0;k<w*h;k++){d[k*4]=129;d[k*4+1]=23;d[k*4+2]=28}}
+ function dissolve(){dzSize();cancelAnimationFrame(dzA);const d=dzImg.data,t0=performance.now();
+  const f=now=>{const u=Math.min(1,(now-t0)/DZT),p=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; // 처음·끝은 천천히
+   const q=p*1.22;for(let k=0;k<dzR.length;k++){const t=(q-dzR[k])/.22;d[k*4+3]=t<=0?255:t>=1?0:255*(1-t*t*(3-2*t))} /* 12-17: 점마다 스르르(우아하게) */dc.putImageData(dzImg,0,0);if(u<1)dzA=requestAnimationFrame(f)};
+  f(t0)}
+ function show(i,e){win.style.background=i===4?'':'#B6B6B6';if(i===4)dwbg(0);act=i;/* 12-17 지현: 미리보기 창 픽셀 효과 없앰(섹션 등장 효과만 남김) dissolve(); */items.forEach((it,j)=>it.classList.toggle('on',j===i));
   const p=pos(e);[tx,ty]=clamp(i,p[0],p[1]);cx=tx;cy=ty;pw.style.left=cx+'px';pw.style.top=cy+'px';
   pw.classList.add('on');cancelAnimationFrame(mv);mv=requestAnimationFrame(follow);
   cancelAnimationFrame(sr);const v=items[i].querySelector('video');
@@ -140,7 +153,9 @@ const tm=null,i=0;
   const tick=()=>{if(left!==flipped){if(ci>0){ci--;bset(FR[ci]);tq=setTimeout(tick,90);return}face(left)}
    if(ci===target)return;const up=ci<target;ci+=up?1:-1;bset(FR[ci]);tq=setTimeout(tick,up?110:100)};
   tick()}
- function on(i,fromPhoto){const d=fromPhoto&&!DIM?0:.45;L.forEach((o,j)=>{o.style.transitionDelay='0ms';o.classList.toggle('dim',j!==i)});V.forEach((v,j)=>v.style.opacity=j===i?0:d);
+ function on(i,fromPhoto){L.forEach((o,j)=>{o.style.transitionDelay='0ms';o.classList.toggle('dim',j!==i)});
+  // 12-17 지현 비교: self = 호버한 사진만 어둡게 / others = 다른 사진 어둡게(예전) / none = 효과 없음
+  const M=window.SW_HOVER||'none';V.forEach((v,j)=>v.style.opacity=M==='self'?(j===i?.35:0):M==='others'?(j===i?0:.45):0);
   hov=true;seek(7,!fromPhoto)}
  function off(i){L.forEach((o,j)=>{o.style.transitionDelay=(Math.abs(j-i)*90)+'ms';o.classList.remove('dim')});V.forEach(v=>v.style.opacity=0);
   hov=false;bq.forEach(clearTimeout);bq=[];clearTimeout(tq);tq=setTimeout(()=>seek(0,false),80)}
@@ -156,3 +171,36 @@ const tm=null,i=0;
 const GR=[...Array(10)].map((_,i)=>RB+'groom_'+String(i+1).padStart(2,'0')+'.png'),gr=document.getElementById('sw-gr');GR.forEach(u=>{const i=new Image();i.src=u});
 const H=[3000,260,420,320,520,320,520,420,260,3000];let gi=0;
 const gstep=()=>{gr.src=GR[gi];const ms=H[gi];gi=(gi+1)%10;setTimeout(gstep,ms)};gstep();}
+
+{ // 2026-12-17 지현: SELECTED WORKS 제목 올라오기(제목 윗변이 화면 85% 선을 넘으면 재생, 화면 아래로 다시 내려가면 되감기)
+const t=document.getElementById('sw-title');
+const chk=()=>{const r=t.getBoundingClientRect();if(r.top<innerHeight*.85)t.classList.add('in');else if(r.top>innerHeight)t.classList.remove('in')};
+addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();}
+
+{ // 2026-12-17 지현: 픽셀 디졸브를 미리보기 창만이 아니라 섹션 전체에 한꺼번에, 빠르지 않게·우아하게·스무스하게
+// 섹션 전체를 배경색과 같은 색의 작은 점(4px 칸) 막으로 덮었다가, 점마다 자기 차례에 0.4초쯤 스르르 투명해짐.
+// 차례는 무작위 + 위쪽이 조금 먼저(위→아래로 은은하게 흐름). 전체 1.8초, 천천히 시작·천천히 끝.
+// 섹션 윗변이 화면 60% 선을 넘으면 재생, 화면 아래로 완전히 내려가면 다시 덮어 둠(다음에 또 재생).
+const sec=document.getElementById('works'),st=document.getElementById('sw-st');
+const C=4,W2=1920/C,H2=3152/C,DUR=1800,SOFT=.22;
+const cv=document.createElement('canvas');cv.className='dzall';cv.width=W2;cv.height=H2;st.appendChild(cv);
+const g=cv.getContext('2d'),img=g.createImageData(W2,H2),d=img.data,thr=new Float32Array(W2*H2);
+for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)thr[y*W2+x]=Math.random()*.75+(y/H2)*.25;
+const ease=u=>-(Math.cos(Math.PI*u)-1)/2;
+let state=0,raf=0,last='';   // 0 덮임, 1 재생 중/끝
+const col=()=>{const m=(document.body.style.background||'').match(/\d+/g);return m?m.slice(0,3).map(Number):[129,23,28]};
+function paint(p){const [r,gg,b]=col(),q=p*(1+SOFT);
+ for(let k=0;k<thr.length;k++){const t=(q-thr[k])/SOFT;const a=t<=0?255:t>=1?0:255*(1-t*t*(3-2*t));const i=k*4;d[i]=r;d[i+1]=gg;d[i+2]=b;d[i+3]=a}
+ g.putImageData(img,0,0)}
+function play(){const t0=performance.now();cancelAnimationFrame(raf);
+ const f=now=>{const u=Math.min(1,(now-t0)/DUR);paint(ease(u));if(u<1)raf=requestAnimationFrame(f);else cv.style.visibility='hidden'};raf=requestAnimationFrame(f)}
+function cover(){cancelAnimationFrame(raf);cv.style.visibility='';paint(0)}
+cover();
+// 덮여 있는 동안 배경색이 회색→버건디로 바뀌므로 점 색도 따라감
+const chk=()=>{const top=sec.getBoundingClientRect().top;
+ if(state===0){if(top<innerHeight*.6){state=1;play()}else{const c=col()+'';if(c!==last){last=c;paint(0)}}}
+ else if(top>innerHeight){state=0;cover()}};
+addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();}
+
+window.SW_HOVER='others';   // 지현 확정: 호버 때 다른 사진 어둡게 45%
+

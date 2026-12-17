@@ -39,7 +39,7 @@
     a._iv = setInterval(tick, TICK); tick();
   }
 
-  const links = [...nav.querySelectorAll('a')];
+  const links = [...nav.querySelectorAll('a:not(.home)')];
   links.forEach(a => {
     a.dataset.text = a.textContent;
     a.setAttribute('aria-label', a.textContent);   // 화면 읽기 프로그램은 바뀌는 글자 대신 원래 이름을 읽음

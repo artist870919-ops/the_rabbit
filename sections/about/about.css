@@ -6,9 +6,14 @@
    왼→오로 1.1초 그려짐(도약), 상자에 그 시기 사진 + 토끼가 상자 뒤에서 빼꼼. 떼면 점선만.
    배경 그림(about/bg.webp)은 피그마 화면 캡처에서 회색 부분만 투명하게 뺀 것(메뉴 줄도 뺌).
    ========================================================= */
-#about{height:100vh;overflow:hidden}
-#about .ab-wrap{height:100%;display:flex;align-items:center;justify-content:center}
-#about .ab-st{position:relative;width:1920px;height:900px;flex:none;background:url(../../img/about/bg.webp) 0 0/1920px 900px;overflow:hidden}
+/* 2026-12-17 지현: ABOUT은 푸터가 아님 → 도착하면 잠깐 멈춤(고정), 아래 버건디 띠는 그대로 아래로 '연장'되어
+   다음 버건디 구간(#ab-after)과 이어지고, 그다음 회색 header_01은 화면 전체 배경색 전환으로 넘어감.
+   (지현 레퍼런스 영상 기준) 멈춘 뒤 더 내리면 ABOUT 화면 전체 배경이 회색→버건디로 서서히 바뀌어 띠와 하나가 됨(경계 없음) */
+#about{height:100vh}
+#about .ab-wrap{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--ab-top,#B6B6B6) 0 74%,var(--ab-band,#81171C) 74%)}
+#ab-after{height:0}
+#about .ab-st{position:relative;width:1920px;height:900px;flex:none;background:url(../../img/about/bg_top.webp) 0 0/1920px 661px no-repeat,linear-gradient(var(--ab-top,#B6B6B6) 0 661px,var(--ab-band,#81171C) 661px);overflow:hidden}  /* 띠 아래(맨 아래 가장자리 포함)는 띠 색 → 화면 배율이 소수일 때 회색 실선 안 생김 */
+#about .ab-band{position:absolute;left:0;top:661px;width:1920px;height:239px;background:var(--ab-band,#81171C) url(../../img/about/bg_band_t.webp) 0 0/1920px 239px}
 #about svg{position:absolute;inset:0}
 #about .e{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow 4.8s linear infinite;animation-direction:normal;transition:opacity .3s,stroke-width .3s}
 #about .e:nth-child(even){animation-direction:reverse;animation-duration:5.6s}
