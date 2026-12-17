@@ -1,0 +1,30 @@
+/* Selected Works — 시안 v46 스타일 그대로(아이디만 sw- 붙임)
+   배경 그림(works/stage_bg.webp)은 피그마 화면 캡처에서 버건디 바탕만 투명하게 뺀 것(목업 사진·글자만 남김, 메뉴 줄도 뺌) */
+
+#works #sw-wrap{position:relative;overflow:hidden}
+#works #sw-st{backface-visibility:hidden;position:absolute;left:0;top:0;width:1920px;height:3152px;transform-origin:0 0;background:url(../../img/works/stage_bg.webp) 0 0/1920px 3152px}
+#works .r{position:absolute;pointer-events:none;will-change:transform,left,top}
+#works #sw-sh{will-change:transform,left,top,width,opacity;position:absolute;height:10px;border-radius:50%;background:rgba(0,0,0,.5);filter:blur(3px);pointer-events:none}
+#works #sw-idx{position:absolute;left:21px;top:344px;width:560px;height:400px;color:#B6B6B6}
+#works #sw-idx .lead{position:absolute;left:0;top:0;margin:0;font:400 14px/17.08px Lusitana,Georgia,serif;letter-spacing:-.03em;white-space:pre}
+#works #sw-idx .est{position:absolute;left:0;top:52px;font:400 13px/17px Lusitana,Georgia,serif;letter-spacing:.02em}
+#works #sw-idx ol{list-style:none;margin:0;padding:0}
+#works #sw-idx li{position:absolute;left:0;width:420px;height:39px;cursor:pointer;transition:opacity .18s ease-out}
+#works #sw-idx li .t{position:absolute;left:0;top:0;font:700 14px/18px Lusitana,Georgia,serif;letter-spacing:-.03em;white-space:nowrap}
+#works #sw-idx li .c{position:absolute;left:301px;top:3px;font:400 11px/13px Pretendard,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+#works #sw-idx li.dim{opacity:.28}
+#works #sw-idx .note{position:absolute;left:0;top:371px;font:400 11px/14px Lusitana,Georgia,serif;letter-spacing:.02em;white-space:nowrap}
+#works .veil{position:absolute;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease-out}
+/* v34 목업 호버: 같은 비율(16:9) 작은 화면 창이 마우스를 따라다님 + 오른쪽 위에 매달린 토끼 */
+#works .hit{position:absolute;cursor:pointer}
+#works #sw-pw{position:absolute;left:0;top:0;width:640px;height:360px;pointer-events:none;opacity:0;transform:scale(.94);transform-origin:50% 60%;transition:opacity .28s ease-out,transform .35s cubic-bezier(.2,.7,.2,1);will-change:left,top}
+#works #sw-pw.on{opacity:1;transform:none}
+#works #sw-pw .win{position:absolute;inset:0;overflow:hidden;border-radius:4px;background:#B6B6B6;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+#works #sw-pw .it{position:absolute;inset:0;display:none}
+#works #sw-pw .it.on{display:block}
+#works #sw-pw video{width:100%;height:100%;object-fit:cover;display:block}
+#works #sw-pw .sc{position:absolute;left:0;top:0;width:100%;will-change:transform}
+#works #sw-pw .sc img{display:block;width:100%}
+#works #sw-pw .dw{position:absolute;left:50%;top:0;width:300px;margin-left:-150px;padding:24px 0;display:flex;flex-direction:column;gap:8px;will-change:transform}
+#works #sw-pw .dw img{display:block;width:300px;height:450px}
+#works #sw-pw .pk{position:absolute;right:28px;width:40.8px;height:80px;top:-73.6px}

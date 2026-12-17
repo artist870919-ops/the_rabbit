@@ -1,0 +1,78 @@
+/* =========================================================
+   섹션 1. 첫 화면(loading 205:75) → 헤더(header_intro 2:12)
+   시안: https://claude.ai/artifact/5UhvPKFWfSA8PKpCGUP1oG (2026-12-16 확정본)
+   값은 시안 그대로. 바뀐 것: 메뉴는 공통 메뉴바로, 배경색은 js/bg-scroll.js로,
+   2026-12-16 지현 요청으로 헤더의 '알 토끼'(부화 토끼)만 80%.
+   ========================================================= */
+#intro{height:320vh;position:relative}
+#intro .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+/* 1920x900 피그마 프레임을 화면에 맞춰 축소 */
+#intro .world{position:absolute;left:50%;top:0;width:1920px;height:1800px;transform-origin:0 0}
+#intro .frame{position:absolute;left:0;top:0;width:1920px;height:900px;perspective:2600px}
+#intro .frame > *{position:absolute}
+/* 헤더(배경 그림 없음: 메뉴는 공통 메뉴바가 대신함) */
+#intro .hdr{position:absolute;left:0;top:900px;width:1920px;height:900px;overflow:hidden;z-index:1}
+#intro .sl{position:absolute;display:block;will-change:transform;pointer-events:none}
+
+/* ---- 큰 글자 33개: 아이보리 면 + 버건디 선, 마우스 틸트 ---- */
+#intro .l{position:absolute;z-index:2}
+#intro #type{z-index:2;transform-origin:50% 50%;transition:transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1)}
+#intro #type.on{transition-duration:.4s}
+#intro .l svg,#intro .e svg{display:block;width:100%;height:100%;overflow:visible}
+#intro .in{width:100%;height:100%;transform-style:preserve-3d;will-change:transform;
+  transition:transform 1s cubic-bezier(.22,1,.36,1),filter 1s cubic-bezier(.22,1,.36,1)}
+#intro .in.on{transition-duration:.4s}
+
+/* ---- 자는 토끼 작은 알 2개: 번갈아 떨림 ---- */
+#intro .e{z-index:1}
+#intro .e .shake{width:100%;height:100%}
+#intro .e:nth-of-type(1) .shake{animation:intro-jit 2.6s ease-in-out infinite}
+#intro .e:nth-of-type(2) .shake{animation:intro-jit 2.6s ease-in-out 1.3s infinite}
+@keyframes intro-jit{0%,62%,100%{transform:translateX(0)}66%{transform:translateX(-3px)}70%{transform:translateX(3px)}74%{transform:translateX(-2.5px)}78%{transform:translateX(2px)}82%{transform:translateX(-1px)}86%{transform:translateX(0)}}
+
+/* ---- 가운데 큰 알: 흔들림 + 손그림 금 ---- */
+#intro .big{z-index:3;left:745px;top:176px;width:431px;height:548px}
+#intro .big .rock{position:relative;width:100%;height:100%;transform-origin:50% 94%;animation:intro-wob 1.6s ease-in-out infinite}
+#intro .big img{width:100%;height:100%;display:block}
+#intro .crk{position:absolute!important;inset:0;width:100%;height:100%;opacity:0}
+@keyframes intro-wob{0%,10%,100%{transform:rotate(0)}13.62%{transform:rotate(-1.8deg)}17.25%{transform:rotate(1.6deg)}20.88%{transform:rotate(-1.5deg)}24.5%{transform:rotate(1.3deg)}28.12%{transform:rotate(-1.1deg)}31.75%{transform:rotate(1deg)}35.38%{transform:rotate(-.8deg)}39%{transform:rotate(.7deg)}42.62%{transform:rotate(-.5deg)}46.25%{transform:rotate(.4deg)}49.88%{transform:rotate(-.2deg)}53.5%{transform:rotate(0)}}
+#intro .big.falling .rock,#intro .big.falling ~ .shadow .sw{animation-play-state:paused}
+#intro .shadow{z-index:2;left:819.5px;top:748px;width:277px;height:121.5px;pointer-events:none}
+#intro .shadow .sw{width:100%;height:100%;animation:intro-swob 1.6s ease-in-out infinite}
+#intro .shadow svg{display:block;width:100%;height:100%}
+@keyframes intro-swob{0%,10%,100%{transform:translateX(0)}13.62%{transform:translateX(2px)}17.25%{transform:translateX(-2px)}20.88%{transform:translateX(1.6px)}24.5%{transform:translateX(-1.4px)}28.12%{transform:translateX(1.2px)}31.75%{transform:translateX(-1px)}35.38%{transform:translateX(.8px)}39%{transform:translateX(-.6px)}42.62%{transform:translateX(.4px)}46.25%{transform:translateX(-.2px)}53.5%{transform:translateX(0)}}
+
+/* ---- 떨어지는 알(아래 껍데기 / 윗 껍데기) ---- */
+#intro .drop{position:absolute;z-index:6;left:745px;top:176px;width:431px;height:548px;transform-origin:0 0}
+#intro .drop img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#intro .part{position:absolute;inset:0}
+#intro .part.bot{clip-path:polygon(-2% 54.38%, 1.13% 54.38%, 3.84% 45.94%, 6.54% 46.92%, 9.24% 47.12%, 11.94% 46.13%, 14.64% 44.37%, 17.34% 45.74%, 20.04% 47.9%, 22.74% 49.86%, 25.44% 52.41%, 28.14% 52.22%, 30.84% 50.26%, 33.54% 49.08%, 36.24% 49.08%, 38.95% 49.67%, 41.65% 50.45%, 44.35% 51.04%, 47.05% 52.22%, 49.75% 51.24%, 52.45% 51.43%, 55.15% 51.82%, 57.85% 51.04%, 60.55% 50.84%, 63.25% 51.24%, 65.95% 52.02%, 68.65% 52.02%, 71.36% 51.63%, 74.06% 51.43%, 76.76% 51.04%, 79.46% 51.63%, 82.16% 51.82%, 84.86% 50.45%, 87.56% 51.43%, 90.26% 52.41%, 92.96% 53.39%, 95.66% 52.41%, 98.36% 54.38%, 102% 54.38%, 102% 102%, -2% 102%)}
+#intro .part.cap{clip-path:polygon(-2% -2%, 102% -2%, 102% 54.38%, 98.36% 54.38%, 95.66% 52.41%, 92.96% 53.39%, 90.26% 52.41%, 87.56% 51.43%, 84.86% 50.45%, 82.16% 51.82%, 79.46% 51.63%, 76.76% 51.04%, 74.06% 51.43%, 71.36% 51.63%, 68.65% 52.02%, 65.95% 52.02%, 63.25% 51.24%, 60.55% 50.84%, 57.85% 51.04%, 55.15% 51.82%, 52.45% 51.43%, 49.75% 51.24%, 47.05% 52.22%, 44.35% 51.04%, 41.65% 50.45%, 38.95% 49.67%, 36.24% 49.08%, 33.54% 49.08%, 30.84% 50.26%, 28.14% 52.22%, 25.44% 52.41%, 22.74% 49.86%, 20.04% 47.9%, 17.34% 45.74%, 14.64% 44.37%, 11.94% 46.13%, 9.24% 47.12%, 6.54% 46.92%, 3.84% 45.94%, 1.13% 54.38%, -2% 54.38%);transform-origin:30% 45%}
+/* 착지: 윗 껍데기는 바로 없애고(지현), 아래 껍데기는 부화 01 껍데기와 겹쳐 토끼 뒤에서 사라짐 */
+#intro .drop.open{z-index:0}
+#intro .drop.open .cap{visibility:hidden}
+#intro .drop.open .bot{opacity:0;transition:opacity .15s linear}
+#intro .drop.land img{animation:intro-land .42s cubic-bezier(.3,.7,.4,1)}
+@keyframes intro-land{0%{transform:scale(1.06,.9);transform-origin:50% 100%}45%{transform:scale(.97,1.04);transform-origin:50% 100%}100%{transform:none;transform-origin:50% 100%}}
+
+/* ---- 헤더: 부화 토끼(위치·크기는 intro.js의 RAB_K로 계산, 80%) ---- */
+#intro #rab{position:absolute;transform-origin:50% 100%}
+#intro #rab img{position:absolute;left:0;top:0;width:100%;visibility:hidden}
+/* 지현: 착지 순간 토끼 알이 위아래로 작게 두 번 반동 */
+#intro #rab.bump{animation:intro-bump .8s ease-out}
+@keyframes intro-bump{0%{transform:none}14%{transform:translateY(11px) scaleY(.94)}32%{transform:translateY(-9px) scaleY(1.03)}52%{transform:translateY(5px) scaleY(.97)}72%{transform:translateY(-4px) scaleY(1.012)}88%{transform:translateY(1px)}100%{transform:none}}
+/* 토끼 알 그림자: 로딩 알 그림자와 같은 느낌, 반동 때 위로 뜨면 작고 옅어짐 (크기는 intro.js에서 80%로) */
+#intro #rsh{position:absolute;opacity:0;pointer-events:none;transition:opacity .15s}
+#intro #rsh svg{display:block;width:100%;height:100%}
+#intro #rsh.on{opacity:1}
+#intro #rsh.bump{animation:intro-rshb .8s ease-out}
+@keyframes intro-rshb{0%{transform:none}14%{transform:scaleX(1.08);opacity:1}32%{transform:scaleX(.86);opacity:.7}52%{transform:scaleX(1.04)}72%{transform:scaleX(.93);opacity:.85}100%{transform:none;opacity:1}}
+
+/* ---- 툴 라벨 7개: 점이 별똥별처럼 날아가 그 자리에서 스크램블 ---- */
+#intro .lb{position:absolute;font:500 14px/18px "IBM Plex Mono",monospace;color:#B6B6B6;white-space:pre}
+#intro .lb.pre{font-family:Pretendard,sans-serif}
+#intro .dot{position:absolute;width:4px;height:4px;background:#B6B6B6;opacity:0}
+#intro #trail{position:absolute;left:0;top:0;width:1920px;height:900px;overflow:visible;pointer-events:none}
+#intro #trail path{fill:none}
+
+@media(prefers-reduced-motion:reduce){#intro .e .shake,#intro .big .rock,#intro .shadow .sw{animation:none}#intro .in,#intro #type{transition:none}}

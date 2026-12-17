@@ -1,0 +1,33 @@
+/* =========================================================
+   섹션 4. ABOUT(피그마 about_03마지막 30:2) 궤도 호버 + 빼꼼 토끼
+   시안: https://claude.ai/artifact/BZN79aVQeteeKTJS3TNLyZ (v6 확정 + v7 수염 정리 토끼)
+   평소: 궤도 점선이 천천히 흐름, 사진 상자엔 첫 화면 알.
+   제목·작은 원(또는 아래 띠 항목)에 호버/클릭: 원이 채워지고, 그 궤도 위로 같은 두께 실선이
+   왼→오로 1.1초 그려짐(도약), 상자에 그 시기 사진 + 토끼가 상자 뒤에서 빼꼼. 떼면 점선만.
+   배경 그림(about/bg.webp)은 피그마 화면 캡처에서 회색 부분만 투명하게 뺀 것(메뉴 줄도 뺌).
+   ========================================================= */
+#about{height:100vh;overflow:hidden}
+#about .ab-wrap{height:100%;display:flex;align-items:center;justify-content:center}
+#about .ab-st{position:relative;width:1920px;height:900px;flex:none;background:url(../../img/about/bg.webp) 0 0/1920px 900px;overflow:hidden}
+#about svg{position:absolute;inset:0}
+#about .e{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow 4.8s linear infinite;animation-direction:normal;transition:opacity .3s,stroke-width .3s}
+#about .e:nth-child(even){animation-direction:reverse;animation-duration:5.6s}
+@keyframes ab-flow{to{stroke-dashoffset:-16}}
+#about .v{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow2 5.2s linear infinite}
+@keyframes ab-flow2{to{stroke-dashoffset:16}}
+#about .fill{fill:none;stroke:#81171C;stroke-width:1.8;opacity:0}
+#about .dt{fill:#B6B6B6;stroke:#81171C;stroke-width:1;transition:fill .2s,r .2s}
+#about .dt.on{fill:#81171C}
+#about .hit{fill:transparent;cursor:pointer;pointer-events:all}
+#about .z{position:absolute;cursor:pointer}
+#about .ab-egg{position:absolute;left:446px;top:705px;width:175px;height:130px;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
+#about .ab-egg img{width:100%;height:100%;object-fit:cover;display:block}
+#about .ab-st.act .ab-egg{opacity:0}
+#about .ab{position:absolute;opacity:0;transform:translateY(60px);transition:transform .36s cubic-bezier(.3,1.5,.5,1),opacity .144s}
+#about .ab-box{position:absolute;left:446px;top:705px;width:175px;height:130px;background:#d9d9d9;opacity:0;transform:scale(.96);transition:opacity .2s,transform .2s;overflow:hidden}
+#about .ab-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+#about .ab-box img.on{opacity:1}
+#about .ab-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#81171C;letter-spacing:.04em}
+#about .ab-st.act .ab-box{opacity:1;transform:none}
+#about .ab-st.act .ab{opacity:1;transform:none;transition-delay:.264s}
+@media(prefers-reduced-motion:reduce){#about .e,#about .v{animation:none}#about .ab,#about .ab-box{transition:none}}

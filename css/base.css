@@ -1,0 +1,54 @@
+/* =========================================================
+   Hatched by Jihyun — 공통 스타일
+   - 색: 버건디 #81171C / 회색 #B6B6B6 / 아이보리(임시) #F4F0EA
+   - 폰트: 큰 영문 Lusitana / 메뉴·로고·캡션 Pretendard / 툴 라벨 IBM Plex Mono
+   - 섹션은 피그마 1920×900 기준 좌표로 짜고 화면 크기에 맞춰 축소(scale)
+   ========================================================= */
+:root{
+  --bur:#81171C;
+  --gray:#B6B6B6;
+  --ivory:#F4F0EA;
+  --shadow:#4E3839;           /* 알·토끼 그림자 색 */
+  --nav-color:var(--bur);     /* 배경색에 따라 js/bg-scroll.js가 바꿈 */
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:var(--gray)}
+body{
+  background:var(--gray);           /* 실제 색은 js/bg-scroll.js가 스크롤에 따라 칠함 */
+  color:var(--bur);
+  font-family:Pretendard,"Helvetica Neue",sans-serif;
+  overflow-x:clip;
+  /* 지현 규칙: 한글은 단어 중간에서 줄바꿈 금지 */
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+img{display:block}
+
+/* ---------- 메뉴바(항상 떠 있음, 8개 한 줄 작은 글씨) ---------- */
+.site-nav{
+  position:fixed;left:0;top:0;z-index:50;
+  width:1920px;height:44px;
+  transform-origin:0 0;              /* js/nav-scramble.js가 화면에 맞춰 scale */
+  pointer-events:none;
+}
+.site-nav a{
+  position:absolute;
+  color:var(--nav-color);
+  text-decoration:none;
+  font-family:Pretendard,"Helvetica Neue",sans-serif;   /* 2026-12-16 지현: 메뉴는 Pretendard */
+  font-weight:400;
+  font-size:13px;line-height:16px;
+  white-space:pre;
+  pointer-events:auto;
+}
+.site-nav .logo{font-weight:500;font-size:21px;line-height:26px;letter-spacing:-.06em}
+.site-nav .contact{font-size:15px;line-height:19px}
+.site-nav a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+
+/* 섹션 공통 */
+.sec{position:relative}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important}
+}

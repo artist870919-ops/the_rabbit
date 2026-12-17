@@ -1,0 +1,15 @@
+/* =========================================================
+   섹션 2. header_01(피그마 11:31) 글자 밟는 토끼
+   시안: https://claude.ai/artifact/4gevsLxABkcC9wNAcuNuZA (v8 + 2026-12-16 그림자 #4E3839, 글자 위 4px)
+   스크롤은 '다음 글자로 가'라는 신호만 주고, 점프는 토끼 속도로 재생.
+   토끼는 오른쪽 화면 밖 → 윗줄 7번 → 아랫줄로 내려와 → 왼쪽 밖. 밟은 글자 1개만 '통' 눌렸다 반동.
+   ========================================================= */
+#header01{height:500vh}
+#header01 .h01-wrap{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#header01 .h01-stage{position:relative;width:1920px;height:900px;transform-origin:center;flex:none}
+#header01 .h01-type{position:absolute;inset:0;overflow:visible}
+#header01 .l{fill:#81171C;transform-box:fill-box;transform-origin:50% 100%}
+#header01 .h01-sig{position:absolute;left:1666px;top:586px;font:300 14px/1.2 Pretendard,system-ui,sans-serif;color:#81171C}
+#header01 .h01-r{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+/* 그림자: 피그마 42×5, #4E3839 70%(알 그림자 색), 글자 위 4px */
+#header01 .h01-sh{position:absolute;left:0;top:0;width:40px;height:5px;margin:-2.5px 0 0 -21px;border-radius:50%;background:#4E3839;filter:blur(1px);opacity:0;pointer-events:none}
