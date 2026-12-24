@@ -1,7 +1,7 @@
 /* Hatched by Jihyun · 메뉴와 TOP 버튼으로 이동 */
 (() => {
   const root = document.documentElement, IDS = ['rabbit', 'about', 'works', 'footer'];
-  const at = id => id === 'footer' ? root.scrollHeight - innerHeight
+  const at = id => id === 'footer' ? (window.FOOT_JUMP ? window.FOOT_JUMP() : root.scrollHeight - innerHeight)
     : Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY) + 1;
   let t = 0;
   window.goTo = id => {

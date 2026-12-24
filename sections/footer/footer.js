@@ -19,6 +19,7 @@ const pin=document.querySelector('.foot-pin'),run=document.querySelector('.foot-
 const fit=()=>pin.style.top=Math.min(0,innerHeight-pin.offsetHeight)+'px';
 new ResizeObserver(fit).observe(pin);addEventListener('resize',fit);fit();
 let seen=false,last=-1,q=null;
+window.FOOT_JUMP=()=>{q=0;return Math.round(document.documentElement.scrollHeight-innerHeight-(1-(HEAD+DONE)/2)*(run.offsetHeight+foot.offsetHeight*EARLY))};
 const target=()=>{                       // 토끼 원이 보이기 시작하는 순간 0 → 맨 끝 1
   const left=document.documentElement.scrollHeight-innerHeight-scrollY;
   return Math.max(0,Math.min(1,1-left/(run.offsetHeight+foot.offsetHeight*EARLY)))};
