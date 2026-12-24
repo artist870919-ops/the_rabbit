@@ -116,6 +116,7 @@ const full=$('#full'),fi=full.querySelector('img,video');
 {const b2=$('#b2');if(b2&&b2.dataset.go)b2.onclick=()=>{const t=$(b2.dataset.go),n=+(b2.dataset.slide||0),k=t.querySelectorAll('.slide').length;SS.go(t.offsetTop+(n&&k>1?(t.offsetHeight-innerHeight)*n/(k-1):0)+1)}}
 $('#b1').onclick=()=>{if(!fi.src)fi.src=fi.dataset.src;full.classList.add('open');document.body.style.overflow='hidden';full.scrollTop=0;if(fi.tagName==='VIDEO'){fi.currentTime=0;fi.muted=false;fi.play().catch(()=>{})}};
 const cl=()=>{if(!full.classList.contains('open')||full.classList.contains('closing'))return;if(fi.tagName==='VIDEO')fi.pause();const end=()=>{full.classList.remove('open','closing');document.body.style.overflow=''};if(RM)return end();full.classList.add('closing');setTimeout(end,600)};$('#closeFull').onclick=cl;addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+{let on=false;full.addEventListener('pointerdown',e=>on=e.target===full&&e.clientX<full.clientWidth);full.addEventListener('click',e=>{if(on&&e.target===full)cl()})}
 // 부드러운 스크롤: 메덩골정원 사이트와 같은 '임계 감쇠 스프링'(천천히 출발→가속→출렁임 없이 멈춤), SPEED 9
 document.querySelectorAll('.btn').forEach(b=>b.dataset.t=b.textContent.trim());
 window.SS=(()=>{const SPEED=9,fine=matchMedia('(pointer: fine)').matches;let target=scrollY,cur=scrollY,vel=0,run=false,lt=0;

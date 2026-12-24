@@ -81,9 +81,10 @@ function start(){if(!ready)return;const y=secTop();if(T0===null){if(y<innerHeigh
 {const top=document.getElementById('rb-top'),bars=[...sec.querySelectorAll('.hopbar')];
 const f=()=>top.classList.toggle('on',bars.every(b=>b.getBoundingClientRect().bottom<=0)||scrollY>=document.documentElement.scrollHeight-innerHeight-2);
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();top.onclick=()=>{top.blur();window.goTop()}}
-/* 기획서 보기: 그림은 처음 누를 때 불러옴. ✕나 Esc로 닫힘 */
+/* 기획서 보기: 그림은 처음 누를 때 불러옴. ✕·Esc·바깥 배경으로 닫힘 */
 {const f=document.getElementById('full'),x=document.getElementById('closeFull');
 plan.onclick=e=>{e.preventDefault();f.querySelectorAll('img').forEach(i=>{if(!i.src)i.src=i.dataset.src});f.classList.add('open');document.documentElement.style.overflow='hidden';f.scrollTop=0;x.focus({preventScroll:true})};
 const cl=()=>{if(!f.classList.contains('open')||f.classList.contains('closing'))return;const end=()=>{f.classList.remove('open','closing');document.documentElement.style.overflow='';plan.focus({preventScroll:true})};if(RM)return end();f.classList.add('closing');setTimeout(end,600)};
-x.onclick=cl;addEventListener('keydown',e=>{if(e.key==='Escape')cl()})}
+x.onclick=cl;addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+let on=false;f.addEventListener('pointerdown',e=>on=e.target===f&&e.clientX<f.clientWidth);f.addEventListener('click',e=>{if(on&&e.target===f)cl()})}
 })();

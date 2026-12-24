@@ -37,9 +37,10 @@ function shadow(p,o){SH.style.opacity=shOn&&p.i>=0?o:0;SH.style.width='42px';SH.
 let c=0,anim=null,prevY=scrollY;
 // 1 = 지금(한 번에 1번) / 2 = 한 번에 2번 / 3 = 두 번에 3번(2번·1번 번갈아). 한 단계에 필요한 스크롤 양은 그대로라 섹션 길이가 그만큼 짧아짐
 const MODES = { 1: [1], 2: [2], 3: [2, 1] };
+const LEN = 100, FREE = .5;   // LEN: 이 구간 스크롤 길이(vh) / FREE: 토끼가 이만큼(0~1) 가면 화면을 놓아 줌
 let MODE = 2, B = [0];
 function mkB(){ B = [0]; let k = 0; const pat = MODES[MODE]; while (B[B.length - 1] < H) B.push(Math.min(H, B[B.length - 1] + pat[k++ % pat.length]));
-  sec.style.height = (100 + (B.length - 1) * 200 / H) + 'vh'; }
+  sec.style.height = (100 + (B.length - 1) * LEN / H) + 'vh'; }
 mkB();
 const LH_DY = [-6, 0, 7], P0 = P.map(q => q.y);
 function applyLH(){ sec.querySelectorAll('.h01-type g.lh').forEach(g => g.setAttribute('transform', `translate(0,${LH_DY[+g.dataset.k]})`));
@@ -62,7 +63,7 @@ function tick(now){
   const top = sec.getBoundingClientRect().top + scrollY, m = sec.offsetHeight - innerHeight;
   const p = Math.min(1, Math.max(0, (scrollY - top) / m));
   const T=B[Math.round(p*(B.length-1))];
-  const endY = top + m, hold = (c < H || !!anim) && !window.NAV_JUMP;   // NAV_JUMP: 메뉴로 건너뛸 땐 안 붙잡음(js/jump.js)
+  const endY = top + m, hold = c < H * FREE && !window.NAV_JUMP;   // NAV_JUMP: 메뉴로 건너뛸 땐 안 붙잡음(js/jump.js)
   window.SCROLL_CAP = () => hold ? endY : null;            // js/smooth-scroll.js가 휠 목표를 여기까지로 자름
   if (hold && scrollY > endY + 1 && prevY <= endY + 1) scrollTo(0, endY);   // 터치·키보드·스크롤바로 넘어갈 때
   prevY = scrollY;
