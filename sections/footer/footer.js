@@ -13,15 +13,15 @@ ring(e=>A.before(e),all);                                         // 글자 뒤:
 const half=document.createElement('div');half.className='half';B.after(half);
 ring(e=>half.appendChild(e),all);                                 // 글자 앞: 같은 토끼를 한 번 더, 오른쪽 절반만 보임 → 왼쪽은 글자 아래, 오른쪽은 글자 위
 r.forEach(([e,i])=>e.style.transform=`rotate(${i*360/N}deg) scaleX(-1)`);      // 반대로 도니까 토끼도 좌우로 뒤집음
-const GAP=34,HEAD=.03,DONE=.97;   // 두 줄 사이 절반(1920 기준), 멈춘 구간의 3%에서 글이 들어오기 시작해 97%에서 다 사라짐
-// 푸터가 다 올라오면 마지막 화면(.pin)이 잠깐 멈추고, .run 높이만큼 더 스크롤하는 동안 글만 지나감
+const GAP=34,HEAD=0,DONE=.97,EARLY=.85;
+// 푸터가 다 올라오면 마지막 화면(.pin)이 잠깐 멈추고, .run 높이만큼 더 스크롤하는 동안 글이 마저 지나감
 const pin=document.querySelector('.foot-pin'),run=document.querySelector('.foot-run');
 const fit=()=>pin.style.top=Math.min(0,innerHeight-pin.offsetHeight)+'px';
 new ResizeObserver(fit).observe(pin);addEventListener('resize',fit);fit();
 let seen=false,last=-1,q=null;
-const target=()=>{                       // 푸터가 화면에 다 차서 멈춘 순간 0 → 맨 끝 1. 멈춘 동안에만 글이 지나가서, 위로 되돌려도 글이 옆으로 다 빠진 뒤 작업물이 나옴
+const target=()=>{                       // 토끼 원이 보이기 시작하는 순간 0 → 맨 끝 1
   const left=document.documentElement.scrollHeight-innerHeight-scrollY;
-  return Math.max(0,Math.min(1,1-left/run.offsetHeight))};
+  return Math.max(0,Math.min(1,1-left/(run.offsetHeight+foot.offsetHeight*EARLY)))};
 function lines(){
   const W=innerWidth,H=innerHeight,u=Math.min(W/(W<=H?860:1920),H/900),s=2*(q-HEAD)/(DONE-HEAD)-1;
   // 두 줄이 가운데 정렬되는 순간(s=0)을 멈추지 않고 3분의 1 속도로 천천히 지나감, 나머지 구간은 거의 일정한 속도
@@ -29,7 +29,7 @@ function lines(){
   const a=W-(W+A.offsetWidth)*p,b=(W+B.offsetWidth)*p-B.offsetWidth;      // 왼쪽 끝 위치: 윗줄 오른쪽 밖→왼쪽 밖, 아랫줄 왼쪽 밖→오른쪽 밖
   A.style.transform=`translate(${a}px,-50%) translateY(${-GAP*u}px)`;
   B.style.transform=`translate(${b}px,-50%) translateY(${GAP*u}px)`;
-  info.classList.toggle('on',foot.getBoundingClientRect().top<=innerHeight*RISE);
+  info.classList.toggle('on',foot.getBoundingClientRect().top<=H*RISE);
 }
 function draw(t){
   const f=Math.floor(t/STEP);

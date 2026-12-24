@@ -153,11 +153,11 @@ for(const k in par){[par[k],subs[k]].forEach(e=>{e.addEventListener('mouseenter'
 })();
 
 (()=>{const w=document.querySelector('#before'),b=[...document.querySelectorAll('#before .bstack img')];if(b.length<2)return;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,st=w.querySelector('.bstack'),num=w.querySelector('.bnum');let i=0,busy=false,auto=!RM,over=false;
-function to(n,ms){if(busy)return;n=(n+b.length)%b.length;busy=true;const cur=b[i],nx=b[n];nx.style.transitionDuration=ms+'ms';nx.classList.add('in');i=n;num.textContent=`${i+1} / ${b.length}`;
- setTimeout(()=>{cur.classList.remove('on');nx.classList.remove('in');nx.classList.add('on');nx.style.transitionDuration='';busy=false},RM?0:ms+50)}
-const by=d=>{auto=false;to(i+d,450)};
-st.addEventListener('click',()=>by(1));w.querySelector('.bprev').addEventListener('click',()=>by(-1));w.querySelector('.bnext').addEventListener('click',()=>by(1));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,st=w.querySelector('.bstack'),dots=[...w.querySelectorAll('.bdots button')];let i=0,busy=false,auto=!RM,over=false;
+function to(n,ms){if(busy)return;n=(n+b.length)%b.length;busy=true;const cur=b[i],nx=b[n];nx.style.transitionDuration=ms+'ms';nx.classList.add('in');i=n;dots.forEach((d,k)=>{d.classList.toggle('on',k===i);k===i?d.setAttribute('aria-current','true'):d.removeAttribute('aria-current')});
+ setTimeout(()=>{cur.classList.remove('on');nx.classList.remove('in');nx.classList.add('on');nx.style.transitionDuration='';busy=false;if(next!==null){const n=next;next=null;pick(n)}},RM?0:ms+50)}
+let next=null;const pick=n=>{auto=false;n=(n+b.length)%b.length;if(busy)next=n;else if(n!==i)to(n,450)};
+st.addEventListener('click',()=>pick(i+1));w.querySelector('.bprev').addEventListener('click',()=>pick(i-1));w.querySelector('.bnext').addEventListener('click',()=>pick(i+1));dots.forEach((d,k)=>d.addEventListener('click',()=>pick(k)));
 w.addEventListener('mouseenter',()=>{over=true});w.addEventListener('mouseleave',()=>{over=false});
 setInterval(()=>{if(auto&&!over)to(i+1,900)},3000)})();
 

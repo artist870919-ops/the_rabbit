@@ -5,12 +5,12 @@
 #about .ab-st{position:relative;width:1920px;height:900px;flex:none;background:url(../../img/about/bg_top.png) 0 0/1920px 661px no-repeat,linear-gradient(var(--ab-top,#B6B6B6) 0 661px,var(--ab-band,#81171C) 661px);overflow:hidden}  /* 띠 아래(맨 아래 가장자리 포함)는 띠 색 → 화면 배율이 소수일 때 회색 실선 안 생김 */
 #about .ab-band{position:absolute;left:0;top:661px;width:1920px;height:239px;background:var(--ab-band,#81171C) url(../../img/about/bg_band_t.png) 0 0/1920px 239px}
 #about svg{position:absolute;inset:0}
-#about .e{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow 3s linear infinite;animation-direction:normal;transition:opacity .3s,stroke-width .3s}
+#about .e{fill:none;stroke:#81171C;stroke-width:1;stroke-dasharray:4 4;animation:ab-flow 3s linear infinite;animation-direction:normal;transition:opacity .3s,stroke-width .3s}
 #about .e:nth-child(even){animation-direction:reverse;animation-duration:3.5s}
 @keyframes ab-flow{to{stroke-dashoffset:-16}}
-#about .v{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow2 3.25s linear infinite}
+#about .v{fill:none;stroke:#81171C;stroke-width:1;stroke-dasharray:4 4;animation:ab-flow2 3.25s linear infinite}
 @keyframes ab-flow2{to{stroke-dashoffset:16}}
-#about .fill{fill:none;stroke:#81171C;stroke-width:1.8;opacity:0}
+#about .fill{fill:none;stroke:#81171C;stroke-width:1;opacity:0}
 #about .dt{fill:#B6B6B6;stroke:#81171C;stroke-width:1;transition:fill .2s,r .2s}
 #about .dt.on{fill:#81171C}
 #about .hit{fill:transparent;cursor:pointer;pointer-events:all}

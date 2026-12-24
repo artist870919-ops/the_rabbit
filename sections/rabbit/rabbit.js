@@ -2,7 +2,7 @@
 (()=>{
 const page=document.getElementById('rb-page'),roll=document.getElementById('roll'),plan=document.getElementById('plan');
 const sec=document.getElementById('rabbit'),secTop=()=>sec.getBoundingClientRect().top;const DUR=2200, SHOW=2/3; let ready=false,T0=null,K=1;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let again=false;function play(){again=false;T0=performance.now()+300}function fit(){K=document.documentElement.clientWidth/1920;sec.style.height=3259*K+'px';page.style.transform=`scale(${K})`}addEventListener('resize',fit);fit();
+let again=false;function play(){again=false;T0=performance.now()+300}function fit(){K=document.documentElement.clientWidth/1920;sec.style.height=3259*K+'px';page.style.transform=`scale(${K})`;page.style.setProperty('--zf',1/K)}addEventListener('resize',fit);fit();
 const F=37,LH=41,CAP=.707*F,TOP=(LH-1.1929*F)/2+(.9517-.707)*F;
 let box={w:180.8,h:135.4,y:242};
 function measure(){const n=4;/* 토끼 높이는 늘 글 4줄 높이 */const h=(n-1)*LH+CAP;box={h,w:h*180.8/135.4,y:235+TOP,n};roll.style.width=box.w+'px';roll.style.height=box.h+'px'}
@@ -31,7 +31,7 @@ rimg.onclick=replay;rimg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preven
 const clamp=v=>Math.min(1,Math.max(0,v)),LIFT=[0,.012,.03,.04,.03,.016,.006,0],HOPS=5;
 function bar(h,W){const el=h.el,H=el.offsetHeight,k=W/56,ys=[];if(h.c===undefined)h.c=parseFloat(el.style.left)+parseFloat(el.style.width)/2;el.style.left=h.c-W/2+'px';el.style.width=W+'px';el.style.setProperty('--k',k);
  for(let y=W/2;y<H-104*k;y+=40)ys.push(y);/* 첫 점 = 위쪽 반원의 중심 */
- const rule=el.querySelector('.rule');rule.innerHTML=`<rect class="ln" x=".75" y=".75" width="${W-1.5}" height="${H-1.5}" rx="${(W-1.5)/2}"/>`+'<g>'+ys.map(y=>`<circle cx="${W/2}" cy="${y}" r="2.5"/>`).join('')+'</g>';
+ const rule=el.querySelector('.rule');rule.innerHTML=`<rect class="ln" x=".5" y=".5" width="${W-1}" height="${H-1}" rx="${(W-1)/2}"/>`+'<g>'+ys.map(y=>`<circle cx="${W/2}" cy="${y}" r="2.5"/>`).join('')+'</g>';
  return Object.assign(h,{ys,mk:[...rule.children].map(g=>[...g.children]),tail:26*k,a:-11*k,b:H-121*k,last:-1})}
 const HOP=[...sec.querySelectorAll('.hopbar')].map(el=>bar({el,run:el.querySelector('.run'),fr:[...el.querySelectorAll('.run img')],p:0,k:0},52));
 function hop(){for(const h of HOP){/* 칸 윗변이 화면 78%에 오면 출발, 16%에서 도착. 창이 좁고 길어 거기까지 못 내려가면 페이지 끝에서 도착하도록 당김 */
@@ -55,11 +55,19 @@ function rows(p){const pr=p.getBoundingClientRect(),Z=pr.height/p.offsetHeight,/
  for(const n of [...p.childNodes]){if(n.nodeType===3){for(const m of n.data.matchAll(/\S+|\s+/g)){if(m[0].trim()){rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const r=rg.getBoundingClientRect();cur=ln((r.top+r.bottom)/2)}put(cur,m[0])}}
   else if(n.nodeName!=='BR'){const r=n.getBoundingClientRect();cur=ln((r.top+r.bottom)/2);put(cur,n.cloneNode(true))}}
  p.replaceChildren(...out.filter(Boolean).map((f,i)=>{const a=document.createElement('span'),b=document.createElement('span');a.className='row';a.style.setProperty('--i',i);f.normalize();b.append(f);a.append(b);return a}))}
+/* 언어 바꾸기: 누르면 고정, 영어일 때 문단에 마우스를 올리면 잠깐 한글(표시도 같이 바뀜).
+   글자는 그 언어의 마지막 글자 옆에 붙어 있으므로, 바뀔 때 잠깐 사라졌다가 새 자리에서 나타남 */
+{const sw=sec.querySelector('.swap'),lg=sec.querySelector('.lang'),bt=[...lg.querySelectorAll('button')];let pin=false,over=false,hold=false,now=false,tm=0;
+const f=()=>{const ko=pin||(over&&!hold);if(ko===now)return;now=ko;sw.classList.toggle('ko',ko);bt.forEach(b=>{const on=(b.dataset.l==='ko')===ko;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ lg.classList.add('mv');clearTimeout(tm);tm=setTimeout(()=>{lg.classList.toggle('ko',now);tm=setTimeout(()=>lg.classList.remove('mv'),260)},130)};
+bt.forEach(b=>b.onclick=()=>{pin=b.dataset.l==='ko';hold=!pin;f()});/* 영어를 누른 뒤엔 마우스가 문단을 벗어날 때까지 그대로 영어 */
+sw.addEventListener('mouseenter',()=>{over=true;f()});
+for(const e of [sw,lg])e.addEventListener('mouseleave',v=>{const r=v.relatedTarget;if(r&&(sw.contains(r)||lg.contains(r)))return;over=hold=false;f()})}
 let GR=[];
 function split(){const q=s=>[...sec.querySelectorAll(s)],B=q('.big'),T=q('.ti'),X=q('.tx');
  words(q('.t17')[0],0,.06);words(B[0],0,.12);
  T.forEach((t,i)=>{words(t,0,.08);lines(X[i],.24,.09)});
- GR=[[q('.t17')[0]],[B[0]],[T[0],X[0]],[T[1],X[1]]].map((e,i)=>({top:e[0],first:i<2,big1:i===1,m:e.flatMap(x=>[...x.querySelectorAll('.mk')]),on:false}))}
+ GR=[[q('.t17')[0]],[B[0]],[T[0],X[0]],[T[1],X[1]]].map((e,i)=>({top:e[0],first:i<2,big1:i===1,m:e.flatMap(x=>[...x.querySelectorAll('.mk')]),on:false}));GR[0].m.push(q('.lang')[0])}
 function reveal(){const t=RM?1:T0===null?0:(performance.now()-T0)/DUR;
  for(const g of GR){const y=g.top.getBoundingClientRect().top/innerHeight;let on=g.on;
   if(RM)on=true;else if(g.first)on=g.big1?(y<1&&(t>=SHOW||again||secTop()<-40)):(t>=0||again)&&T0!==null;/* 첫 화면 큰 글씨는 버튼과 동시에 */

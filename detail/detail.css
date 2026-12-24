@@ -36,7 +36,7 @@ body.inv{--vl:rgb(158,77,79);--hl:rgba(244,240,234,.25);--hc:#B6B6B6;--mc:#B6B6B
 #menu .mi{display:inline-block;transform:translateY(-110%)}
 body.mdrop #menu .mi{transform:none;transition:transform .7s cubic-bezier(.3,1.25,.5,1),opacity .3s}
 /* 평소엔 하위 메뉴 없음. Web에 올리거나 누르면 Web이 버건디+점, 아래로 하위 메뉴가 펼쳐짐 */
-.sub{left:0;top:0;width:calc(var(--u)*640);height:calc(var(--u)*104);clip-path:inset(0 0 calc(100% - var(--u)*35) 0);pointer-events:none;transition:clip-path .45s cubic-bezier(.3,0,.2,1)}
+.sub{left:0;top:0;width:calc(var(--u)*720);height:calc(var(--u)*104);clip-path:inset(0 0 calc(100% - var(--u)*35) 0);pointer-events:none;transition:clip-path .45s cubic-bezier(.3,0,.2,1)}
 .sub a{opacity:0;transform:translateY(calc(var(--u)*-6));transition:opacity .3s,transform .45s cubic-bezier(.3,0,.2,1),color .4s,padding-left .35s cubic-bezier(.3,0,.2,1)}
 .sub.open{clip-path:inset(0 0 0 0)}.sub a{pointer-events:none}.sub.open a{pointer-events:auto}.sub.open a{opacity:1;transform:none}
 .sub.open a:nth-child(2){transition-delay:.04s}.sub.open a:nth-child(3){transition-delay:.08s}
@@ -48,6 +48,10 @@ body.ready #menu a,body.ready .sub a{transition:opacity .2s,color .4s,padding-le
 #contact{left:calc(var(--u)*1790);top:calc(var(--u)*9);font:600 calc(var(--u)*18) Pretendard;letter-spacing:-.03em}
 #vl{position:fixed;top:0;bottom:0;width:1px;background:var(--vl);z-index:6;pointer-events:none;transition:background .4s}
 #hl{position:fixed;left:0;right:0;height:1px;background:var(--hl);z-index:6;pointer-events:none;transition:background .4s}
+#vl{width:var(--lw)}#hl{height:var(--lw)}#vl,#hl{--lw:1px;filter:opacity(.5)}
+@media (min-resolution:1.2dppx){#vl,#hl{--lw:.8px;filter:opacity(.63)}}
+@media (min-resolution:1.45dppx){#vl,#hl{--lw:.667px;filter:opacity(.75)}}
+@media (min-resolution:1.95dppx){#vl,#hl{--lw:.5px;filter:none}}
 #dia{position:fixed;width:calc(var(--u)*8);height:calc(var(--u)*8);background:var(--hc);transform:translate(-50%,-50%) rotate(45deg);z-index:7;pointer-events:none;transition:background .4s}
 body.inv #dia{background:#F4F0EA}
 #dia.q{width:calc(var(--u)*11.3);height:calc(var(--u)*11.3);transform:translate(-50%,-50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#81171C!important}
@@ -206,14 +210,20 @@ body.inv #b2,body.inv #b3{background:transparent;box-shadow:inset 0 0 0 1px rgba
 #npanel .ngo{display:grid;place-items:center;position:absolute;width:clamp(44px,calc(var(--u)*64),72px);aspect-ratio:1;border-radius:50%;background:#81171C;color:#F4F0EA;transition:background .3s,color .3s}
 #npanel .ngo:hover,#npanel .ngo:focus-visible{background:#F4F0EA;color:#81171C}
 
-/* 메덩골 비포 사진: 누르거나 ‹ ›로 넘겨 보기 */
+/* 메덩골 비포 사진: 사진 안 동그라미와 양옆 화살표로 넘겨 보기 */
 #before figcaption{margin-bottom:calc(var(--u)*7)}
 #before .bstack{cursor:pointer}
-#before .bnav{display:flex;align-items:center;gap:calc(var(--u)*6);font-weight:400;color:var(--iv)}
-#before .bnum{min-width:calc(var(--u)*38);text-align:center;font-variant-numeric:tabular-nums}
-#before .bnav button{width:calc(var(--u)*24);height:calc(var(--u)*24);min-width:20px;min-height:20px;padding:0;border:1px solid rgba(244,240,234,.4);background:none;color:inherit;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
-#before .bnav button svg{width:33%;height:auto}
-#before .bnav button:hover,#before .bnav button:focus-visible{background:#F4F0EA;color:#141414}
+#before .bbox{position:relative}
+#before .bbox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*44);background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none;z-index:3}
+#before .bdots{position:absolute;left:50%;bottom:calc(var(--u)*3);transform:translateX(-50%);height:calc(var(--u)*20);display:flex;z-index:4}
+#before .bdots button{width:calc(var(--u)*14);min-width:12px;height:100%;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#before .bdots button::before{content:"";width:calc(var(--u)*6);height:calc(var(--u)*6);min-width:5px;min-height:5px;border-radius:50%;background:#F4F0EA;opacity:.45;transition:opacity .3s}
+#before .bdots button.on::before,#before .bdots button:hover::before{opacity:1}
+#before .bprev,#before .bnext{position:absolute;top:50%;transform:translateY(-50%);width:calc(var(--u)*22);height:calc(var(--u)*22);min-width:18px;min-height:18px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.38);color:#F4F0EA;cursor:pointer;display:grid;place-items:center;z-index:4;transition:background .25s}
+#before .bprev{left:calc(var(--u)*8)}#before .bnext{right:calc(var(--u)*8)}
+#before .bprev svg,#before .bnext svg{width:calc(var(--u)*5);min-width:4px;height:auto}
+#before .bprev:hover,#before .bnext:hover{background:rgba(0,0,0,.7)}
+#before button:focus-visible{outline:1px solid #F4F0EA;outline-offset:1px}
 /* 마지막 화면 동그란 버튼: 선이 다 내려오면 제자리에서 빠르게 페이드 인 */
 #npanel .ngo{transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .12s,background .3s,color .3s}
 #npanel .ngo.on{opacity:1;pointer-events:auto;transition:opacity .22s ease-out,background .3s,color .3s}

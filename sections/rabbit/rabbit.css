@@ -9,27 +9,33 @@
 #rabbit .box{border:1.3px solid var(--g)}
 #rabbit .dash{border:1.5px dotted var(--g)}
 #rabbit .big{font-size:66px;line-height:64.5px;letter-spacing:-.04em;white-space:nowrap}
-#rabbit .num{letter-spacing:.06em}
+#rabbit .num{letter-spacing:.06em}#rabbit .y26{letter-spacing:.05em}
 #rabbit .ti{font-size:20px;line-height:24px;letter-spacing:-.02em;white-space:nowrap}
 #rabbit .tx{text-align:justify;font-size:16px;line-height:27px;letter-spacing:-.02em}
 /* 첫 문단 */
 #rabbit .para p{margin:0;font-size:32px;line-height:41px;letter-spacing:-.01em}
 #rabbit .para .en{font-size:37px;letter-spacing:-.02em} 
-#rabbit .para .kr{letter-spacing:-.01em;white-space:nowrap}
+#rabbit .para .kr{font-size:30px;letter-spacing:-.01em;white-space:nowrap}
 #rabbit .swap{transition:opacity .45s}#rabbit .swap .b{position:absolute;left:0;top:0}
 /* 마우스를 올리면 줄마다 영어가 아래로 빠지고 한글이 위에서 내려옴(윗줄부터 0.07초씩 차례로). 떼면 되돌아감. 마지막 줄은 동그라미가 잘리지 않게 창을 넓힘 */
 #rabbit .swap .row{display:block;height:41px;white-space:nowrap;clip-path:inset(-2px -20px -2px)}#rabbit .swap .row:last-child{clip-path:inset(-10px -20px -14px)}
-#rabbit .swap .row>span{display:block;transition:transform .75s cubic-bezier(.2,.75,.1,1) calc(var(--i)*.07s)}
-#rabbit .swap .b .row>span{transform:translateY(-62px)}#rabbit .swap:hover .a .row>span{transform:translateY(62px)}#rabbit .swap:hover .b .row>span{transform:none}
+#rabbit .swap p *{pointer-events:none}#rabbit .swap .row>span{display:block;transition:transform .75s cubic-bezier(.2,.75,.1,1) calc(var(--i)*.07s)}
+#rabbit .swap .b .row>span{transform:translateY(-62px)}#rabbit .swap.ko .a .row>span{transform:translateY(62px)}#rabbit .swap.ko .b .row>span{transform:none}
+/* 언어 바꾸기: 문단 마지막 글자와 같은 줄, 글자 밑선 맞춤(영어 391.7, 한글 389.2). 한글은 마지막 줄이 길어 그 끝으로 옮겨 감. 지금 보이는 언어만 진하게, 작은 화면에서도 10.5px 아래로는 안 작아짐 */
+#rabbit .lang{--fs:max(12px,calc(10.5px*var(--zf,1)));position:absolute;z-index:1;left:719px;--bl:391.7px;top:calc(var(--bl) - 10px - .3555*var(--fs));display:flex;align-items:center;height:20px;font-size:var(--fs);line-height:20px;letter-spacing:0;opacity:0;transition:opacity .5s .3s}#rabbit .lang.in{opacity:1}#rabbit .lang.ko{left:1273px;--bl:389.2px}#rabbit .lang.mv{opacity:0;transition:opacity .12s}
+#rabbit .lang i{font-style:normal;opacity:.45;margin:0 5px}
+#rabbit .lang button{position:relative;padding:0;border:0;background:none;font:inherit;color:inherit;opacity:.5;cursor:pointer;transition:opacity .25s}#rabbit .lang button::before{content:"";position:absolute;inset:-10px -6px}
+#rabbit .lang button.on,#rabbit .lang button:hover{opacity:1}#rabbit .lang button.on{font-weight:600}#rabbit .lang button:focus-visible{outline:1px solid var(--g);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){#rabbit .swap .row>span{transition:none}}
 #rabbit s.x{text-decoration:line-through;text-decoration-thickness:2.3px}
 #rabbit u{text-underline-offset:5px;text-decoration-thickness:2.3px}
 #rabbit .c{position:relative;display:inline-block}#rabbit .c::after{content:'';position:absolute;left:calc(50% + 1px);top:calc(50% + 3px);width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);border:1.3px solid var(--g);border-radius:50%;transform:rotate(-3deg)}
-#rabbit .en .c{--cw:155px;--ch:50px}#rabbit .kr .c{--cw:124px;--ch:42px}
+#rabbit .en .c{--cw:155px;--ch:50px}#rabbit .kr .c{--cw:117px;--ch:40px}
 #rabbit .pb{position:relative;white-space:pre}#rabbit .nw{white-space:nowrap}
 #rabbit .pbox{position:absolute;left:50%;top:5px;width:23.3px;height:29px;margin-left:-11.65px;background:url(../../img/rabbit/egg_ivory.png) center/contain no-repeat}
 #rabbit img[src$="hatch12.png"],#rabbit #draw{border-radius:4px}
 /* 괄호 속 알: 안에서 두 번 건드리는 것처럼 바닥을 축으로 살짝 흔들리고 쉼(3.4초마다) */
+#rabbit .en .pbox{top:10.6px}#rabbit .kr .pbox{top:6.4px}/* 알: 괄호의 세로 한가운데(실제 획 기준으로 잼) */
 #rabbit .pbox{transform-origin:50% 88%;animation:egg 3.4s ease-in-out infinite}
 @keyframes egg{0%,52%,100%{transform:none}6%{transform:rotate(-10deg)}14%{transform:rotate(9deg)}21%{transform:rotate(-6deg)}27%{transform:rotate(3deg)}32%{transform:none}38%{transform:rotate(7deg)}45%{transform:rotate(-4deg)}}
 @media(prefers-reduced-motion:reduce){#rabbit .pbox{animation:none}}
@@ -64,7 +70,7 @@
 @media(prefers-reduced-motion:reduce){#rabbit .mk>span{transition:none}}
 /* 회색 점선 박스: 스크롤하면 위에서 본 토끼가 뛰어 내려가고, 지나온 자리에 점이 하나씩 남음 */
 #rabbit .hopbar{border:0;border-radius:999px;background:none;padding:0;cursor:pointer}
-#rabbit .hopbar .rule .ln{fill:none;stroke:var(--g);stroke-width:1.5;stroke-dasharray:1.5 1.8;vector-effect:non-scaling-stroke}
+#rabbit .hopbar .rule .ln{fill:none;stroke:var(--g);stroke-width:1;stroke-dasharray:1 2;vector-effect:non-scaling-stroke}
 #rabbit .hopbar .rule{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:var(--g)}
 #rabbit .hopbar .rule>g>*{opacity:0;transition:opacity .3s}#rabbit .hopbar .rule .on{opacity:1}
 #rabbit .hopbar .run{position:absolute;left:50%;top:0;width:calc(var(--k,1)*64px);height:calc(var(--k,1)*128px);margin-left:calc(var(--k,1)*-32px)}

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Behind the Rabbit · Hatched by Jihyun</title>
+<link rel="icon" href="img/nav/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/nav/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/nav/apple-touch-icon.png">
 <!-- 폰트: 큰 영문 Lusitana / 메뉴·캡션 Pretendard / 툴 라벨 IBM Plex Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lusitana:wght@400;700&display=swap">
@@ -20,13 +23,14 @@
   <a class="logo" href="index.html">Hatched by Jihyun</a>
   <a class="m" href="index.html" style="left:237px">Home</a>
   <a class="m on" id="mrab" aria-current="page" href="#rabbit" style="left:302px">Behind the Rabbit</a>
-  <a class="m p" id="mweb" href="detail/medongaule.html" style="left:443px" aria-haspopup="true">Web</a>
-  <a class="m p" id="mmot" href="detail/hm.html" style="left:501px" aria-haspopup="true">Motion</a>
-  <a class="s w" href="detail/medongaule.html" style="left:451px;top:38px">Web Design</a>
-  <a class="s w d2" href="detail/zara.html" style="left:451px;top:59px">Event Page Design</a>
-  <a class="s w d3" href="detail/dewytree.html" style="left:451px;top:79px">Banner Design</a>
-  <a class="s mo" href="detail/hm.html" style="left:509px;top:38px">Motion Graphic</a>
-  <a class="s mo d2" href="detail/innisfree.html" style="left:509px;top:59px">Ad Film</a>
+  <a class="m" id="mwork" href="index.html#works" style="left:443px">Works</a>
+  <a class="m p" id="mweb" href="detail/medongaule.html" style="left:509px" aria-haspopup="true">Web</a>
+  <a class="m p" id="mmot" href="detail/hm.html" style="left:567px" aria-haspopup="true">Motion</a>
+  <a class="s w" href="detail/medongaule.html" style="left:517px;top:38px">Web Design</a>
+  <a class="s w d2" href="detail/zara.html" style="left:517px;top:59px">Event Page Design</a>
+  <a class="s w d3" href="detail/dewytree.html" style="left:517px;top:79px">Banner Design</a>
+  <a class="s mo" href="detail/hm.html" style="left:575px;top:38px">Motion Graphic</a>
+  <a class="s mo d2" href="detail/innisfree.html" style="left:575px;top:59px">Ad Film</a>
   <a class="contact" href="index.html#footer" style="left:1790px;top:9px">Contact ↗</a>
 </nav>
 
@@ -36,12 +40,15 @@
 
  <div class="t17" style="left:249px;top:154px;letter-spacing:-.01em">[ why / a rabbit in an egg ]</div>
 
+ <!-- 언어 바꾸기: 누르면 그 언어로 고정 -->
+ <div class="lang" role="group" aria-label="문단 언어"><button type="button" class="on" data-l="en" aria-pressed="true">EN</button><i aria-hidden="true">/</i><button type="button" data-l="ko" aria-pressed="false">한글</button></div>
+
  <!-- 영어 (마우스 올리면 한글) -->
  <div class="para swap" id="paraEN" style="left:48px;top:235px;width:1523px"><p class="en a">Why a rabbit in an egg? Three reasons. One: I was born in 1987, the year of the rabbit. Two:<br>I spent a few years inside the <span class="pb">(<span class="pbox"></span>      )</span>. <span class="nw">I didn't</span> <s class="x">stop</s>, I paused, and now I'm starting again as a designer. Three: I wanted to prove it <u>by hand</u>. Every ear, blink and hop was drawn, not generated. So the rabbit is me, <span class="c">hatching</span>.</p><p class="kr b">저는 1987년, 토끼해에 태어났습니다. 한동안은 <span class="pb">(<span class="pbox"></span>     )</span> 속에서 지냈습니다. <s class="x">멈춰</s> 있던 게 아니라 숨을 고르던 시간이었고,<br>이제 다시 디자이너로 도약하기 위해 알 안쪽에서 껍데기를 두드리고 있습니다. 이 토끼는 쫑긋 선 귀부터 천천히<br>감기는 눈, 깡충 뛰어오르는 발끝까지 모두 <u>손으로</u> 그렸습니다. 디자인을 향한 애정이 제 손이 지나간 자리에 그대로<br>남기를 바랐습니다. 그렇게 그린 그림이 78장입니다. 이 토끼는 저를 닮았습니다. 지금, <span class="c">깨어나는</span> 중입니다.</p></div>
 
  <div id="roll" title="굴러오는 토끼" style="left:0;top:0"><img id="rimg" alt="토끼 다시 굴리기" role="button" tabindex="0" draggable="false"></div>
  <a class="plan" id="plan" href="#" style="left:1316px;top:457px;width:342px;height:48px"><b><i><em>기획서</em></i><i><em>보기</em></i><i><em><span>↗</span></em></i></b><svg viewBox="0 0 270 176" preserveAspectRatio="none"><path d="M0 39C18.3 26 70.9 0 134.8 0C198.7 0 251.5 26 270 39V176H0Z" fill="#81171C"/></svg></a>
- <div class="big" style="left:716.25px;top:640px">Born in <span class="num">1987.</span><br>Hatched in <span class="num">2026.</span></div>
+ <div class="big" style="left:716.25px;top:640px">Born in <span class="num">1987.</span><br>Hatched in <span class="num y26">2026.</span></div>
 
  <!-- 1: 왜 토끼 -->
  <img src="img/rabbit/hatch12.png" alt="모눈종이에 그린 알을 깨고 나오는 토끼 12컷" style="left:721px;top:957px;width:937px;height:486px;object-fit:cover">

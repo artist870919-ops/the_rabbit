@@ -6,13 +6,17 @@
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const smooth = t => t * t * (3 - 2 * t);
   const root = document.documentElement;
+  const layer = document.createElement('div');
+  layer.id = 'pagebg'; layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText = 'position:fixed;left:0;right:0;top:-20vh;height:140vh;z-index:-1;pointer-events:none;will-change:transform';
+  document.body.prepend(layer); document.body.style.background = 'transparent';
 
   const BG = {
     owner: () => false,
     // rgb 배열로 칠함. 메뉴 글자색은 '버건디 정도'로 반대색을 섞음
     paint(rgb, navc) {
       const css = `rgb(${rgb.map(Math.round).join(',')})`;
-      document.body.style.background = css; root.style.background = css; root.style.setProperty('--page-bg', css);
+      layer.style.background = css; root.style.background = css; root.style.setProperty('--page-bg', css);
       root.style.setProperty('--bur-k', Math.max(0, Math.min(1, (182 - rgb[0]) / (182 - 129))).toFixed(3));   // 버건디 정도(rabbit.css의 위쪽 진한 그라데이션이 회색에선 사라지게)
       const b = navc ? 0 : Math.max(0, Math.min(1, (182 - rgb[0]) / (182 - 129)));   // 0 회색 ~ 1 버건디
       const n = `rgb(${(navc || mix(C.burgundy, C.gray, b)).map(Math.round).join(',')})`;

@@ -295,7 +295,7 @@ function render(s) {
   big.style.visibility = s > 0 ? 'hidden' : 'visible';
   shadow.style.opacity = Math.max(0, 1 - s / 0.25);
   if (!landed) drop.hidden = s === 0;
-  if (s > 0) crackFinish();
+  if (s > 0 && state !== 'rising') crackFinish();
   drop.style.left = x + 'px'; drop.style.width = w + 'px'; drop.style.height = hgt + 'px';
   const worldY = yScreen + H0 * sc;
   drop.style.top = worldY + 'px';
@@ -452,7 +452,8 @@ function onScroll() {
 window.INTRO_JUMP = () => { if (state === 'down') return; cancelAnimationFrame(anim); lock(false); crackFinish(); state = 'down'; landAt = performance.now(); rAcc = 0; sNow = 1; render(1); };
 function rise() {
   state = 'rising'; rAcc = 0; scrollTo(0, 0);
-  play(1, 0, RISE, () => { state = 'top'; scrollTo(0, 0); });
+  if (!reduce) { crOn = false; crackT.forEach(clearTimeout); crackT.length = 0; setCrack(0); }
+  play(1, 0, RISE, () => { state = 'top'; scrollTo(0, 0); if (!reduce) playCrack(); });
 }
 // 알토끼에서 위로 되돌아가기: 내려올 때처럼 휠을 세 번쯤(누적 300) 일부러 굴려야 함.
 // 착지 직후 0.6초와, 아래에서 올라오던 휠이 이어지는 동안(0.2초 안 쉬고 계속)은 세지 않음
