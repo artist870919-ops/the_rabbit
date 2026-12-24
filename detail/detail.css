@@ -128,13 +128,15 @@ h2{font:600 calc(var(--u)*40)/1.15 Pretendard;letter-spacing:-.045em;margin-top:
 #npanel .nvl{position:absolute;left:calc(var(--u)*1060);top:0;bottom:0;width:1px;background:rgba(20,20,20,.28)}#npanel .nhl{position:absolute;left:0;right:0;top:calc(var(--u)*335);height:1px;background:rgba(20,20,20,.28)}#npanel .ndia{position:absolute;left:calc(var(--u)*1061);top:calc(var(--u)*334);width:calc(var(--u)*8);height:calc(var(--u)*8);background:var(--b);transform:translate(-50%,-50%) rotate(45deg)}
 .gm{--hc:#81171C;--mc:#141414;--still:#81171C;--dot:#444;--mh:#81171C;--nav0:#81171C}
 /* full */
-#full{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.95);display:none;overflow-y:auto}#full.open{display:block}
+#full{position:fixed;inset:0;z-index:50;background:#1c1c1c;display:none;overflow-y:auto}#full.open{display:block}
+#full::before{content:"";position:fixed;z-index:1;left:0;right:0;top:0;height:80px;background:#1c1c1c}
 #full img{display:block;width:min(1440px,92vw);margin:72px auto 80px}
 @property --xa{syntax:"<number>";inherits:true;initial-value:.2}
 :root{--cb:38px}
 #full .x,#totop{--xa:.2}@media (hover:hover){#full .x:hover,#totop:hover{--xa:.32}}#full .x:focus-visible,#totop:focus-visible{--xa:.32}#full.closing .x{--xa:.32}
+#full.open>img,#full.open>video,#full.open>.plan{margin-top:80px!important}
 @media (min-width:900px){#full.open>img,#full.open>video,#full.open>.plan{width:min(1440px,100vw - 156px)!important}}
-#full .x{position:fixed;z-index:2;right:min(24px,16px + max(0px,(100vw - 1596px)));top:20px;width:var(--cb);height:var(--cb);padding:0;border:0;border-radius:50%;color:#fff;background:radial-gradient(closest-side,rgba(129,129,129,var(--xa)),rgba(255,255,255,var(--xa)));font-size:0;cursor:pointer;transition:--xa .3s ease,scale .3s ease-out}
+#full .x{position:fixed;z-index:2;left:50%;margin-left:-19px;top:61px;width:var(--cb);height:var(--cb);padding:0;border:0;border-radius:50%;color:#fff;background:radial-gradient(closest-side,rgba(129,129,129,var(--xa)),rgba(255,255,255,var(--xa))) #1c1c1c;font-size:0;cursor:pointer;transition:--xa .3s ease,scale .3s ease-out}
 #full .x::before,#full .x::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;margin:-.75px 0 0 -4px;background:currentColor;rotate:0deg;transform:rotate(45deg)}#full .x::after{transform:rotate(-45deg)}
 #full.closing{animation:fullOut .28s .32s ease-in both}#full.closing .x::before,#full.closing .x::after{rotate:180deg;transition:rotate .55s cubic-bezier(.5,0,.2,1)}
 @keyframes fullOut{to{opacity:0}}

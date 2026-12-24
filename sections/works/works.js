@@ -66,14 +66,14 @@ let lastX=-160;
 // 엎드린 뒤 눈: 눈 뜨고 3번 깜빡(약 2.55초) → 같은 시간만큼 눈 감고 있기 → 반복
 var bt=null;
 var EL=0; 
-var SLEEP_CYCLES=1,SLEEPN=0,FADE=800,GAP=80,LDELAY=1500;  function sleepOut(){rb.style.transition=sh.style.transition='opacity '+FADE+'ms linear';rb.style.opacity=0;sh.style.opacity=0;bt=setTimeout(()=>run(4),FADE+GAP)}
+var SLEEP_CYCLES=1,SLEEPN=0,FADE=400,GAP=80,LDELAY=500;    function sleepOut(){rb.style.transition=sh.style.transition='opacity '+FADE+'ms linear';rb.style.opacity=0;sh.style.opacity=0;bt=setTimeout(()=>run(4),FADE+GAP)}
 function blinkLoop(X){clearTimeout(bt);SLEEPN=0;const fix=()=>{sh.style.top=(G-9-EL)+'px';sh.style.opacity=.75;sh.style.width='130px';sh.style.left=(X-62)+'px'};const F=n=>()=>{put(n,X,EL);fix()};
  const cycle=()=>{const steps=[[F('flop_01'),1500],[F('flop_02'),1050],[F('flop_03'),700],[F('flop_04'),700]];for(let i=0;i<3;i++)steps.push([F('flop_01'),150],[F('flop_04'),700]);
    let j=0;const nx=()=>{if(j>=steps.length){if(++SLEEPN>=SLEEP_CYCLES)return sleepOut();return cycle()}const[f,ms]=steps[j++];f();bt=setTimeout(nx,ms)};nx()};
  bt=setTimeout(cycle,0)}
 function run(m){clearTimeout(bt);rb.style.transition='';rb.style.opacity=1;sh.style.transition='none';sh.style.filter='';if(m)MODE=m;cancelAnimationFrame(raf);T=build(MODE);idx=0;cur=null;/* 자리 옮기기 전 한 프레임 깜빡임 막기: 첫 frame에서 보이게 됨 */rb.style.visibility='hidden';sh.style.visibility='hidden';raf=requestAnimationFrame(frame)}
 rb.style.visibility='hidden';sh.style.visibility='hidden';let started=false;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;run()}})},{rootMargin:'-30% 0px -30% 0px'});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!started){started=true;run()}})},{rootMargin:'0px 0px 15% 0px'});
 const probe=document.createElement('div');probe.style.cssText='position:absolute;left:0;top:1880px;width:10px;height:180px';st.appendChild(probe);io.observe(probe);
 
 const tm=null,i=0;
@@ -171,17 +171,18 @@ const g=cv.getContext('2d'),img=g.createImageData(W2,H2),d=img.data,thr=new Floa
 for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)thr[y*W2+x]=Math.random()*.75+(y/H2)*.25;
 const ease=u=>-(Math.cos(Math.PI*u)-1)/2;
 let state=0,raf=0,last='';   // 0 덮임, 1 재생 중/끝
-const col=()=>[129,23,28];
-function paint(p){const [r,gg,b]=col(),q=p*(1+SOFT);
- for(let k=0;k<thr.length;k++){const t=(q-thr[k])/SOFT;const a=t<=0?255:t>=1?0:255*(1-t*t*(3-2*t));const i=k*4;d[i]=r;d[i+1]=gg;d[i+2]=b;d[i+3]=a}
- g.putImageData(img,0,0)}
+const col=()=>getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim()||'#81171C';
+const tint=()=>{const c=col();if(c===last)return;last=c;g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,W2,H2);g.globalCompositeOperation='source-over'};
+function paint(p){const q=p*(1+SOFT);
+ for(let k=0;k<thr.length;k++){const t=(q-thr[k])/SOFT;const a=t<=0?255:t>=1?0:255*(1-t*t*(3-2*t));d[k*4+3]=a}
+ g.putImageData(img,0,0);last='';tint()}
 function play(){const t0=performance.now();cancelAnimationFrame(raf);
  const f=now=>{const u=Math.min(1,(now-t0)/DUR);paint(ease(u));if(u<1)raf=requestAnimationFrame(f);else cv.style.visibility='hidden'};raf=requestAnimationFrame(f)}
 function cover(){cancelAnimationFrame(raf);cv.style.visibility='';paint(0)}
 cover();
-// 덮여 있는 동안 배경색이 회색→버건디로 바뀌므로 점 색도 따라감
+// 덮여 있는 동안에도, 점이 사라지는 동안에도 색은 바탕색을 따라감
 const chk=()=>{const top=sec.getBoundingClientRect().top;
- if(state===0){if(top<innerHeight*.6){state=1;play()}else{const c=col()+'';if(c!==last){last=c;paint(0)}}}
+ if(state===0){if(top<innerHeight*.6){state=1;play()}else if(top<innerHeight*1.2)tint()}
  else if(top>innerHeight){state=0;cover()}};
 addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();}
 
