@@ -1,9 +1,4 @@
-/* =========================================================
-   섹션 2. header_01(피그마 11:31) 글자 밟는 토끼
-   시안: https://claude.ai/artifact/4gevsLxABkcC9wNAcuNuZA (v8 + 2026-12-16 그림자 #4E3839, 글자 위 4px)
-   스크롤은 '다음 글자로 가'라는 신호만 주고, 점프는 토끼 속도로 재생.
-   토끼는 오른쪽 화면 밖 → 윗줄 7번 → 아랫줄로 내려와 → 왼쪽 밖. 밟은 글자 1개만 '통' 눌렸다 반동.
-   ========================================================= */
+/* Hatched by Jihyun · 글자를 밟고 뛰는 토끼 모양 */
 #header01{height:500vh}
 #header01 .h01-wrap{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #header01 .h01-stage{position:relative;width:1920px;height:900px;transform-origin:center;flex:none}
@@ -11,18 +6,14 @@
 #header01 .l{fill:#81171C;transform-box:fill-box;transform-origin:50% 100%}
 #header01 .h01-sig{position:absolute;left:1666px;top:586px;font:400 14px/1.2 Pretendard,system-ui,sans-serif;color:#81171C}
 #header01 .h01-r{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
-/* 그림자: 피그마 42×5, #4E3839 70%(알 그림자 색), 글자 위 4px */
 #header01 .h01-sh{position:absolute;left:0;top:0;width:40px;height:5px;margin:-2.5px 0 0 -21px;border-radius:50%;background:#4E3839;filter:blur(1px);opacity:0;pointer-events:none}
 
-/* 2026-12-17 마스크 리빌: 단어마다 보이지 않는 창(clipPath) 아래에서 위로 1초, 단어마다 0.06초 차 */
 #header01 .wr{transform:translateY(var(--h));transition:transform 1s cubic-bezier(.2,.75,.1,1) var(--d)}
 #header01 .h01-type.in .wr{transform:none}
 @media (prefers-reduced-motion:reduce){#header01 .wr{transform:none;transition:none}}
-/* 2026-12-17 지현: 줄 단위로 위에서 살짝 떨어지기(28px, 1.1초, 줄마다 0.16초 차, 투명→보임) */
 #header01 .wr.drop{transform:translateY(-28px);opacity:0;transition:transform 1.1s cubic-bezier(.22,.8,.28,1) var(--d),opacity .8s ease-out var(--d)}
 #header01 .h01-type.in .wr.drop{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){#header01 .wr.drop{transform:none;opacity:1;transition:none}}
-/* 2026-12-17 점프 횟수 비교 버튼(고르면 지움) */
 #header01 .h01-cmp{position:absolute;right:20px;bottom:20px;display:flex;gap:6px;align-items:center;font:500 12px/1 Pretendard,system-ui,sans-serif;color:#81171C;z-index:5}
 #header01 .h01-cmp button{font:inherit;color:inherit;background:transparent;border:1px solid #81171C;border-radius:14px;padding:6px 10px;cursor:pointer}
 #header01 .h01-cmp button.on{background:#81171C;color:#B6B6B6}

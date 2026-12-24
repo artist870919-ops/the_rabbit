@@ -1,9 +1,4 @@
-/* =========================================================
-   Hatched by Jihyun — 공통 스타일
-   - 색: 버건디 #81171C / 회색 #B6B6B6 / 아이보리(임시) #F4F0EA
-   - 폰트: 큰 영문 Lusitana / 메뉴·로고·캡션 Pretendard / 툴 라벨 IBM Plex Mono
-   - 섹션은 피그마 1920×900 기준 좌표로 짜고 화면 크기에 맞춰 축소(scale)
-   ========================================================= */
+/* Hatched by Jihyun · 공통: 색, 글꼴, 메뉴바 */
 :root{
   --bur:#81171C;
   --gray:#B6B6B6;
@@ -20,11 +15,8 @@ body{
   color:var(--bur);
   font-family:Pretendard,"Helvetica Neue",sans-serif;
   overflow-x:clip;
-  /* 지현 규칙: 한글은 단어 중간에서 줄바꿈 금지 */
   word-break:keep-all;
   overflow-wrap:break-word;
-  /* 2026-12-17 지현 지적: 첫 화면 알 왼쪽 위에 커서 같은 세로선이 보임
-     = 브라우저 글자 커서(캐럿)가 큰 알 그림 앞에 서 있던 것 → 커서를 안 보이게 */
   caret-color:transparent;
 }
 input,textarea,[contenteditable]{caret-color:auto}
@@ -41,16 +33,21 @@ img{display:block}
   position:absolute;
   color:var(--nav-color);
   text-decoration:none;
-  font-family:Pretendard,"Helvetica Neue",sans-serif;   /* 2026-12-16 지현: 메뉴는 Pretendard */
+  font-family:Pretendard,"Helvetica Neue",sans-serif;
   font-weight:400;
-  font-size:13px;line-height:16px;
+  font-size:14px;line-height:17px;
   white-space:pre;
   pointer-events:auto;
 }
 .site-nav .logo{font-weight:500;font-size:21px;line-height:26px;letter-spacing:-.06em}
-.site-nav .contact{font-size:15px;line-height:19px}
+.site-nav .contact{font-size:16px;line-height:20px}
 .site-nav a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
-/* 2026-12-17 지현: 메뉴바에 배경색 띠(아래 내용이 글자와 겹쳐 보이지 않게, 레퍼런스처럼). 지금 배경색과 같은 색이라 경계선은 안 보임 */
+.site-nav a[aria-current]::before{content:"";position:absolute;left:-8px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:currentColor}
+.site-nav .dd{position:absolute;pointer-events:auto}
+.site-nav .dd a{position:relative;display:block}
+.site-nav .dd .sub{display:none;position:absolute;left:-12px;top:17px;padding:6px 12px 12px;background:var(--page-bg)}
+.site-nav .dd .sub a{margin-top:6px}
+.site-nav .dd:hover .sub,.site-nav .dd.open .sub,.site-nav .dd:focus-within .sub{display:block}
 .site-nav::before{content:"";position:absolute;left:-4000px;right:-4000px;top:0;height:40px;background:var(--page-bg);pointer-events:auto}
 
 /* 섹션 공통 */
@@ -60,8 +57,6 @@ img{display:block}
   *{scroll-behavior:auto!important}
 }
 
-/* 12-17 홈 버튼: 지현 피그마 달리는 토끼 실루엣(run_05, 왼쪽 보고 달림), 메뉴 글자색(--nav-color)을 따라감.
-   호버하면 깡총 한 번: 08(웅크림) → 03(박차기) → 05(체공, 살짝 떠올랐다 내려옴) */
 .site-nav .home{display:block;left:12px;top:0;width:28px;height:28px}
 .site-nav .home i{position:absolute;left:0;bottom:0;width:24.07px;height:16px;background:var(--nav-color);
   -webkit-mask:url(../img/nav/hop_05.svg) 0 100%/100% 100% no-repeat;mask:url(../img/nav/hop_05.svg) 0 100%/100% 100% no-repeat;

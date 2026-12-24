@@ -3,46 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medongaule Garden · 상세</title>
-<!-- 상세페이지 시안(2026-12-17): 피그마 상세 프레임 화면 캡처를 그대로 붙인 1차본. 바탕색만 투명하게 빼서
-     메인과 같은 '스크롤 배경색 전환'(회색→버건디)이 되게 함. 글자는 그림이라, 사이트 만들 때 HTML 글자로 바꿀 것. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lusitana:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="../css/base.css">
+<title>Web Design · MEDONGAULE GARDEN</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lusitana@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
 <link rel="stylesheet" href="detail.css">
+<style>
+#full .plan{display:none;width:min(1440px,92vw);margin:72px auto 80px}#full .plan img{width:100%;height:auto;aspect-ratio:16/9;margin:0 0 16px}#full.planon .plan{display:block}#full.planon>img{display:none}</style>
 </head>
-<body>
-<nav class="site-nav" aria-label="메뉴">
-  <a class="home" href="../index.html" aria-label="처음으로"><i></i></a>
-  <a class="logo" href="../index.html" style="left:46px;top:7px">Hatched by Jihyun</a>
-  <a href="../index.html#works" style="left:234px;top:12px">Sketch</a>
-  <a href="../index.html#about" style="left:300px;top:12px">About</a>
-  <a href="medongaule.html" style="left:414px;top:12px" aria-current="page">Medongaule Garden</a>
-  <a href="zara.html" style="left:500px;top:12px">ZARA Timeless</a>
-  <a href="hm.html" style="left:607px;top:12px">H&amp;M Home</a>
-  <a href="dewytree.html" style="left:697px;top:12px">Dewytree</a>
-  <a href="innisfree.html" style="left:778px;top:12px">Innisfree</a>
-  <a class="contact" href="../index.html#about" style="left:1818px;top:11px">Contact</a>
-</nav>
-<main class="dt" data-key="medongaule" aria-label="메덩골정원 리디자인 상세">
-  <div class="dt-st" style="height:13491px">
-    <div data-bg="gray" class="dt-mark" style="top:0"></div>
-    <div data-bg="burgundy" class="dt-mark" style="top:11997px"></div>
-    <img src="../img/detail/medongaule_00.webp" width="1920" height="1500" style="top:0px" alt="">
-    <img src="../img/detail/medongaule_01.webp" width="1920" height="1500" style="top:1500px" alt="">
-    <img src="../img/detail/medongaule_02.webp" width="1920" height="1500" style="top:3000px" alt="" loading="lazy">
-    <img src="../img/detail/medongaule_03.webp" width="1920" height="1500" style="top:4500px" alt="" loading="lazy">
-    <img src="../img/detail/medongaule_04.webp" width="1920" height="1500" style="top:6000px" alt="" loading="lazy">
-    <img src="../img/detail/medongaule_05.webp" width="1920" height="1500" style="top:7500px" alt="" loading="lazy">
-    <img src="../img/detail/medongaule_06.webp" width="1920" height="1500" style="top:9000px" alt="" loading="lazy">
-    <img src="../img/detail/medongaule_07.webp" width="1920" height="1500" style="top:10500px" alt="" loading="lazy">
-    <img src="../img/detail/medongaule_08.webp" width="1920" height="1491" style="top:12000px" alt="" loading="lazy">
+<body data-par="web" data-work="medongaule">
+<div id="band"></div><div id="sbar" aria-hidden="true"></div>
+<div id="vl"></div><div id="hl"></div><div id="dia"></div>
+<div id="hdr">
+ <a class="A rb" id="hrab" href="../index.html" aria-label="홈"><i class="f5 on"></i><i class="f8"></i><i class="f3"></i></a>
+ <a class="A sc" id="logo" href="../index.html">Hatched by Jihyun</a>
+ <div class="A" id="wtype">Web Design</div>
+ <nav class="A" id="menu"><a href="../index.html" style="left:calc(var(--u)*237)"><span class="mi">Home</span></a><a href="../rabbit.html" style="left:calc(var(--u)*302)"><span class="mi">Behind the Rabbit</span></a><a id="mweb" class="on par" href="medongaule.html" style="left:calc(var(--u)*443)"><span class="mi">Web</span></a><a id="mmot" href="hm.html" style="left:calc(var(--u)*501)"><span class="mi">Motion</span></a></nav>
+ <div class="A sub" id="wsub" aria-label="Web 작업"><a class="on" href="medongaule.html" style="left:calc(var(--u)*451);top:calc(var(--u)*38)"><span class="mi">Web Design</span></a><a href="zara.html" style="left:calc(var(--u)*451);top:calc(var(--u)*59)"><span class="mi">Event Page Design</span></a><a href="dewytree.html" style="left:calc(var(--u)*451);top:calc(var(--u)*79)"><span class="mi">Banner Design</span></a></div>
+ <div class="A sub" id="msub" aria-label="Motion 작업"><a href="hm.html" style="left:calc(var(--u)*509);top:calc(var(--u)*38)"><span class="mi">Motion Graphic</span></a><a href="innisfree.html" style="left:calc(var(--u)*509);top:calc(var(--u)*59)"><span class="mi">Ad Film</span></a></div>
+ <a class="A sc" id="contact" href="../index.html#footer">Contact ↗</a>
+</div>
+<div id="fband"></div>
+<div id="prog"><span class="rb prab r" id="prab"><i class="f5 on"></i><i class="f8"></i><i class="f3"></i></span></div>
+
+<section id="hero"><div class="st">
+ <button class="btn" id="b1"><span>작품 전체 보기 ↗</span></button>
+ <a class="btn" id="b2" href="https://artist870919-ops.github.io/medongaule-portfolio/" target="_blank" rel="noopener"><span>라이브 사이트 ↗</span></a>
+ <button class="btn" id="b3"><span>기획서 보기 ↗</span></button>
+ <button class="btn skip" id="hskip" data-y="785" style="position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*458)"><span>건너뛰기 →</span></button>
+ <p class="A p" id="p1">메덩골정원 공식 사이트에는 좋은 사진이 많았지만,<br class="n"> 모두 카드와 슬라이더<br class="w"> 안에 넣었습니다.</p>
+ <p class="A p" id="em">스크롤 하나로 걷는 정원으로 바꿨습니다.</p>
+ <p class="A p" id="p2" style="left:calc(var(--u)*46);top:calc(var(--u)*452);width:calc(var(--u)*554)">원본 정보는 그대로 두고, 사진을 화면 가득 펼쳐 한 흐름으로 다시 엮었습니다.</p>
+ <dl class="A" id="info"><div><dt>ROLE</dt><dd>Concept · UX·UI · Copy · Interaction</dd></div><div><dt>PERIOD</dt><dd>2026 · Personal</dd></div><div><dt>TOOLS</dt><dd>Figma · HTML · CSS · JS · GitHub Pages</dd></div></dl>
+ <div class="A" id="stats"><div style="left:calc(var(--u)*0)"><b>4</b><span>Screens Designed</span></div><div style="left:calc(var(--u)*220)"><b>3</b><span>Scroll Styles</span></div><div style="left:calc(var(--u)*413)"><b>3 Weeks</b><span>to Launch</span></div></div>
+ <figure class="A" id="before"><figcaption><span>Before · 원래 공식 사이트</span><span class="bnav"><button type="button" class="bprev" aria-label="이전 화면"><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 1L1 5L5 9"/></svg></button><span class="bnum" aria-live="polite">1 / 5</span><button type="button" class="bnext" aria-label="다음 화면"><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1L5 5L1 9"/></svg></button></span></figcaption><div class="bstack"><img src="img/medongaule/bf1.jpg" alt="원래 메덩골정원 공식 사이트 화면들: 팝업 카드, 인트로, 한국정원, 소개, 날씨 정보" class="on"><img src="img/medongaule/bf2.jpg" alt=""><img src="img/medongaule/bf3.jpg" alt=""><img src="img/medongaule/bf4.jpg" alt=""><img src="img/medongaule/bf6.jpg" alt=""></div></figure>
+ <h1 class="A" id="h1">MEDONGAULE GARDEN<br><em>Website Redesign.</em></h1>
+ <div class="pv" id="pv"><img id="long" src="img/medongaule/long.jpg" alt="메덩골정원 리디자인 데스크톱 전체 화면"></div>
+</div></section>
+
+<section id="split"><div class="split">
+ <div class="left">
+  <div class="lab">Interaction</div>
+  <h2>세 공간에<br>세 가지 스크롤</h2>
+  <ul class="memo" id="memo">
+   <li class="act"><span class="n">01</span><div><b>현대정원</b><span class="t">마지막 문장이 한 글자씩 짙어집니다.<i class="w">읽는 속도를 늦춰 문장에 머물게 했습니다.</i></span></div></li>
+   <li><span class="n">02</span><div><b>한국정원</b><span class="t">세로 스크롤이 가로 슬라이드로 바뀝니다.<i class="w">여러 장면을 한 줄로 이어 보게 했습니다.</i></span></div></li>
+   <li><span class="n">03</span><div><b>건축물</b><span class="t">다음 사진이 위에서 내려와 앞을 덮습니다.<i class="w">건물마다 한 장면씩 집중하게 했습니다.</i></span></div></li>
+  </ul>
+  <button class="btn skip" id="sskip" style="margin-top:calc(var(--u)*40)"><span>건너뛰기 →</span></button>
+ </div>
+ <div class="right">
+  <div class="shot"><img src="img/medongaule/hyundai3.jpg" data-w="img/medongaule/hyundai3.jpg" data-t="img/medongaule/hyundai2.jpg" alt="현대정원 화면"><video class="vid" src="img/medongaule/c1.mp4" muted loop playsinline preload="auto" poster="img/medongaule/hyundai3.jpg"></video></div>
+  <div class="shot"><img src="img/medongaule/korean3.jpg" data-w="img/medongaule/korean3.jpg" data-t="img/medongaule/korean2.jpg" alt="한국정원 화면"><video class="vid" src="img/medongaule/c2.mp4" muted loop playsinline preload="auto" poster="img/medongaule/korean3.jpg"></video></div>
+  <div class="shot"><img src="img/medongaule/arch3.jpg" data-w="img/medongaule/arch3.jpg" data-t="img/medongaule/arch2.jpg" alt="건축물 화면"><video class="vid" src="img/medongaule/c3.mp4" muted loop playsinline preload="auto" poster="img/medongaule/arch3.jpg"></video></div>
+ </div>
+</div></section>
+
+<section id="retro" style="height:calc(100vh * 3.80)"><div class="hst">
+ <div class="rleft">
+  <div class="lab" id="rlab">Booking 01 · 관람권</div>
+  <div class="rtxt" id="rtxt"><b>원래 사이트는 예약하기를 누르면
+약관 동의와 본인인증이 먼저입니다.</b><span>관람권부터 고르게 해,
+가고 싶은 마음이 끊기지 않게 했습니다.</span></div>
+  <div class="rfoot">
+   <button class="btn skip" id="skip"><span>건너뛰기 →</span></button>
   </div>
-</main>
-<script src="../js/bg-scroll.js"></script>
-<script src="../js/smooth-scroll.js"></script>
-<script src="../js/nav-scramble.js"></script>
-<script src="../js/home-rabbit.js"></script>
+ </div>
+ <div class="tclip"><div class="track" id="track">
+  <div class="slide bk" data-lab="Booking 01 · 관람권" data-b="원래 사이트는 예약하기를 누르면
+약관 동의와 본인인증이 먼저입니다." data-s="관람권부터 고르게 해,
+가고 싶은 마음이 끊기지 않게 했습니다."><img src="img/medongaule/bk1.jpg" alt="예약하기 1단계: 관람권 선택"></div>
+  <div class="slide bk" data-lab="Booking 02 · 날짜와 시간" data-b="가장 빠른 날짜와 시간을
+미리 골라 두었습니다." data-s="무엇을 누르면 되는지 바로 보이고,
+바꿀 것만 바꾸면 됩니다."><img src="img/medongaule/bk2.jpg" alt="예약하기 2단계: 방문 날짜 선택"></div>
+  <div class="slide bk" data-lab="Booking 03 · 예약 확인" data-b="금액은 인원을 고른 뒤에,
+동의는 마지막에 두었습니다." data-s="고른 내용을 한 화면에서 확인하고
+결정하게 했습니다."><img src="img/medongaule/bk3.jpg" alt="예약하기 5단계: 예약 확인과 동의"></div>
+  <div class="slide" data-lab="Responsive" data-b="큰 화면을 그대로 줄이지 않고,
+네 가지 화면을 따로 설계했습니다." data-s="데스크톱 · 태블릿 가로 · 태블릿 세로 · 휴대폰"><img src="img/medongaule/mk2.jpg" alt="태블릿 목업"></div>
+  <div class="slide" data-lab="Mobile" data-b="휴대폰에서는 엄지로 짧게 넘기는
+스크롤에 맞췄습니다." data-s="저절로 넘어가는 인트로와 ‘더 알아보기+’로
+펼쳐 보는 구조, 누르는 곳은 모두 44px 이상."><img src="img/medongaule/mk3.jpg" alt="휴대폰 목업"></div>
+ </div></div>
+</div></section>
+
+<section id="next"></section>
+<div id="npanel" onclick="location.href='zara.html'" aria-label="다음 작업: 이벤트 페이지 디자인 · ZARA KIDS">
+ <div class="ntx"><p>Next Work is</p><h2>EVENT PAGE DESIGN</h2><p class="nm">ZARA KIDS</p></div>
+ <div class="nph"><img src="img/zara/mk1.jpg" style="object-position:50% 12%" alt="ZARA KIDS 목업"></div>
+ <a class="ngo" href="zara.html" aria-label="다음 작업 보기: 이벤트 페이지 디자인"><svg width="13" height="18" viewBox="-1.17 -1 8 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2.83 0V8M2.83 8L5.66 5.17M2.83 8L0 5.17"/></svg></a>
+</div>
+<div id="nbg"></div>
+
+<div id="full" role="dialog" aria-label="작품 전체 보기"><button class="x" id="closeFull">닫기 ✕</button><img data-src="img/medongaule/long.jpg" alt="메덩골정원 리디자인 데스크톱 전체 화면"><div class="plan"><img data-src="img/medongaule/plan/01.jpg" alt="메덩골정원 리디자인 기획서 1쪽"><img data-src="img/medongaule/plan/02.jpg" alt="메덩골정원 리디자인 기획서 2쪽"><img data-src="img/medongaule/plan/03.jpg" alt="메덩골정원 리디자인 기획서 3쪽"><img data-src="img/medongaule/plan/04.jpg" alt="메덩골정원 리디자인 기획서 4쪽"><img data-src="img/medongaule/plan/05.jpg" alt="메덩골정원 리디자인 기획서 5쪽"><img data-src="img/medongaule/plan/06.jpg" alt="메덩골정원 리디자인 기획서 6쪽"><img data-src="img/medongaule/plan/07.jpg" alt="메덩골정원 리디자인 기획서 7쪽"><img data-src="img/medongaule/plan/08.jpg" alt="메덩골정원 리디자인 기획서 8쪽"><img data-src="img/medongaule/plan/09.jpg" alt="메덩골정원 리디자인 기획서 9쪽"><img data-src="img/medongaule/plan/10.jpg" alt="메덩골정원 리디자인 기획서 10쪽"><img data-src="img/medongaule/plan/11.jpg" alt="메덩골정원 리디자인 기획서 11쪽"><img data-src="img/medongaule/plan/12.jpg" alt="메덩골정원 리디자인 기획서 12쪽"><img data-src="img/medongaule/plan/13.jpg" alt="메덩골정원 리디자인 기획서 13쪽"><img data-src="img/medongaule/plan/14.jpg" alt="메덩골정원 리디자인 기획서 14쪽"><img data-src="img/medongaule/plan/15.jpg" alt="메덩골정원 리디자인 기획서 15쪽"><img data-src="img/medongaule/plan/16.jpg" alt="메덩골정원 리디자인 기획서 16쪽"><img data-src="img/medongaule/plan/17.jpg" alt="메덩골정원 리디자인 기획서 17쪽"><img data-src="img/medongaule/plan/18.jpg" alt="메덩골정원 리디자인 기획서 18쪽"><img data-src="img/medongaule/plan/19.jpg" alt="메덩골정원 리디자인 기획서 19쪽"><img data-src="img/medongaule/plan/20.jpg" alt="메덩골정원 리디자인 기획서 20쪽"><img data-src="img/medongaule/plan/21.jpg" alt="메덩골정원 리디자인 기획서 21쪽"><img data-src="img/medongaule/plan/22.jpg" alt="메덩골정원 리디자인 기획서 22쪽"><img data-src="img/medongaule/plan/23.jpg" alt="메덩골정원 리디자인 기획서 23쪽"></div></div>
 <script src="detail.js"></script>
+<script>
+/* 기획서 보기: '작품 전체 보기'와 같은 창에 기획서 23장을 세로로 펼침 */
+(()=>{const f=document.getElementById('full');
+document.getElementById('b1').addEventListener('click',()=>{f.classList.remove('planon');f.setAttribute('aria-label','작품 전체 보기')});
+document.getElementById('b3').addEventListener('click',()=>{f.querySelectorAll('.plan img').forEach(i=>{if(!i.src)i.src=i.dataset.src});f.setAttribute('aria-label','기획서 보기');f.classList.add('open','planon');document.body.style.overflow='hidden';f.scrollTop=0})})();
+</script>
 </body>
 </html>

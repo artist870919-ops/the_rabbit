@@ -1,0 +1,43 @@
+/* Hatched by Jihyun · ABOUT 모양 */
+#about{height:100vh}
+#about .ab-wrap{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--ab-top,#B6B6B6) 0 74%,var(--ab-band,#81171C) 74%)}
+#ab-after{height:0}
+#about .ab-st{position:relative;width:1920px;height:900px;flex:none;background:url(../../img/about/bg_top.png) 0 0/1920px 661px no-repeat,linear-gradient(var(--ab-top,#B6B6B6) 0 661px,var(--ab-band,#81171C) 661px);overflow:hidden}  /* 띠 아래(맨 아래 가장자리 포함)는 띠 색 → 화면 배율이 소수일 때 회색 실선 안 생김 */
+#about .ab-band{position:absolute;left:0;top:661px;width:1920px;height:239px;background:var(--ab-band,#81171C) url(../../img/about/bg_band_t.png) 0 0/1920px 239px}
+#about svg{position:absolute;inset:0}
+#about .e{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow 3s linear infinite;animation-direction:normal;transition:opacity .3s,stroke-width .3s}
+#about .e:nth-child(even){animation-direction:reverse;animation-duration:3.5s}
+@keyframes ab-flow{to{stroke-dashoffset:-16}}
+#about .v{fill:none;stroke:#81171C;stroke-width:1.8;stroke-dasharray:4 4;animation:ab-flow2 3.25s linear infinite}
+@keyframes ab-flow2{to{stroke-dashoffset:16}}
+#about .fill{fill:none;stroke:#81171C;stroke-width:1.8;opacity:0}
+#about .dt{fill:#B6B6B6;stroke:#81171C;stroke-width:1;transition:fill .2s,r .2s}
+#about .dt.on{fill:#81171C}
+#about .hit{fill:transparent;cursor:pointer;pointer-events:all}
+#about .z{position:absolute;cursor:pointer}
+#about .ab-egg{position:absolute;left:446px;top:705px;width:175px;height:130px;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
+#about .ab-egg img{width:100%;height:100%;object-fit:cover;display:block}
+#about .ab-st.act .ab-egg{opacity:0}
+#about .ab{position:absolute;opacity:0;transform:translateY(60px);transition:transform .36s cubic-bezier(.3,1.5,.5,1),opacity .144s}
+#about .ab-box{position:absolute;left:446px;top:705px;width:175px;height:130px;background:#d9d9d9;opacity:0;transform:scale(.96);transition:opacity .2s,transform .2s;overflow:hidden}
+#about .ab-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+#about .ab-box img.on{opacity:1}
+#about .ab-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#81171C;letter-spacing:.04em}
+#about .ab-st.act .ab-box{opacity:1;transform:none}
+#about .ab-st.act .ab{opacity:1;transform:none;transition-delay:.264s}
+#about .ab-card{position:absolute;width:240px;padding:14px 18px 16px;background:#F4F0EA;border:1px solid #81171C;border-radius:4px; color:#81171C;
+  font-family:Pretendard,"Helvetica Neue",sans-serif;word-break:keep-all;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .12s,transform .12s;z-index:5}
+#about .ab-card.on{opacity:1;transform:none}
+#about .ab-card b{display:block;font-weight:600;font-size:15px;line-height:20px;letter-spacing:-.02em;margin-bottom:8px}
+#about .ab-card p{margin:0;font-weight:400;font-size:14px;line-height:22px;letter-spacing:-.02em}
+#about .ab-info .cv{position:absolute;left:940px;top:690px;width:880px;height:125px;background:var(--ab-band,#81171C)}
+#about .ab-col{position:absolute;top:702px;color:#B6B6B6;font-family:Pretendard,"Helvetica Neue",sans-serif;font-size:15px;line-height:18px;letter-spacing:-.03em;white-space:nowrap;
+  clip-path:inset(0 0 0 0);transition:clip-path .55s cubic-bezier(.6,0,.3,1)}
+#about .ab-col b{display:block;font-weight:600;margin-bottom:12px}
+#about .ab-col p{margin:0;font-weight:400}
+#about .ab-col.gone{clip-path:inset(100% 0 0 0)}   /* 위에서부터 아래로 사라짐 */
+@media(prefers-reduced-motion:reduce){#about .ab-col{transition:none}#about .e,#about .v{animation:none}#about .ab,#about .ab-box,#about .ab-card{transition:none}}
+
+/* 토끼 섹션 아래에 이어 붙임: 위쪽 바탕은 투명(스크롤에 따라 바뀌는 화면 배경색이 비침) */
+#about{left:0;top:2359px;width:1920px;height:900px;font-weight:400;--ab-top:transparent}
+#about .ab-wrap{position:static;height:900px;background:none;display:block}

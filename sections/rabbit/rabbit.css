@@ -1,0 +1,83 @@
+/* Hatched by Jihyun · Behind the Rabbit 모양 */
+#rabbit{position:relative;overflow:hidden}
+#rabbit img{display:inline}
+#rabbit{--b:#81171C;--g:#B6B6B6}
+#rabbit #rb-page{position:absolute;left:0;top:0;width:1920px;height:3259px;transform-origin:0 0;color:var(--g);font-family:Pretendard,sans-serif;font-weight:500}
+#rabbit #rb-page>*{position:absolute;margin:0}
+#rabbit .t17{font-size:17px;line-height:20px;white-space:nowrap}
+#rabbit .cap{font:400 15px/18px Pretendard,sans-serif;opacity:.6;white-space:nowrap}
+#rabbit .box{border:1.3px solid var(--g)}
+#rabbit .dash{border:1.5px dotted var(--g)}
+#rabbit .big{font-size:66px;line-height:64.5px;letter-spacing:-.04em;white-space:nowrap}
+#rabbit .num{letter-spacing:.06em}
+#rabbit .ti{font-size:20px;line-height:24px;letter-spacing:-.02em;white-space:nowrap}
+#rabbit .tx{text-align:justify;font-size:16px;line-height:27px;letter-spacing:-.02em}
+/* 첫 문단 */
+#rabbit .para p{margin:0;font-size:32px;line-height:41px;letter-spacing:-.01em}
+#rabbit .para .en{font-size:37px;letter-spacing:-.02em} 
+#rabbit .para .kr{letter-spacing:-.01em;white-space:nowrap}
+#rabbit .swap{transition:opacity .45s}#rabbit .swap .b{position:absolute;left:0;top:0}
+/* 마우스를 올리면 줄마다 영어가 아래로 빠지고 한글이 위에서 내려옴(윗줄부터 0.07초씩 차례로). 떼면 되돌아감. 마지막 줄은 동그라미가 잘리지 않게 창을 넓힘 */
+#rabbit .swap .row{display:block;height:41px;white-space:nowrap;clip-path:inset(-2px -20px -2px)}#rabbit .swap .row:last-child{clip-path:inset(-10px -20px -14px)}
+#rabbit .swap .row>span{display:block;transition:transform .75s cubic-bezier(.2,.75,.1,1) calc(var(--i)*.07s)}
+#rabbit .swap .b .row>span{transform:translateY(-62px)}#rabbit .swap:hover .a .row>span{transform:translateY(62px)}#rabbit .swap:hover .b .row>span{transform:none}
+@media(prefers-reduced-motion:reduce){#rabbit .swap .row>span{transition:none}}
+#rabbit s.x{text-decoration:line-through;text-decoration-thickness:2.3px}
+#rabbit u{text-underline-offset:5px;text-decoration-thickness:2.3px}
+#rabbit .c{position:relative;display:inline-block}#rabbit .c::after{content:'';position:absolute;left:calc(50% + 1px);top:calc(50% + 3px);width:var(--cw);height:var(--ch);margin:calc(var(--ch)/-2) 0 0 calc(var(--cw)/-2);border:1.3px solid var(--g);border-radius:50%;transform:rotate(-3deg)}
+#rabbit .en .c{--cw:155px;--ch:50px}#rabbit .kr .c{--cw:124px;--ch:42px}
+#rabbit .pb{position:relative;white-space:pre}#rabbit .nw{white-space:nowrap}
+#rabbit .pbox{position:absolute;left:50%;top:5px;width:23.3px;height:29px;margin-left:-11.65px;background:url(../../img/rabbit/egg_ivory.png) center/contain no-repeat}
+#rabbit img[src$="hatch12.png"],#rabbit #draw{border-radius:4px}
+/* 괄호 속 알: 안에서 두 번 건드리는 것처럼 바닥을 축으로 살짝 흔들리고 쉼(3.4초마다) */
+#rabbit .pbox{transform-origin:50% 88%;animation:egg 3.4s ease-in-out infinite}
+@keyframes egg{0%,52%,100%{transform:none}6%{transform:rotate(-10deg)}14%{transform:rotate(9deg)}21%{transform:rotate(-6deg)}27%{transform:rotate(3deg)}32%{transform:none}38%{transform:rotate(7deg)}45%{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:reduce){#rabbit .pbox{animation:none}}
+#rabbit #roll{pointer-events:none}#rabbit #rimg.sit{pointer-events:auto;cursor:pointer}#rabbit #rimg.out,#rabbit .para.out{opacity:0;transition:opacity .22s}#rabbit #rimg:focus:not(:focus-visible){outline:none}
+#rabbit #roll img{position:absolute;left:0;top:0;transform-origin:0 0}
+/* 버튼: 상세페이지처럼 포물선으로 차오름 + 점선 */
+#rabbit .plan{border:1px solid var(--g);background:var(--g);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--b);text-decoration:none;font-size:20px;letter-spacing:-.03em;transition:color .45s,transform 1s cubic-bezier(.2,.75,.1,1),clip-path 1s cubic-bezier(.2,.75,.1,1)}
+#rabbit .plan>b{left:6px;position:relative;z-index:1;font-weight:inherit;display:flex;gap:6px;align-items:center}#rabbit .plan span{display:inline-block;transition:transform .3s}
+#rabbit .plan>svg{position:absolute;left:0;top:calc(100% + 12px);width:100%;height:calc(100% * 2.03);transition:transform .6s cubic-bezier(.45,0,.2,1);overflow:visible}
+#rabbit .plan:hover>svg{transform:translateY(-84px)}#rabbit .plan:hover{color:var(--g)}#rabbit .plan:hover span{transform:translateX(4px)}
+/* 버튼 등장: Selected Works 제목과 같은 값(보이지 않는 창 아래에서 1초 동안 올라옴, 단어마다 0.12초 차) */
+#rabbit .plan:not(.in){transform:translateY(110%);clip-path:inset(0 0 110% 0);pointer-events:none}#rabbit .plan.in{clip-path:inset(0)}
+#rabbit .plan i{display:inline-block;overflow:hidden;font-style:normal;line-height:30px}#rabbit .plan i:last-child{overflow:visible}
+#rabbit .plan em{display:inline-block;font-style:normal;transform:translateY(160%);transition:transform 1s cubic-bezier(.2,.75,.1,1)}#rabbit .plan.in em{transform:none}
+#rabbit .plan.in i:nth-child(1) em{transition-delay:.12s}#rabbit .plan.in i:nth-child(2) em{transition-delay:.24s}#rabbit .plan.in i:nth-child(3) em{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){#rabbit .plan,#rabbit .plan em{transition:none}}
+/* 기획서 창: 상세페이지 '기획서 보기'(detail.css #full)와 같은 모양·움직임 */
+@property --xa{syntax:"<number>";inherits:true;initial-value:.2}
+#full{position:fixed;inset:0;z-index:70;background:rgba(20,20,20,.95);display:none;overflow-y:auto;overscroll-behavior:contain}#full.open{display:block}
+#full .pages{width:min(1440px,92vw);margin:72px auto 80px}@media(min-width:900px){#full .pages{width:min(1440px,100vw - 156px)}}
+#full img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:0 0 16px}
+#full .x{--xa:.2;position:fixed;z-index:2;right:min(24px,16px + max(0px,(100vw - 1596px)));top:20px;width:38px;height:38px;padding:0;border:0;border-radius:50%;color:#fff;background:radial-gradient(closest-side,rgba(129,129,129,var(--xa)),rgba(255,255,255,var(--xa)));font-size:0;cursor:pointer;transition:--xa .3s ease,scale .3s ease-out}
+#full .x::before,#full .x::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:1.5px;margin:-.75px 0 0 -4px;background:currentColor;rotate:0deg;transform:rotate(45deg)}#full .x::after{transform:rotate(-45deg)}
+#full .x:focus-visible,#full.closing .x{--xa:.32}
+#full.closing{animation:fullOut .28s .32s ease-in both}#full.closing .x::before,#full.closing .x::after{rotate:180deg;transition:rotate .55s cubic-bezier(.5,0,.2,1)}
+@keyframes fullOut{to{opacity:0}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#full .x:hover{--xa:.32;--sp:linear(0,.35 9%,1.05 20%,1.4 29%,1.25 38%,.8 50%,.88 60%,1.07 72%,1.02 85%,1);scale:1.12;transition:--xa .3s ease,scale .55s var(--sp)}}
+/* 글 등장: 버튼·Selected Works 제목과 같은 움직임. 큰 글씨는 단어마다, 설명글은 줄마다 아래에서 올라옴 */
+#rabbit .mk{display:inline-block;clip-path:inset(-4px -6px -7px)}#rabbit .mk>span{display:inline-block;transform:translateY(135%);transition:transform 1s cubic-bezier(.2,.75,.1,1)}
+#rabbit .tx .mk,#rabbit .tx .mk>span{display:block;white-space:nowrap;text-align-last:justify}#rabbit .tx .mk:last-child>span{text-align-last:left}#rabbit .tx .mk{clip-path:inset(-1px -4px -2px)}
+#rabbit .mk.in>span{transform:none;transition-delay:var(--d)}
+@media(prefers-reduced-motion:reduce){#rabbit .mk>span{transition:none}}
+/* 회색 점선 박스: 스크롤하면 위에서 본 토끼가 뛰어 내려가고, 지나온 자리에 점이 하나씩 남음 */
+#rabbit .hopbar{border:0;border-radius:999px;background:none;padding:0;cursor:pointer}
+#rabbit .hopbar .rule .ln{fill:none;stroke:var(--g);stroke-width:1.5;stroke-dasharray:1.5 1.8;vector-effect:non-scaling-stroke}
+#rabbit .hopbar .rule{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:var(--g)}
+#rabbit .hopbar .rule>g>*{opacity:0;transition:opacity .3s}#rabbit .hopbar .rule .on{opacity:1}
+#rabbit .hopbar .run{position:absolute;left:50%;top:0;width:calc(var(--k,1)*64px);height:calc(var(--k,1)*128px);margin-left:calc(var(--k,1)*-32px)}
+#rabbit .hopbar .run img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}#rabbit .hopbar .run img.on{visibility:visible}
+/* 맨 위로 버튼: 상세페이지(detail.css #rb-top)와 같은 값 */
+@property --xa{syntax:"<number>";inherits:true;initial-value:.2}
+#rb-top{--xa:.2;position:fixed;z-index:8;right:24px;bottom:20px;width:38px;height:38px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:radial-gradient(closest-side,rgba(129,129,129,var(--xa)),rgba(255,255,255,var(--xa)));opacity:0;visibility:hidden;transition:--xa .3s ease,opacity .3s,visibility .3s,scale .3s ease-out}
+#rb-top.on{opacity:1;visibility:visible}#rb-top:focus-visible{--xa:.32}
+@media (hover:hover){#rb-top:hover{--xa:.32}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){#rb-top:hover{--sp:linear(0,.35 9%,1.05 20%,1.4 29%,1.25 38%,.8 50%,.88 60%,1.07 72%,1.02 85%,1);scale:1.12;transition:--xa .3s ease,opacity .3s,visibility .3s,scale .55s var(--sp)}}
+
+:root{--rb-gr:linear-gradient(180deg,rgba(74,9,13,.26),rgba(74,9,13,.17) 26%,rgba(74,9,13,.065) 56%,rgba(74,9,13,0) 85%)}
+#rabbit{isolation:isolate}
+#rabbit::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--rb-gr);opacity:var(--bur-k,1)}
+.site-nav::before{z-index:-2}
+.site-nav::after{content:"";position:absolute;left:-4000px;right:-4000px;top:0;height:40px;z-index:-1;pointer-events:none;background:var(--rb-gr) 0 0/100% 100vh no-repeat;opacity:var(--bur-k,1)}

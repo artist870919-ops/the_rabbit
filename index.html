@@ -2,33 +2,36 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{if(parent!==window&&parent.__PHONE_WRAP)return}catch(e){}if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700)location.replace('phone.html'+location.hash)})();</script>
+<script>if(/^#(rabbit|about)$/.test(location.hash))location.replace('rabbit.html')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>메인 페이지 코드 시안</title>
-<meta name="claude:search" content="김지현 포트폴리오 메인 한 페이지 코드 시안: 첫 화면 큰 알이 떨어져 헤더에서 토끼가 부화하고 툴 라벨이 튀어나옴, 글자를 밟고 뛰는 토끼, Selected Works 목차·목업 호버 미리보기와 토끼들, ABOUT 궤도 호버와 빼꼼 토끼. 메뉴바 텍스트 스크램블, 스크롤 배경색 전환.">
+<title>Hatched by Jihyun</title>
 <!-- 폰트: 큰 영문 Lusitana / 메뉴·캡션 Pretendard / 툴 라벨 IBM Plex Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lusitana:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nav01.css">
 <link rel="stylesheet" href="sections/intro/intro.css">
 <link rel="stylesheet" href="sections/header01/header01.css">
 <link rel="stylesheet" href="sections/works/works.css">
-<link rel="stylesheet" href="sections/about/about.css">
+<link rel="stylesheet" href="sections/footer/footer.css">
 </head>
 <body>
 
-<!-- ===== 공통 메뉴바 (피그마 위치 그대로, Pretendard + 텍스트 스크램블) ===== -->
 <nav class="site-nav" aria-label="메뉴">
   <a class="home" href="#intro" aria-label="처음으로"><i></i></a>
-  <a class="logo" href="#intro" style="left:46px;top:7px">Hatched by Jihyun</a>
-  <a href="#" style="left:234px;top:12px">Sketch</a>
-  <a href="#about" style="left:300px;top:12px">About</a>
-  <a href="detail/medongaule.html" style="left:362px;top:12px">Medongaule Garden</a>
-  <a href="detail/zara.html" style="left:500px;top:12px">ZARA Timeless</a>
-  <a href="detail/hm.html" style="left:607px;top:12px">H&amp;M Home</a>
-  <a href="detail/dewytree.html" style="left:697px;top:12px">Dewytree</a>
-  <a href="detail/innisfree.html" style="left:778px;top:12px">Innisfree</a>
-  <a class="contact" href="#about" style="left:1818px;top:11px">Contact</a>
+  <a class="logo" href="#intro">Hatched by Jihyun</a>
+  <a class="m" href="#intro" style="left:237px">Home</a>
+  <a class="m" id="mrab" href="rabbit.html" style="left:302px">Behind the Rabbit</a>
+  <a class="m p" id="mweb" href="detail/medongaule.html" style="left:443px" aria-haspopup="true">Web</a>
+  <a class="m p" id="mmot" href="detail/hm.html" style="left:501px" aria-haspopup="true">Motion</a>
+  <a class="s w" href="detail/medongaule.html" style="left:451px;top:38px">Web Design</a>
+  <a class="s w d2" href="detail/zara.html" style="left:451px;top:59px">Event Page Design</a>
+  <a class="s w d3" href="detail/dewytree.html" style="left:451px;top:79px">Banner Design</a>
+  <a class="s mo" href="detail/hm.html" style="left:509px;top:38px">Motion Graphic</a>
+  <a class="s mo d2" href="detail/innisfree.html" style="left:509px;top:59px">Ad Film</a>
+  <a class="contact" href="#footer" style="left:1790px;top:9px">Contact ↗</a>
 </nav>
 
 <!-- ===== 1. 첫 화면 → 헤더 (회색 → 버건디) ===== -->
@@ -37,54 +40,32 @@
     <div class="world" id="world">
     <div class="frame" id="frame">
       <h1 id="type" aria-label="I understand, I plan, then design hatches." style="margin:0;inset:0"></h1>
-      <div class="shadow" id="shadow" aria-hidden="true"><div class="sw"><svg viewBox="0 0 277 121.5"><defs><filter id="sb" x="0" y="0" width="277" height="121.5" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="8"/></filter></defs><ellipse cx="138.5" cy="60.75" rx="98.5" ry="20.75" fill="#4E3839" fill-opacity=".7" filter="url(#sb)"/></svg></div></div>
+      <div class="shadow" id="shadow" aria-hidden="true"><div class="sw"><svg viewBox="0 0 277 121.5"><defs><filter id="sb" x="0" y="0" width="277" height="121.5" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="8"/></filter></defs><ellipse cx="138.5" cy="60.75" rx="98.5" ry="20.75" fill="#4E3839" fill-opacity=".32" filter="url(#sb)"/></svg></div></div>
       <div class="big" id="big"><div class="rock"><img src="img/intro/egg.png" alt="연필 해칭으로 그린 큰 알"><img class="crk" src="img/intro/crack_1.png" alt=""></div></div>
-    
     </div>
-    <div class="hdr" id="hdr" aria-label="헤더"><div id="sent" aria-label="I learned objects then dressed spaces, kept an egg warm and quietly until it hatched on screen."></div><div id="rsh" aria-hidden="true"><svg viewBox="0 0 160 50"><defs><filter id="rsb" x="0" y="0" width="160" height="50" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="25" rx="64" ry="11" fill="#3A0A0C" fill-opacity=".75" filter="url(#rsb)"/></svg></div><div id="rab"></div></div>
+    <div class="hdr" id="hdr" aria-label="헤더"><div id="sent" aria-label="I learned objects then dressed spaces, kept an egg warm and quietly until it hatched on screen."></div><div id="rsh" aria-hidden="true"><svg viewBox="0 0 160 50"><defs><filter id="rsb" x="0" y="0" width="160" height="50" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="4"/></filter></defs><ellipse cx="80" cy="25" rx="64" ry="11" fill="#3A0A0C" fill-opacity=".32" filter="url(#rsb)"/></svg></div><div id="rab"></div></div>
     <div class="drop" id="drop" hidden><div class="part bot"><img src="img/intro/egg_plain.png" alt=""><img class="pen" src="img/intro/egg.png" alt=""><img class="crk" src="img/intro/crack_1.png" alt=""></div><div class="part cap"><img src="img/intro/egg_plain.png" alt=""><img class="pen" src="img/intro/egg.png" alt=""><img class="crk" src="img/intro/crack_1.png" alt=""></div></div>
-    
     </div>
   </div>
 </section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="pores" patternUnits="userSpaceOnUse" width="61" height="53" patternTransform="rotate(17)"><g fill="#81171C"><circle cx="19.8" cy="8.0" r="1.02"/><circle cx="4.4" cy="28.4" r="0.84"/><circle cx="3.5" cy="26.9" r="0.62"/><circle cx="26.5" cy="3.7" r="0.66"/><circle cx="25.9" cy="43.8" r="0.68"/><circle cx="13.6" cy="33.3" r="1.22"/></g></pattern></defs></svg>
 
-<!-- ===== 2. ABOUT (회색, 아래 버건디 띠) — 2026-12-17 지현: 첫 화면 다음으로 옮김 ===== -->
-<section class="sec" id="about" data-bg="gray" aria-label="About">
-<div class="ab-wrap"><div class="ab-st">
-
-<svg viewBox="0 0 1920 900"><defs><clipPath id="ab-cp"><rect width="1920" height="661"/></clipPath></defs>
-<g clip-path="url(#ab-cp)"><ellipse class="e" id="ab-el" cx="960" cy="677.5" rx="392" ry="535.5" style="--d:-1"/><ellipse class="e" id="ab-ef" cx="660.5" cy="671" rx="299.5" ry="420" style="--d:1"/><ellipse class="e" id="ab-es" cx="1259.5" cy="671" rx="299.5" ry="420" style="--d:-1"/><ellipse class="e" id="ab-eg" cx="367.5" cy="671" rx="200.5" ry="280" style="--d:1"/><ellipse class="e" id="ab-en" cx="1552.5" cy="671" rx="200.5" ry="280" style="--d:-1"/></g>
-<g clip-path="url(#ab-cp)"><path class="fill" id="ab-fl" d="M 568.0 677.5 A 392 535.5 0 0 1 1352.0 677.5"/><path class="fill" id="ab-ff" d="M 361.0 671 A 299.5 420 0 0 1 960.0 671"/><path class="fill" id="ab-fs" d="M 960.0 671 A 299.5 420 0 0 1 1559.0 671"/><path class="fill" id="ab-fg" d="M 167.0 671 A 200.5 280 0 0 1 568.0 671"/><path class="fill" id="ab-fn" d="M 1352.0 671 A 200.5 280 0 0 1 1753.0 671"/></g>
-<path class="v" transform="translate(170 466)" d="M 0 197 C 73 150.36 278.39 0 789.75 0 C 1301.11 0 1511 151.48 1585 197"/>
-<circle class="dt" id="ab-dl" cx="960" cy="142" r="5.5"/><circle class="hit" data-k="l" cx="960" cy="142" r="18"/><circle class="dt" id="ab-df" cx="716.08" cy="258.3" r="5.5"/><circle class="hit" data-k="f" cx="716.08" cy="258.3" r="18"/><circle class="dt" id="ab-ds" cx="1203.92" cy="258.3" r="5.5"/><circle class="hit" data-k="s" cx="1203.92" cy="258.3" r="18"/><circle class="dt" id="ab-dg" cx="429.01" cy="404.5" r="5.5"/><circle class="hit" data-k="g" cx="429.01" cy="404.5" r="18"/><circle class="dt" id="ab-dn" cx="1490.99" cy="404.5" r="5.5"/><circle class="hit" data-k="n" cx="1490.99" cy="404.5" r="18"/></svg>
-<div class="ab-band"></div>
-<div class="ab-egg"><img src="img/about/egg.jpg" alt="첫 화면 알"></div>
-<img class="ab ab-rbB" alt="">
-<div class="ab-box"><div class="ab-ph">사진 자리</div><img data-p="g" src="img/about/photo_exhibition.jpg" alt="졸업전시"><img data-p="g" src="img/about/photo_graduation.jpg" alt="졸업식"><img data-p="f" src="img/about/photo_vmd_window.jpg" alt="VMD 쇼윈도"><img data-p="f" src="img/about/photo_vmd_glory.jpg" alt="VMD 매장"><img data-p="ns" src="img/about/photo_nest_white.jpg" alt="하얀 식탁"><img data-p="ns" src="img/about/photo_nest_xmas.jpg" alt="크리스마스 식탁"><img data-p="l" src="img/about/photo_leap_rabbits.jpg" alt="토끼 그림"></div>
-<img class="ab ab-rbP" alt="">
-<div class="z" data-k="l" style="left:956px;top:108px;width:66px;height:26px"></div><div class="z" data-k="f" style="left:649px;top:221px;width:72px;height:26px"></div><div class="z" data-k="s" style="left:1198px;top:221px;width:74px;height:26px"></div><div class="z" data-k="g" style="left:349px;top:367px;width:85px;height:26px"></div><div class="z" data-k="n" style="left:1486px;top:367px;width:61px;height:26px"></div><div class="z bz" data-k="l" style="left:960px;top:696px;width:208px;height:100px"></div><div class="z bz" data-k="g" style="left:1196px;top:696px;width:200px;height:100px"></div><div class="z bz" data-k="f" style="left:1405px;top:696px;width:215px;height:100px"></div><div class="z bz" data-k="n" style="left:1631px;top:696px;width:208px;height:100px"></div>
-
-</div></div>
-</section>
-
-<!-- ABOUT 아래 버건디 띠가 이어지는 구간(2026-12-17 지현 "버건디를 연장해") -->
-<div class="sec" id="ab-after" data-bg="burgundy" data-bg-from="1.0" data-bg-to="0.98" aria-hidden="true"></div>
-
-<!-- ===== 3. header_01 글자 밟는 토끼 (회색) ===== -->
-<section class="sec" id="header01" data-bg="gray" data-bg-from="0.5" data-bg-to="0" aria-label="소개 문장">
+<!-- ===== 2. header_01 글자 밟는 토끼 (회색) ===== -->
+<section class="sec" id="header01" data-bg="gray" aria-label="소개 문장">
   <div class="h01-wrap"><div class="h01-stage">
     <span class="h01-sig">PORTFOLIO BY KIM JIHYUN, 2026</span>
     <div class="h01-sh"></div><img class="h01-r" alt="">
   </div></div>
 </section>
 
-<!-- ===== 4. Selected Works (버건디, 끝) ===== -->
+<!-- ===== 3. Selected Works · 작품 미리보기 (버건디) + 4. 푸터 (청록): 맨 끝에서 같이 멈춤 ===== -->
+<div class="foot-pin">
 <section class="sec" id="works" data-bg="burgundy" aria-label="Selected Works">
-<div id="sw-wrap"><div id="sw-st">
+<div id="sw-wrap"><div id="sw-st"><i id="sw-cap" aria-hidden="true"></i>
 
 <h2 id="sw-title" aria-label="Selected Works"><span class="w"><span>SELECTED</span></span> <span class="w"><span>WORKS</span></span></h2>
 
+<div class="sh2" id="sh-groom"></div> 
 <img id="sw-gr" alt="" style="z-index:7;position:absolute;left:1702.75px;top:2746px;width:103.5px;height:199px;pointer-events:none">
 <div id="sw-idx">
 <p class="lead">I start with the people who will use it, then plan, then design.
@@ -93,15 +74,15 @@ a motion piece,
 a set of banners and a team film.</span></p>
 <div class="est">©EST 2026</div>
 <ol>
-<li data-w="0" style="top:137px"><span class="t">Medongaule Garden</span><span class="c">WEB REDESIGN</span></li>
+<li data-w="0" style="top:137px"><span class="t">Medongaule Garden</span><span class="c">WEB DESIGN</span></li>
 <li data-w="1" style="top:176px"><span class="t">ZARA Timeless</span><span class="c">EVENT PAGE</span></li>
-<li data-w="2" style="top:215px"><span class="t">Innisfree</span><span class="c">TEAM FILM</span></li>
+<li data-w="2" style="top:215px"><span class="t">Innisfree</span><span class="c">AD FILM</span></li>
 <li data-w="3" style="top:254px"><span class="t">H&amp;M Home</span><span class="c">MOTION GRAPHIC</span></li>
 <li data-w="4" style="top:293px"><span class="t">Dewytree</span><span class="c">BANNER</span></li>
 </ol>
-<div class="note">All works are non-commercial study projects.</div>
 </div>
 <div id="sw-pvs"></div>
+<div class="sh2" id="sh-back"></div>
 <img class="r" id="sw-bk" alt="">
 <div id="sw-sh"></div>
 <img class="r" id="sw-rb" alt="">
@@ -109,15 +90,28 @@ a set of banners and a team film.</span></p>
 </div></div>
 </section>
 
+<footer id="footer" data-bg="foot" data-bg-from=".85" data-bg-to=".4">
+  <p class="ln a">THE EGG IS OPEN. THE RABBIT IS OUT. THE WORK IS HERE.</p>
+  <p class="ln b">SO AM I. SAY HELLO, ASK ANYTHING, STAY A WHILE.</p>
+  <div class="info"><b>Kim Jihyun</b><a href="mailto:artist870919@gmail.com">artist870919@gmail.com</a><span>Web &amp; Motion Design, 2026</span><span>All works are non-commercial study projects.</span><!-- 이력서가 생기면 이 줄에: <a href="resume.pdf">Résumé PDF</a> --></div>
+  <button type="button" id="totop" aria-label="맨 위로"><svg width="8" height="10" viewBox="-1.17 -1 8 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.83 0V8M2.83 0L5.66 2.83M2.83 0L0 2.83"/></svg></button>
+</footer>
+</div>
+<div class="foot-run" aria-hidden="true"></div>
+
 <script src="js/bg-scroll.js"></script>
+<script src="js/jump.js"></script>
 <script src="js/smooth-scroll.js"></script>
 <script src="js/nav-scramble.js"></script>
+<script src="js/nav01.js"></script>
 <script src="js/home-rabbit.js"></script>
 <script src="sections/intro/intro-parts.js"></script>
 <script src="sections/intro/intro.js"></script>
 <script src="sections/header01/header01-data.js"></script>
 <script src="sections/header01/header01.js"></script>
 <script src="sections/works/works.js"></script>
-<script src="sections/about/about.js"></script>
+<script src="sections/footer/footer.js"></script>
+<script src="js/scroll-btn.js"></script>
+<script src="js/sbar.js"></script>
 </body>
 </html>

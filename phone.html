@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hatched by Jihyun · 휴대폰으로 데스크탑 보기</title>
+<script>window.__PHONE_WRAP = true;</script>
+<style>
+html,body{margin:0;height:100%;background:#1c1c1c;overflow:hidden;overscroll-behavior:none}
+#stage{position:fixed;inset:0;overflow:hidden}
+#box{position:absolute;left:0;top:0;width:1920px;height:900px;transform-origin:0 0;background:#B6B6B6}
+#box iframe{display:block;width:1920px;height:900px;border:0}
+</style>
+</head>
+<body>
+<div id="stage"><div id="box"><iframe id="f" title="Hatched by Jihyun 데스크탑 화면" src="index.html"></iframe></div></div>
+<script>
+const W = 1920, H = 900, box = document.getElementById('box'), fr = document.getElementById('f');
+// 휴대폰 화면 안에 1920×900이 다 들어오게 축소, 가운데 정렬
+function fit() {
+  const st = document.getElementById('stage'), vw = st.clientWidth, vh = st.clientHeight, k = Math.min(vw / W, vh / H);
+  box.style.transform = `translate(${(vw - W * k) / 2}px,${(vh - H * k) / 2}px) scale(${k})`;
+}
+fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 200));
+document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });   // 바깥(검은 여백) 쓸어도 흔들리지 않게
+
+// 사이트 안에 '손가락 → 마우스 휠' 연결을 심음(페이지가 바뀔 때마다 다시)
+fr.addEventListener('load', () => {
+  let w, d;
+  try { w = fr.contentWindow; d = w.document; } catch (_) { return; }
+  if (w.__touchWheel) return; w.__touchWheel = true;
+  const GAIN = 1.6;                 // 쓸어내린 거리 → 휠 거리 배율
+  let y0 = null, x0 = 0, last = 0, v = 0, tLast = 0, raf = 0, moved = false;
+  const wheel = (dy, x, y) => {
+    const t = d.elementFromPoint(Math.max(0, Math.min(W - 1, x)), Math.max(0, Math.min(H - 1, y))) || d.documentElement;
+    const ev = new w.WheelEvent('wheel', { deltaY: dy, deltaMode: 0, clientX: x, clientY: y, bubbles: true, cancelable: true });
+    t.dispatchEvent(ev);
+    // 아무도 휠을 맡지 않으면(데스크탑에선 브라우저가 그냥 스크롤하는 경우) 직접 스크롤
+    if (!ev.defaultPrevented && d.documentElement.style.overflow !== 'hidden') w.scrollBy(0, dy);
+  };
+  w.addEventListener('touchstart', e => {
+    cancelAnimationFrame(raf); v = 0; moved = false;
+    y0 = last = e.touches[0].clientY; x0 = e.touches[0].clientX; tLast = performance.now();
+  }, { passive: true });
+  w.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    const y = e.touches[0].clientY, x = e.touches[0].clientX;
+    if (!moved && Math.abs(y - y0) < 8 && Math.abs(x - x0) < 8) return;   // 톡 누르기는 클릭으로 남겨 둠
+    moved = true;
+    if (e.defaultPrevented) { last = y; return; }   // 첫 화면 알처럼 사이트가 직접 맡는 곳
+    e.preventDefault();
+    const dy = (last - y) * GAIN, now = performance.now();
+    v = dy / Math.max(8, now - tLast) * 16; tLast = now; last = y;
+    if (dy) wheel(dy, x, y);
+  }, { passive: false });
+  w.addEventListener('touchend', e => {
+    if (!moved || performance.now() - tLast > 90) { y0 = null; return; }
+    const x = x0, y = last; y0 = null;
+    const step = () => { v *= 0.93; if (Math.abs(v) < 0.6) return; wheel(v, x, y); raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);   // 손을 떼도 휠처럼 조금 더 굴러감
+  }, { passive: true });
+});
+</script>
+</body>
+</html>

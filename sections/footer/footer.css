@@ -1,0 +1,30 @@
+/* Hatched by Jihyun · 푸터 모양 */
+:root{--u:min(100vw / 1920,100vh / 900)}
+#footer{position:relative;height:100vh;overflow:hidden;box-sizing:border-box;color:var(--bur)}
+/* 마지막 화면 멈춤: .foot-pin(작업 끝 + 푸터)은 맨 아래에서 고정(top은 footer.js), .foot-run 만큼 더 스크롤 */
+.foot-pin{position:sticky}
+.foot-run{height:calc(var(--u)*2400)}
+/* 토끼 원: 크기 --s, 바깥 반지름 --r 은 footer.js에서 넣음 */
+#footer .ring{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+#footer .ring i{position:absolute;left:calc(var(--u)*var(--s)/-2);top:calc(var(--u)*var(--r)*-1);width:calc(var(--u)*var(--s));height:calc(var(--u)*var(--s)*1.041);
+  transform-origin:50% calc(var(--u)*var(--r));background:url(../../img/footer/run_strip.webp) 0 0/1000% 100% no-repeat}
+#footer .half{position:absolute;left:50%;right:0;top:0;bottom:0;overflow:hidden}
+#footer .half .ring{left:0}
+#footer .ln{position:absolute;left:0;top:50%;margin:0;white-space:nowrap;font:400 calc(var(--u)*60)/1 Lusitana,Georgia,serif;letter-spacing:-.035em;will-change:transform}
+#footer .info{position:absolute;left:0;right:0;bottom:var(--b);display:flex;flex-direction:column;align-items:center;text-align:center;font:500 max(12px,calc(var(--u)*14))/1.714 Pretendard,"Helvetica Neue",sans-serif;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase;--b:calc(var(--u)*13);transform:translateY(calc(100% + var(--b)));opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s ease,visibility 0s .7s}
+#footer .info.on{transform:none;opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity 1s cubic-bezier(.3,.4,.6,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){#footer .info,#footer .info.on{transform:none;transition:none}}
+#footer .info b{font-weight:400;letter-spacing:-.04em}
+@property --xa{syntax:"<number>";inherits:true;initial-value:.2}
+#totop{--xa:.2;position:absolute;right:24px;bottom:20px;width:38px;height:38px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:radial-gradient(closest-side,rgba(129,129,129,var(--xa)),rgba(255,255,255,var(--xa)));transition:--xa .3s ease,scale .3s ease-out}
+#totop:focus-visible{--xa:.32;outline:1px solid currentColor;outline-offset:3px}
+@media (hover:hover){#totop:hover{--xa:.32}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){#totop:hover{--sp:linear(0,.35 9%,1.05 20%,1.4 29%,1.25 38%,.8 50%,.88 60%,1.07 72%,1.02 85%,1);scale:1.12;transition:--xa .3s ease,scale .55s var(--sp)}}
+#footer a{color:inherit;text-decoration:none}
+#footer .info a{text-transform:none;transition:-webkit-text-stroke-color .25s;-webkit-text-stroke:.6px transparent}
+@media (hover:hover){#footer .info a:hover{-webkit-text-stroke-color:currentColor}}
+#footer .info a:focus-visible{-webkit-text-stroke-color:currentColor}
+#footer a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+@media(max-aspect-ratio:1/1){:root{--u:min(100vw / 860,100vh / 900)}}
+/* 좁은 화면: 마지막 줄이 맨 위로 버튼과 겹치지 않게 버튼 위로 */
+@media(max-width:700px){#footer .info{--b:70px}}

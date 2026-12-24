@@ -1,11 +1,4 @@
-/* =========================================================
-   메뉴바: 텍스트 스크램블 (2026-12-16 지현 확정)
-   헤더 툴 라벨과 같은 효과 = 글자 수만큼 랜덤 알파벳이 바뀌다가
-   왼쪽부터 한 글자씩 올바른 글자로 고정.
-   - 페이지 처음 열릴 때 메뉴 전체가 한 번
-   - 마우스를 올린 메뉴는 그 메뉴만 다시 한 번
-   값: 45ms마다 바뀜, 0.78초에 끝(헤더 라벨 최종 값과 같음)
-   ========================================================= */
+/* Hatched by Jihyun · 메뉴 글자 스크램블 효과 */
 (function () {
   const nav = document.querySelector('.site-nav');
   if (!nav) return;
@@ -49,5 +42,16 @@
   // 처음 열릴 때 메뉴 전체
   const first = () => links.forEach(scramble);
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', first); else first();
+  const dds = [...nav.querySelectorAll('.dd')];
+  const closeAll = except => dds.forEach(d => { if (d !== except) d.classList.remove('open'); });
+  dds.forEach(d => {
+    const subs = [...d.querySelectorAll('.sub a')];
+    d.addEventListener('mouseenter', () => subs.forEach(scramble));
+    d.querySelector('.cat').addEventListener('click', e => {
+      e.preventDefault(); closeAll(d);
+      if (d.classList.toggle('open')) subs.forEach(scramble);
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
   window.navScramble = scramble;
 })();

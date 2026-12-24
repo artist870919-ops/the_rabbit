@@ -1,12 +1,6 @@
-/* =========================================================
-   섹션 1. 첫 화면(loading 205:75) → 헤더(header_intro 2:12)
-   시안: https://claude.ai/artifact/5UhvPKFWfSA8PKpCGUP1oG (2026-12-16 확정본)
-   값은 시안 그대로. 바뀐 것: 메뉴는 공통 메뉴바로, 배경색은 js/bg-scroll.js로,
-   2026-12-16 지현 요청으로 헤더의 '알 토끼'(부화 토끼)만 80%.
-   ========================================================= */
+/* Hatched by Jihyun · 첫 화면 모양 */
 #intro{height:320vh;position:relative}
 #intro .stage{position:sticky;top:0;height:100vh;overflow:hidden;-webkit-user-select:none;user-select:none}  /* 그림·글자 위 클릭에 커서·선택 표시 안 생기게 */
-/* 1920x900 피그마 프레임을 화면에 맞춰 축소 */
 #intro .world{position:absolute;left:50%;top:0;width:1920px;height:1800px;transform-origin:0 0}
 #intro .frame{position:absolute;left:0;top:0;width:1920px;height:900px;perspective:2600px}
 #intro .frame > *{position:absolute}
@@ -28,7 +22,6 @@
 #intro .e .shake{width:100%;height:100%}
 #intro .e:nth-of-type(1) .shake{animation:intro-jit 2.6s ease-in-out infinite}
 #intro .e:nth-of-type(2) .shake{animation:intro-jit 2.6s ease-in-out 1.3s infinite}
-/* 알 속 토끼(지현 12-17): 숨쉬기(바닥 기준 세로 2.5%·가로 1%, 3.8초) + 알 흔들림을 반 박자 늦게 절반 세기로 따라옴 */
 #intro .e .bun{transform-box:fill-box;transform-origin:50% 100%;animation:intro-breath 3.8s ease-in-out infinite}
 #intro .e .sway{transform-box:fill-box;transform-origin:50% 100%;animation:intro-lag 2.6s ease-in-out infinite}
 #intro .e:nth-of-type(2) .bun{animation-delay:-1.7s}
@@ -55,7 +48,6 @@
 #intro .part{position:absolute;inset:0}
 #intro .part.bot{clip-path:polygon(-2% 54.38%, 1.13% 54.38%, 3.84% 45.94%, 6.54% 46.92%, 9.24% 47.12%, 11.94% 46.13%, 14.64% 44.37%, 17.34% 45.74%, 20.04% 47.9%, 22.74% 49.86%, 25.44% 52.41%, 28.14% 52.22%, 30.84% 50.26%, 33.54% 49.08%, 36.24% 49.08%, 38.95% 49.67%, 41.65% 50.45%, 44.35% 51.04%, 47.05% 52.22%, 49.75% 51.24%, 52.45% 51.43%, 55.15% 51.82%, 57.85% 51.04%, 60.55% 50.84%, 63.25% 51.24%, 65.95% 52.02%, 68.65% 52.02%, 71.36% 51.63%, 74.06% 51.43%, 76.76% 51.04%, 79.46% 51.63%, 82.16% 51.82%, 84.86% 50.45%, 87.56% 51.43%, 90.26% 52.41%, 92.96% 53.39%, 95.66% 52.41%, 98.36% 54.38%, 102% 54.38%, 102% 102%, -2% 102%)}
 #intro .part.cap{clip-path:polygon(-2% -2%, 102% -2%, 102% 54.38%, 98.36% 54.38%, 95.66% 52.41%, 92.96% 53.39%, 90.26% 52.41%, 87.56% 51.43%, 84.86% 50.45%, 82.16% 51.82%, 79.46% 51.63%, 76.76% 51.04%, 74.06% 51.43%, 71.36% 51.63%, 68.65% 52.02%, 65.95% 52.02%, 63.25% 51.24%, 60.55% 50.84%, 57.85% 51.04%, 55.15% 51.82%, 52.45% 51.43%, 49.75% 51.24%, 47.05% 52.22%, 44.35% 51.04%, 41.65% 50.45%, 38.95% 49.67%, 36.24% 49.08%, 33.54% 49.08%, 30.84% 50.26%, 28.14% 52.22%, 25.44% 52.41%, 22.74% 49.86%, 20.04% 47.9%, 17.34% 45.74%, 14.64% 44.37%, 11.94% 46.13%, 9.24% 47.12%, 6.54% 46.92%, 3.84% 45.94%, 1.13% 54.38%, -2% 54.38%);transform-origin:30% 45%}
-/* 착지: 윗 껍데기는 바로 없애고(지현), 아래 껍데기는 부화 01 껍데기와 겹쳐 토끼 뒤에서 사라짐 */
 #intro .drop.open{z-index:0}
 #intro .drop.open .cap{visibility:hidden}
 #intro .drop.open .bot{opacity:0;transition:opacity .15s linear}
@@ -65,7 +57,6 @@
 /* ---- 헤더: 부화 토끼(위치·크기는 intro.js의 RAB_K로 계산, 80%) ---- */
 #intro #rab{position:absolute;transform-origin:50% 100%}
 #intro #rab img{position:absolute;left:0;top:0;width:100%;visibility:hidden}
-/* 지현: 착지 순간 토끼 알이 위아래로 작게 두 번 반동 */
 #intro #rab.bump{animation:intro-bump .8s ease-out}
 @keyframes intro-bump{0%{transform:none}14%{transform:translateY(11px) scaleY(.94)}32%{transform:translateY(-9px) scaleY(1.03)}52%{transform:translateY(5px) scaleY(.97)}72%{transform:translateY(-4px) scaleY(1.012)}88%{transform:translateY(1px)}100%{transform:none}}
 /* 토끼 알 그림자: 로딩 알 그림자와 같은 느낌, 반동 때 위로 뜨면 작고 옅어짐 (크기는 intro.js에서 80%로) */
@@ -76,7 +67,7 @@
 @keyframes intro-rshb{0%{transform:none}14%{transform:scaleX(1.08);opacity:1}32%{transform:scaleX(.86);opacity:.7}52%{transform:scaleX(1.04)}72%{transform:scaleX(.93);opacity:.85}100%{transform:none;opacity:1}}
 
 /* ---- 툴 라벨 7개: 점이 별똥별처럼 날아가 그 자리에서 스크램블 ---- */
-#intro .lb{position:absolute;font:500 14px/18px "IBM Plex Mono",monospace;color:#B6B6B6;white-space:pre}
+#intro .lb{position:absolute;font:500 16px/20px "IBM Plex Mono",monospace; color:#B6B6B6;white-space:pre}
 #intro .lb.pre{font-family:Pretendard,sans-serif}
 #intro .dot{position:absolute;width:4px;height:4px;background:#B6B6B6;opacity:0}
 #intro #trail{position:absolute;left:0;top:0;width:1920px;height:900px;overflow:visible;pointer-events:none}

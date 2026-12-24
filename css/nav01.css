@@ -1,0 +1,20 @@
+/* Hatched by Jihyun · 공통: 메뉴 펼침 */
+.site-nav .logo{left:46px!important;top:7px!important;font:500 22px/1.2 Pretendard,sans-serif;letter-spacing:-.06em;color:var(--nav-color)}
+.site-nav .m,.site-nav .s{top:12px;font:400 16px/1.2 Pretendard,sans-serif;letter-spacing:-.07em;color:var(--nav0,#81171C);padding-left:0;transition:color .4s,padding-left .35s cubic-bezier(.3,0,.2,1)}
+.site-nav .m::before,.site-nav .s::before{content:"";position:absolute;left:0;top:3px;width:4px;height:4px;background:currentColor;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.site-nav .s{font-size:14px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.3,0,.2,1),color .4s,padding-left .35s cubic-bezier(.3,0,.2,1)}
+.site-nav .s::before{top:4px;width:3px;height:3px}
+.site-nav .m:hover,.site-nav .m.par,.site-nav .m.on{padding-left:8px;color:var(--navon,#81171C)}
+.site-nav .s:hover{padding-left:6px;color:var(--navon,#81171C)}
+.site-nav .m:hover::before,.site-nav .m.par::before,.site-nav .m.on::before,.site-nav .s:hover::before{transform:scale(1)}
+.site-nav .s.open{opacity:1;transform:none;pointer-events:auto}
+.site-nav .s.open.d2{transition-delay:.04s}.site-nav .s.open.d3{transition-delay:.08s}
+.site-nav .s.soon{cursor:default}
+
+/* 다른 메뉴에 마우스를 올리면 그것만 선택 결과로(상세와 같은 규칙) */
+.site-nav:has(.m:hover) .m.on:not(:hover),.site-nav:has(.s.open) .m.on{padding-left:0;color:var(--nav0,#81171C)}
+.site-nav:has(.m:hover) .m.on:not(:hover)::before,.site-nav:has(.s.open) .m.on::before{transform:scale(0)}
+.site-nav a.m[aria-current]::before{left:0;top:3px;margin-top:0;border-radius:0}
+.site-nav::before{transition:height .45s cubic-bezier(.3,0,.2,1)}
+.site-nav.subopen::before{height:108px}
+.site-nav .contact{font:600 18px/normal Pretendard,sans-serif!important;letter-spacing:-.03em;color:var(--nav-color)}
