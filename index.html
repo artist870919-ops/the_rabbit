@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{if(parent!==window&&parent.__PHONE_WRAP)return}catch(e){}if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700)location.replace('phone.html'+location.hash)})();</script>
 <script>if(/^#(rabbit|about)$/.test(location.hash))location.replace('rabbit.html')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){function f(){if((matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700))location.replace('m/'+({'#works':'#v3-4','#footer':'#v3-6','#rabbit':'#v3-7','#about':'#v3-8'}[location.hash]||''))}f();addEventListener('resize',f)})();</script>
 <title>Hatched by Jihyun</title>
 <link rel="icon" href="img/nav/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/nav/favicon-32.png" sizes="32x32" type="image/png">
