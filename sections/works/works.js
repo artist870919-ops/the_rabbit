@@ -5,7 +5,7 @@ const RB='img/works/rabbit/', PV='img/works/preview/';
 const I={"flop_01o":"","flop_01":"","back_01":RB+"back_01.png","back_02":RB+"back_02.png","back_03":RB+"back_03.png","back_04":RB+"back_04.png","back_05":RB+"back_05.png","back_06":RB+"back_06.png","back_07":RB+"back_07.png","back_08":RB+"back_08.png","run_01":RB+"run_01.png","run_02":RB+"run_02.png","run_03":RB+"run_03.png","run_04":RB+"run_04.png","run_05":RB+"run_05.png","run_06":RB+"run_06.png","run_07":RB+"run_07.png","run_08":RB+"run_08.png","run_09":RB+"run_09.png","run_10":RB+"run_10.png","look_01":RB+"look_01.png","look_02":RB+"look_02.png","look_03":RB+"look_03.png","look_04":RB+"look_04.png","look_05":RB+"look_05.png","look_06":RB+"look_06.png","look_07":RB+"look_07.png","look_08":RB+"look_08.png","look_09":RB+"look_09.png","look_10":RB+"look_10.png"},M={"flop":[0,0,0,0],"run": [167.0, 173.9, 95.6, 176.5], "look": [134.6, 173.4, 63.8, 178.3]},BB=[278.5, 472.0, 471.1, 130.4];
 const sec=document.getElementById('works'),st=document.getElementById('sw-st'),wrap=document.getElementById('sw-wrap');
 const secTop=()=>sec.getBoundingClientRect().top+scrollY;   // 한 페이지 안에서 이 섹션의 위치
-let S=1;const fit=()=>{S=document.documentElement.clientWidth/1920;st.style.transform=`scale(${S})`;wrap.style.height=2962*S+'px' };fit();addEventListener('resize',fit);
+let S=1;const fit=()=>{S=document.documentElement.clientWidth/1920;st.style.transform=`scale(${S})`;wrap.style.height=(window.LAP&&S<.923?LAP.H:2962)*S+'px' };fit();addEventListener('resize',fit);
 Object.values(I).forEach(src=>{const im=new Image();im.src=src});
 // back rabbit
 const bk=document.getElementById('sw-bk');{bk.style.width='108px';bk.style.height='183px';bk.style.left='529px';bk.style.top='934px'}
@@ -14,7 +14,7 @@ function bplay(seq){bq.forEach(clearTimeout);bq=[];let t=0;seq.forEach(([n,d])=>
 let hov=false;
 setInterval(()=>{if(!hov)bplay([['02',120],['03',120],['04',1100],['03',120],['02',120],['01',0]])},6500);
 // hopping rabbit v3 — 느긋한 토끼(예비동작→빠른 도약→포물선 체공→착지 흡수→쉬기)
-const rb=document.getElementById('sw-rb'),sh=document.getElementById('sw-sh');const G=2036,K=0.72;Object.assign(I,{"flop_01":RB+"flop_01.png","flop_02":RB+"flop_02.png","flop_03":RB+"flop_03.png","flop_04":RB+"flop_04.png"});M.flop=[208.33, 114.58, 104.165, 110.41];
+const rb=document.getElementById('sw-rb'),sh=document.getElementById('sw-sh');let G=2036;const K=0.72;Object.assign(I,{"flop_01":RB+"flop_01.png","flop_02":RB+"flop_02.png","flop_03":RB+"flop_03.png","flop_04":RB+"flop_04.png"});M.flop=[208.33, 114.58, 104.165, 110.41];
 var FL=false;function put(n,X,lift){const m=M[n.startsWith('run')?'run':n.startsWith('flop')?'flop':'look'];rb.style.transform=FL?'scaleX(-1)':'';if(rb.dataset.n!==n){rb.src=I[n];rb.dataset.n=n}
  rb.style.width=m[0]*K+'px';rb.style.height=m[1]*K+'px';rb.style.left=(X-(FL?m[0]-m[2]:m[2])*K)+'px';rb.style.top=(G-m[3]*K-lift)+'px';
  const k=Math.max(.3,1-lift/110);sh.style.width=64*k+'px';sh.style.left=(X-32*k)+'px';sh.style.top=(G-5)+'px';sh.style.opacity=k}
@@ -37,7 +37,7 @@ var SP=0.6;function build(mode){const T=[];let x=-160,first=true,dir=1;
    if(i==1&&mode!=3)look();else if(i<P.length-1)rest(R[i%R.length]);});
  if(mode==4){
    T.length=0;dir=-1;x=2160;first=false;
-   hop(1775,62);rest(420);hop(1377,58);look();T.push({k:'ghost',ms:0,f:true});T.push({k:'w',ms:LDELAY});
+   hop(1775,62);rest(420);hop(window.LAP&&S<.923?LAP.look:1377,58);look();T.push({k:'ghost',ms:0,f:true});T.push({k:'w',ms:LDELAY});
    dir=1;x=-160;first=true;hop(181,52);rest(420);hop(504,62);rest(460);hop(830,50);
    rest(300);pose('run_01',500);pose('run_02',160);T.push({k:'end',n:'flop_01',f:false,l:0})}
  else if(mode==1){rest(300);pose('run_01',500);pose('run_02',160);T.push({k:'end',n:'flop_01'})}
@@ -84,6 +84,7 @@ const tm=null,i=0;
  const pvs=document.getElementById('sw-pvs');
  const V=W.map(r=>{const d=document.createElement('div');d.className='veil';box(d,r);pvs.appendChild(d);return d});
  const Hs=W.map(r=>{const d=document.createElement('div');d.className='hit';box(d,r);pvs.appendChild(d);return d});
+ const W0=W.map(r=>[...r]),relay=()=>{const on=window.LAP&&S<.923,n=on?LAP.W:W0;G=on?LAP.G:2036;W.forEach((r,i)=>{n[i].forEach((v,j)=>r[j]=v);box(V[i],r);box(Hs[i],r)})};relay();addEventListener('resize',relay);
  const DT=['medongaule','zara','innisfree','hm','dewytree'];Hs.forEach((d,i)=>d.addEventListener('click',()=>{location.href='detail/'+DT[i]+'.html'})); 
  const IT=['<video src="'+PV+'pv_medongaule.mp4" muted loop playsinline preload="auto"></video>',
   '<div class="sc"><img src="'+PV+'pv_zara.jpg" alt=""></div>',

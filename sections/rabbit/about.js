@@ -19,13 +19,13 @@ function draw(k){cancelAnimationFrame(raf);if(fl){fl.style.opacity=0}
  fl=sec.querySelector('#ab-f'+k);const L=fl.getTotalLength(),DUR=1100;fl.style.strokeDasharray=L+' '+L;fl.style.strokeDashoffset=L;fl.style.opacity=1;let t0=null;
  const step=now=>{if(t0===null)t0=now;const u=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-u,3);fl.style.strokeDashoffset=L*(1-e);if(u<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 const CARD={
- g:['GROUNDING','중앙대학교에서 제품디자인을 배웠습니다. 쓰는 사람을 먼저 생각하는 법을 익혔습니다.',429.01,404.5,1],
- f:['FIRST HOP','메트로시티 VMD로 2년 2개월 동안 매장과 쇼윈도를 기획하고 연출했습니다.',716.08,258.3,1],
+ g:['GROUNDING','중앙대학교에서 제품디자인을 배웠습니다. 사용하는 사람을 먼저 생각하는 법을 익혔습니다.',429.01,404.5,1],
+ f:['FIRST HOP','메트로시티와 AIDP Corp.에서 VMD로 약 4년 6개월 동안 매장과 쇼윈도를 기획하고 연출했습니다.',716.08,258.3,1],
  l:['THE LEAP','2026년, 웹디자인을 배우며 다시 뛰어올랐습니다. 이해하고, 계획하고, 디자인합니다.',960,142,1],
  s:['STILLNESS','조용히 숨을 고른 시간.',1203.92,258.3,-1],
  n:['NESTING','가정을 꾸리고, 알을 품은 시간.',1490.99,404.5,-1]};
 const card=document.createElement('div');card.className='ab-card';card.setAttribute('aria-live','polite');st.appendChild(card);
-function cardShow(k){if(!k){card.classList.remove('on');return}const c=CARD[k],W=240+2;
+function cardShow(k){if(!k){card.classList.remove('on');return}const c=CARD[k],W=240*(window.LAP?LAP.card:1)+2;
  card.innerHTML=`<b>${c[0]}</b><p>${c[1]}</p>`;card.style.left=(c[4]>0?c[2]+16:c[2]-16-W)+'px';card.style.top=(c[3]+16)+'px';card.classList.add('on')}
 let tm=null,n=0,pin=null,cur=null;
 function show(k){if(k===cur)return;cur=k;cardShow(k); clearInterval(tm);imgs.forEach(i=>i.classList.remove('on'));
@@ -35,6 +35,7 @@ function show(k){if(k===cur)return;cur=k;cardShow(k); clearInterval(tm);imgs.for
  if(!st.classList.contains('act'))peek();
  st.classList.add('act');sec.querySelector('#ab-e'+k).classList.add('on');sec.querySelector('#ab-d'+k).classList.add('on');
  const set=imgs.filter(i=>i.dataset.p.includes(k));ph.style.display=set.length?'none':'flex';
+ if(k==='s')set.reverse();
  if(set.length){n=0;set[0].classList.add('on');if(set.length>1)tm=setInterval(()=>{set[n].classList.remove('on');n=(n+1)%set.length;set[n].classList.add('on')},1600)}}
 sec.querySelectorAll('.hit,.z').forEach(z=>{const k=z.dataset.k;
  z.addEventListener('mouseenter',()=>show(k));z.addEventListener('mouseleave',()=>show(pin));

@@ -1,0 +1,52 @@
+/* Hatched by Jihyun · 노트북 화면: 작은 글자가 너무 작아지지 않게 */
+:root{--zn:1;--zw:1;--rm:1;--rs:1;--r16:1;--r15:1;--r14:1;--r13:1;--g16:1;--g15:1;--g13:1}
+/* 메뉴 */
+.site-nav .m{font-size:calc(16px*var(--rm));top:calc(12px - 15.2px*(var(--rm) - 1))}
+.site-nav .s{font-size:calc(14px*var(--rs))}
+.site-nav .m::before,.site-nav a.m[aria-current]::before{top:calc(3px*var(--rm))}
+.site-nav.subopen::before{height:calc(108px*var(--rs))}
+.site-nav.subopen::after{height:calc(108px*var(--rs))}
+#hdr #menu a{font-size:calc(var(--u)*16*var(--rm));top:calc(var(--u)*(12 - 15.2*(var(--rm) - 1)))}
+#hdr .sub a{font-size:calc(var(--u)*14*var(--rs))}
+#hdr .sub{width:calc(var(--u)*900);height:calc(var(--u)*104*var(--rs))}
+/* 첫 화면 툴 라벨, 문장 아래 서명 */
+#intro .lb{font-size:max(16px,12px*var(--zn))}
+#header01 .h01-sig{left:auto;right:37.5px;font-size:max(14px,12px*var(--zn))}
+/* Gallery 왼쪽 목록 */
+#works #sw-idx .lead{font-size:calc(16px*var(--g16));line-height:calc(19.52px*var(--g16))}
+#works #sw-idx .est{font-size:calc(15px*var(--g15));top:calc(65px*var(--g16))}
+#works #sw-idx li .t{font-size:calc(16px*var(--g16))}
+#works #sw-idx li{width:calc(420px*var(--g16))}
+#works #sw-idx li .c{left:calc(262px*var(--g16));font-size:calc(13px*var(--g13));transform:translateY(calc(-13px*(var(--g13) - 1)))}
+/* Gallery 사진 밑 글 */
+.lcap,.llb,.lsm{display:none}
+.lap #works .lcap{display:block;position:absolute;color:#B6B6B6;font:600 calc(16px*var(--g16))/calc(22.3px*var(--g16)) Pretendard,sans-serif;letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.lap #works .lcap.end{color:var(--nav-color)}
+.lcap span{display:block}.lcap .k{position:absolute;left:240px;top:0}.lcap .k span{opacity:.4}.lcap .k .on{opacity:1}
+.lcap .y{font-weight:500;font-size:calc(13px*var(--g13))}
+.lap #works #sw-st::before{display:none}
+.lph{display:none}.lap #works .lph{display:block;position:absolute;background:url(../img/works/stage_bg.webp) no-repeat;pointer-events:none}
+#works #sw-idx li{margin-top:calc((var(--g16) - 1)*30px)}
+/* 토끼들: 사진이 줄거나 내려간 만큼 같이 */
+.lap #works #sw-bk,.lap #works #sh-back{margin-left:var(--bx);margin-top:var(--by)}
+.lap #works #sw-gr,.lap #works #sh-groom{margin-top:var(--gy)}
+.lap #works #sw-cap{display:none}
+/* Behind the Rabbit */
+#rabbit .t17{font-size:max(17px,12px*var(--zw))}
+#rabbit .tx{font-size:calc(16px*var(--r16));line-height:calc(27px*var(--r16))}
+#about .ab-col{font-size:calc(15px*var(--r15));line-height:calc(18px*var(--r15))}
+#about .ab-card{width:calc(240px*var(--r14))}
+#about .ab-card b{font-size:calc(15px*var(--r14));line-height:calc(20px*var(--r14))}
+#about .ab-card p{font-size:calc(14px*var(--r14));line-height:calc(22px*var(--r14))}
+.lap #about .ab-st{background-image:none,linear-gradient(var(--ab-top,#B6B6B6) 0 661px,var(--ab-band,#81171C) 661px)}
+.lap #about .llb{display:block;position:absolute;color:#81171C;font:600 calc(15px*var(--r15))/18px Pretendard,sans-serif;letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.lap #about .ab-band{clip-path:polygon(0 0,700px 0,700px 155px,0 155px)}
+.lap #about .lsm{display:block;position:absolute;left:168px;top:819px;color:#B6B6B6;font:400 calc(13px*var(--r13))/16px Pretendard,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+/* 상세페이지 */
+#info dt,#npanel .ninfo dt,.pv .chip,.memo li .n{font-size:max(var(--u)*12*var(--zw),var(--u)*14)}
+.skip,#before figcaption{font-size:max(var(--u)*12*var(--zw),var(--u)*16)}
+.p,#info dd,#stats span,.memo li .t,.rtxt b,.rtxt span,.ntx .nm{font-size:max(var(--u)*12*var(--zw),var(--u)*18)}
+/* 맨 위로 버튼: 화면과 같은 비율로 줄여 미리보기 모서리에 안 겹치게 */
+#totop,#rb-top{width:calc(100vw*38/1920);height:calc(100vw*38/1920);min-width:26px;min-height:26px;max-width:38px;max-height:38px;right:min(24px,100vw*24/1920);bottom:min(20px,100vw*20/1920)}
+/* 푸터 아래 글: 12px 아래로 안 작아지되, 아주 좁은 창에서는 비율대로 */
+#footer .info{font-size:max(var(--u)*14,min(12px,var(--u)*24))}

@@ -30,7 +30,7 @@ const sb=document.getElementById('scrollbtn'),lb=sb.querySelector('.lb'),run=sb.
 function fitLabel(){if(!lb)return;lb.style.fontSize='11px';lb.style.fontSize=(11*LABEL_W/lb.offsetHeight).toFixed(2)+'px'}
 function fit(){const k=document.documentElement.clientWidth/1920;sb.style.transform='scale('+k+')';
   // 가운데일 땐 큰 알 그림자(1920×900 기준 y838까지)와 안 겹치게, 낮은 화면에선 바닥 여백만 40 → 최소 10으로 줄임
-  const ki=Math.min(innerWidth/1920,innerHeight/900),room=(innerHeight-838*ki)/k-100;
+  const ki=Math.min(innerWidth/1920,innerHeight/900),room=(innerHeight-838*ki-Math.max(0,innerHeight-900*ki)/2)/k-100;
   sb.style.setProperty('--sbb',sb.classList.contains('mid')?Math.max(10,Math.min(40,room))+'px':'40px')}
 // 첫 화면 상태(intro.js가 <html data-intro>에 적음): top = 가운데, move = 숨김, down = 오른쪽 끝. 다른 페이지엔 없으므로 늘 오른쪽
 function place(){const s=document.documentElement.dataset.intro;if(!s)return;

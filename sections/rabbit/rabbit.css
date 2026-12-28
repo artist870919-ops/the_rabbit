@@ -68,7 +68,8 @@
 #rabbit .mk{display:inline-block;clip-path:inset(-4px -6px -7px)}#rabbit .mk>span{display:inline-block;transform:translateY(135%);transition:transform 1s cubic-bezier(.2,.75,.1,1)}
 #rabbit .tx .mk,#rabbit .tx .mk>span{display:block;white-space:nowrap;text-align-last:justify}#rabbit .tx .mk:last-child>span{text-align-last:left}#rabbit .tx .mk{clip-path:inset(-1px -4px -2px)}
 #rabbit .mk.in>span{transform:none;transition-delay:var(--d)}
-@media(prefers-reduced-motion:reduce){#rabbit .mk>span{transition:none}}
+#rabbit .mk.ch>span{transform:none}#rabbit .ch i{display:inline-block;font-style:normal;transform:translateY(135%) rotate(7deg);transform-origin:0 100%}#rabbit .ch.in i{transform:none;transition:transform .95s cubic-bezier(.2,.75,.1,1) var(--d)}
+@media(prefers-reduced-motion:reduce){#rabbit .mk>span,#rabbit .ch.in i{transition:none}}
 /* 회색 점선 박스: 스크롤하면 위에서 본 토끼가 뛰어 내려가고, 지나온 자리에 점이 하나씩 남음 */
 #rabbit .hopbar{border:0;border-radius:999px;background:none;padding:0;cursor:pointer}
 #rabbit .hopbar .rule .ln{fill:none;stroke:var(--g);stroke-width:1;stroke-dasharray:1 2;vector-effect:non-scaling-stroke}

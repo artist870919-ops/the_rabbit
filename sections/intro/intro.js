@@ -46,7 +46,9 @@ function fit() {
   H0 = Math.max(FH, innerHeight / k);
   frame.style.height = H0 + 'px'; hdr.style.top = H0 + 'px'; hdr.style.height = H0 + 'px';
   world.style.height = 2 * H0 + 'px';
-  world.style.transform = `translate(${-FW * k / 2}px, ${-H0 * k * sc}px) scale(${k})`;
+  // 첫 화면·떨어지는 알·알토끼가 모두 world 안이라 같은 만큼 내려가고, 서로의 위치는 그대로
+  const gap = (H0 - FH) / 2;
+  world.style.transform = `translate(${-FW * k / 2}px, ${(gap - H0 * sc) * k}px) scale(${k})`;
   const r = frame.getBoundingClientRect(); ox = r.left; oy = r.top;
 }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

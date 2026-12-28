@@ -64,15 +64,24 @@ bt.forEach(b=>b.onclick=()=>{pin=b.dataset.l==='ko';hold=!pin;f()});/* 영어를
 sw.addEventListener('mouseenter',()=>{over=true;f()});
 for(const e of [sw,lg])e.addEventListener('mouseleave',v=>{const r=v.relatedTarget;if(r&&(sw.contains(r)||lg.contains(r)))return;over=hold=false;f()})}
 let GR=[];
+/* Born in 1987. Hatched in 2026.: 글자가 하나씩 올라오고, 둘째 줄 연도는 1987에서 2026까지 세어 올라감 */
+let yr=null,ct=0;
+function chars(el){let line=0,n=0;el.setAttribute('role','text');el.setAttribute('aria-label',el.innerText.replace(/\s+/g,' ').trim());
+ (function go(p){[...p.childNodes].forEach(q=>{if(q.nodeName==='BR'){line=1;n=6;return}if(q.nodeType===1)return go(q);if(q.nodeType!==3)return;const f=document.createDocumentFragment();
+  for(const w of q.data.match(/\S+|\s+/g)||[]){if(!w.trim()){f.append(' ');continue}const m=document.createElement('span'),b=document.createElement('span');m.className='mk ch';const y=line&&p.classList.contains('y26');
+   (y?[w]:[...w]).forEach(c=>{const i=document.createElement('i');i.textContent=c;i.style.setProperty('--d',(n++*.032).toFixed(3)+'s');b.append(i);if(y)yr=i});m.append(b);f.append(m)}
+  q.replaceWith(f)})})(el)}
+function count(on){cancelAnimationFrame(ct);if(!yr||RM)return;if(!on){yr.textContent='2026.';return}const s=performance.now()+650;yr.textContent='1987.';
+ const f=now=>{const t=Math.min(1,Math.max(0,(now-s)/1500)),e=t<.5?2*t*t:1-Math.pow(2-2*t,2)/2;yr.textContent=Math.round(1987+39*e)+'.';if(t<1)ct=requestAnimationFrame(f)};ct=requestAnimationFrame(f)}
 function split(){const q=s=>[...sec.querySelectorAll(s)],B=q('.big'),T=q('.ti'),X=q('.tx');
- words(q('.t17')[0],0,.06);words(B[0],0,.12);
+ words(q('.t17')[0],0,.06);chars(B[0]);
  T.forEach((t,i)=>{words(t,0,.08);lines(X[i],.24,.09)});
  GR=[[q('.t17')[0]],[B[0]],[T[0],X[0]],[T[1],X[1]]].map((e,i)=>({top:e[0],first:i<2,big1:i===1,m:e.flatMap(x=>[...x.querySelectorAll('.mk')]),on:false}));GR[0].m.push(q('.lang')[0])}
 function reveal(){const t=RM?1:T0===null?0:(performance.now()-T0)/DUR;
  for(const g of GR){const y=g.top.getBoundingClientRect().top/innerHeight;let on=g.on;
   if(RM)on=true;else if(g.first)on=g.big1?(y<1&&(t>=SHOW||again||secTop()<-40)):(t>=0||again)&&T0!==null;/* 첫 화면 큰 글씨는 버튼과 동시에 */
   else if(y<.85)on=true;else if(y>1)on=false;
-  if(on!==g.on){g.on=on;g.m.forEach(m=>m.classList.toggle('in',on))}}
+  if(on!==g.on){g.on=on;g.m.forEach(m=>m.classList.toggle('in',on));if(g.big1)count(on)}}
  requestAnimationFrame(reveal)}
 /* 섹션 윗변이 화면 50%를 넘으면 굴러오고, 화면 아래로 다시 빠지면 처음으로 되돌려 둠(다음에 또 재생) */
 function start(){if(!ready)return;const y=secTop();if(T0===null){if(y<innerHeight*.5)play()}else if(y>innerHeight){T0=null;again=false;plan.classList.remove('in')}}
