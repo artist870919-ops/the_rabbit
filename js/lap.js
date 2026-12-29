@@ -37,4 +37,9 @@ document.addEventListener('DOMContentLoaded',()=>{const st=document.getElementBy
   [['THE LEAP',956,112],['FIRST HOP',649,225],['STILLNESS',1198,225],['GROUNDING',349,371],['NESTING',1486,371]].forEach(([s,x,t])=>{const e=document.createElement('span');e.className='llb';e.textContent=s;e.setAttribute('aria-hidden','true');e.style.cssText=`left:${x}px;top:${t}px`;ab.insertBefore(e,ab.querySelector('.z'))});
   const e=document.createElement('span');e.className='lsm';e.textContent='Some things take time to hatch.';ab.insertBefore(e,ab.querySelector('.ab-egg'))}
 });
+
+const line=()=>{const q=s=>document.querySelector(s),y=e=>{const p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0';e.append(p);const v=p.getBoundingClientRect().bottom;p.remove();return v};
+ const m=q('.site-nav .m,#menu a');if(!m)return;const y0=y(m);
+ ['.site-nav .logo,#logo','.site-nav .contact,#contact'].forEach(s=>{const e=q(s);if(!e)return;e.style.translate='none';const k=e.getBoundingClientRect().height/e.offsetHeight||1;e.style.translate='0 '+((y0-y(e))/k).toFixed(3)+'px'})};
+addEventListener('resize',()=>requestAnimationFrame(line));addEventListener('DOMContentLoaded',()=>{requestAnimationFrame(line);document.fonts&&document.fonts.ready.then(line)});addEventListener('load',line);
 })();

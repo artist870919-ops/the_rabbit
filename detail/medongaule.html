@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){function f(){if((matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700))location.replace('../m/mobile.html#v3-5-medongaule')}f();addEventListener('resize',f)})();</script>
+<script>(function(){function f(){if((matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width,screen.height)<700||innerWidth<innerHeight&&innerWidth<=1100)))location.replace('../m/mobile.html#medongaule')}f();addEventListener('resize',f)})();</script>
 <title>Web Design · MEDONGAULE GARDEN</title>
 <link rel="icon" href="../img/nav/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/nav/favicon-32.png" sizes="32x32" type="image/png">
@@ -12,11 +12,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lusitana@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
-<link rel="stylesheet" href="detail.css">
+<link rel="stylesheet" href="detail.css?v=1231">
 <style>
 #full .plan{display:none;width:min(1440px,92vw);margin:72px auto 80px}#full .plan img{width:100%;height:auto;aspect-ratio:16/9;margin:0 0 16px}#full.planon .plan{display:block}#full.planon>img{display:none}</style>
-<link rel="stylesheet" href="../css/lap.css"> 
-<script src="../js/lap.js"></script>
+<link rel="stylesheet" href="../css/lap.css?v=1231"> 
+<script src="../js/lap.js?v=1231"></script>
 </head>
 <body data-par="web" data-work="medongaule">
 <div id="band"></div><div id="sbar" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
  <div class="A" id="stats"><div style="left:calc(var(--u)*0)"><b>4</b><span>Screens Designed</span></div><div style="left:calc(var(--u)*220)"><b>3</b><span>Scroll Styles</span></div><div style="left:calc(var(--u)*413)"><b>3 Weeks</b><span>to Launch</span></div></div>
  <figure class="A" id="before"><figcaption><span>Before · 원래 공식 사이트</span></figcaption><div class="bbox"><div class="bstack"><img src="img/medongaule/bf1.jpg" alt="원래 메덩골정원 공식 사이트 화면들: 팝업 카드, 인트로, 한국정원, 소개, 날씨 정보" class="on"><img src="img/medongaule/bf2.jpg" alt=""><img src="img/medongaule/bf3.jpg" alt=""><img src="img/medongaule/bf4.jpg" alt=""><img src="img/medongaule/bf6.jpg" alt=""></div><button type="button" class="bprev" aria-label="이전 화면"><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 1L1 5L5 9"/></svg></button><button type="button" class="bnext" aria-label="다음 화면"><svg viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1L5 5L1 9"/></svg></button><div class="bdots"><button type="button" aria-label="1번째 화면" class="on" aria-current="true"></button><button type="button" aria-label="2번째 화면"></button><button type="button" aria-label="3번째 화면"></button><button type="button" aria-label="4번째 화면"></button><button type="button" aria-label="5번째 화면"></button></div></div></figure>
  <h1 class="A" id="h1">MEDONGAULE GARDEN<br><em>Website Redesign.</em></h1>
- <div class="pv" id="pv"><img id="long" src="img/medongaule/long.jpg" alt="메덩골정원 리디자인 데스크톱 전체 화면"></div>
+ <div class="pv" id="pv"><div id="long" class="roll" role="img" aria-label="메덩골정원 리디자인 데스크톱 전체 화면"><img src="img/medongaule/pv_0.webp" width="1222" height="2000" alt="" fetchpriority="high"><img src="img/medongaule/pv_1.webp" width="1222" height="2000" alt="" fetchpriority="low"><img src="img/medongaule/pv_2.webp" width="1222" height="2000" alt="" fetchpriority="low"><img src="img/medongaule/pv_3.webp" width="1222" height="2000" alt="" fetchpriority="low"><img src="img/medongaule/pv_4.webp" width="1222" height="2000" alt="" fetchpriority="low"><img src="img/medongaule/pv_5.webp" width="1222" height="2000" alt="" fetchpriority="low"><img src="img/medongaule/pv_6.webp" width="1222" height="2000" alt="" fetchpriority="low"></div></div>
 </div></section>
 
 <section id="split"><div class="split">
@@ -60,9 +60,9 @@
   <button class="btn skip" id="sskip" style="margin-top:calc(var(--u)*40)"><span>건너뛰기 →</span></button>
  </div>
  <div class="right">
-  <div class="shot"><img src="img/medongaule/hyundai3.jpg" data-w="img/medongaule/hyundai3.jpg" data-t="img/medongaule/hyundai2.jpg" alt="현대정원 화면"><video class="vid" src="img/medongaule/c1.mp4" muted loop playsinline preload="auto" poster="img/medongaule/hyundai3.jpg"></video></div>
-  <div class="shot"><img src="img/medongaule/korean3.jpg" data-w="img/medongaule/korean3.jpg" data-t="img/medongaule/korean2.jpg" alt="한국정원 화면"><video class="vid" src="img/medongaule/c2.mp4" muted loop playsinline preload="auto" poster="img/medongaule/korean3.jpg"></video></div>
-  <div class="shot"><img src="img/medongaule/arch3.jpg" data-w="img/medongaule/arch3.jpg" data-t="img/medongaule/arch2.jpg" alt="건축물 화면"><video class="vid" src="img/medongaule/c3.mp4" muted loop playsinline preload="auto" poster="img/medongaule/arch3.jpg"></video></div>
+  <div class="shot"><img src="img/medongaule/hyundai3.jpg" data-w="img/medongaule/hyundai3.jpg" data-t="img/medongaule/hyundai2.jpg" alt="현대정원 화면"><video class="vid" src="img/medongaule/c1.mp4" muted loop playsinline preload="none" poster="img/medongaule/hyundai3.jpg"></video></div>
+  <div class="shot"><img src="img/medongaule/korean3.jpg" data-w="img/medongaule/korean3.jpg" data-t="img/medongaule/korean2.jpg" alt="한국정원 화면"><video class="vid" src="img/medongaule/c2.mp4" muted loop playsinline preload="none" poster="img/medongaule/korean3.jpg"></video></div>
+  <div class="shot"><img src="img/medongaule/arch3.jpg" data-w="img/medongaule/arch3.jpg" data-t="img/medongaule/arch2.jpg" alt="건축물 화면"><video class="vid" src="img/medongaule/c3.mp4" muted loop playsinline preload="none" poster="img/medongaule/arch3.jpg"></video></div>
  </div>
 </div></section>
 
@@ -103,7 +103,7 @@
 <div id="nbg"></div>
 
 <div id="full" role="dialog" aria-label="작품 전체 보기"><button class="x" id="closeFull">닫기 ✕</button><img data-src="img/medongaule/long.jpg" alt="메덩골정원 리디자인 데스크톱 전체 화면"><div class="plan"><img data-src="img/medongaule/plan/01.jpg" alt="메덩골정원 리디자인 기획서 1쪽"><img data-src="img/medongaule/plan/02.jpg" alt="메덩골정원 리디자인 기획서 2쪽"><img data-src="img/medongaule/plan/03.jpg" alt="메덩골정원 리디자인 기획서 3쪽"><img data-src="img/medongaule/plan/04.jpg" alt="메덩골정원 리디자인 기획서 4쪽"><img data-src="img/medongaule/plan/05.jpg" alt="메덩골정원 리디자인 기획서 5쪽"><img data-src="img/medongaule/plan/06.jpg" alt="메덩골정원 리디자인 기획서 6쪽"><img data-src="img/medongaule/plan/07.jpg" alt="메덩골정원 리디자인 기획서 7쪽"><img data-src="img/medongaule/plan/08.jpg" alt="메덩골정원 리디자인 기획서 8쪽"><img data-src="img/medongaule/plan/09.jpg" alt="메덩골정원 리디자인 기획서 9쪽"><img data-src="img/medongaule/plan/10.jpg" alt="메덩골정원 리디자인 기획서 10쪽"><img data-src="img/medongaule/plan/11.jpg" alt="메덩골정원 리디자인 기획서 11쪽"><img data-src="img/medongaule/plan/12.jpg" alt="메덩골정원 리디자인 기획서 12쪽"><img data-src="img/medongaule/plan/13.jpg" alt="메덩골정원 리디자인 기획서 13쪽"><img data-src="img/medongaule/plan/14.jpg" alt="메덩골정원 리디자인 기획서 14쪽"><img data-src="img/medongaule/plan/15.jpg" alt="메덩골정원 리디자인 기획서 15쪽"><img data-src="img/medongaule/plan/16.jpg" alt="메덩골정원 리디자인 기획서 16쪽"><img data-src="img/medongaule/plan/17.jpg" alt="메덩골정원 리디자인 기획서 17쪽"><img data-src="img/medongaule/plan/18.jpg" alt="메덩골정원 리디자인 기획서 18쪽"><img data-src="img/medongaule/plan/19.jpg" alt="메덩골정원 리디자인 기획서 19쪽"><img data-src="img/medongaule/plan/20.jpg" alt="메덩골정원 리디자인 기획서 20쪽"><img data-src="img/medongaule/plan/21.jpg" alt="메덩골정원 리디자인 기획서 21쪽"><img data-src="img/medongaule/plan/22.jpg" alt="메덩골정원 리디자인 기획서 22쪽"><img data-src="img/medongaule/plan/23.jpg" alt="메덩골정원 리디자인 기획서 23쪽"></div></div>
-<script src="detail.js"></script>
+<script src="detail.js?v=1231"></script>
 <script>
 /* 기획서 보기: '작품 전체 보기'와 같은 창에 기획서 23장을 세로로 펼침 */
 (()=>{const f=document.getElementById('full');

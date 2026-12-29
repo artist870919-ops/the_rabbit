@@ -89,7 +89,7 @@ const tm=null,i=0;
  const W0=W.map(r=>[...r]),relay=()=>{const on=window.LAP&&S<.923,n=on?LAP.W:W0;G=on?LAP.G:2036;W.forEach((r,i)=>{n[i].forEach((v,j)=>r[j]=v);box(V[i],r);box(Hs[i],r)})};relay();addEventListener('resize',relay);
  const DT=['medongaule','zara','innisfree','hm','dewytree'];Hs.forEach((d,i)=>d.addEventListener('click',()=>{location.href='detail/'+DT[i]+'.html'})); 
  const IT=['<video src="'+PV+'pv_medongaule.mp4" muted loop playsinline preload="none"></video>',
-  '<div class="sc"><img loading="lazy" src="'+PV+'pv_zara.jpg" alt=""></div>',
+  '<div class="sc">'+[900,900,900,900,900,900,3].map((h,k)=>'<img loading="lazy" width="840" height="'+h+'" src="'+PV+'pv_zara_'+k+'.webp" alt="">').join('')+'</div>',
   '<video src="'+PV+'pv_innisfree.mp4" muted loop playsinline preload="none"></video>',
   '<video src="'+PV+'pv_hm.mp4" muted loop playsinline preload="none"></video>',
   '<div class="dw"><img src="'+PV+'pv_dewy_0.jpg" alt=""><img src="'+PV+'pv_dewy_1.jpg" alt=""><img src="'+PV+'pv_dewy_2.jpg" alt=""></div>'];
@@ -100,7 +100,7 @@ const tm=null,i=0;
  let PW=480,PH=270; const TOPROOM=100;window.SW_SIZE=(w,h)=>{PW=w;PH=h;const e=document.getElementById('sw-pw');e.style.width=w+'px';e.style.height=h+'px'};
  let act=-1,tx=0,ty=0,cx=0,cy=0,mv=0,sr=0;
  function clamp(i,x,y){const r=W[i];return[Math.min(Math.max(x-PW/2,r[0]+12),r[0]+r[2]-PW-12),Math.min(Math.max(y-PH/2,r[1]+TOPROOM),r[1]+r[3]-PH-12)]}
- function follow(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;pw.style.left=cx+'px';pw.style.top=cy+'px';if(act>=0)mv=requestAnimationFrame(follow)}
+ function follow(){cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;pw.style.translate=cx+'px '+cy+'px';if(act>=0)mv=requestAnimationFrame(follow)}
  // 안 움직이는 작업: 위에서 아래로 스크롤 → 끝에서 잠깐 → 처음으로, 반복
  function scroll(el){const SP=170,TOP=800,END=1000;let t0=performance.now();
   const f=now=>{const max=Math.max(0,el.offsetHeight-PH),t=now-t0,dur=max/SP*1000;let y=Math.min(max,Math.max(0,(t-TOP)/1000*SP));
@@ -121,12 +121,12 @@ const tm=null,i=0;
    const q=p*1.22;for(let k=0;k<dzR.length;k++){const t=(q-dzR[k])/.22;d[k*4+3]=t<=0?255:t>=1?0:255*(1-t*t*(3-2*t))}  dc.putImageData(dzImg,0,0);if(u<1)dzA=requestAnimationFrame(f)};
   f(t0)}
  function show(i,e){win.style.background=i===4?'':'#B6B6B6';if(i===4)dwbg(0);act=i; items.forEach((it,j)=>it.classList.toggle('on',j===i));
-  const p=pos(e);[tx,ty]=clamp(i,p[0],p[1]);cx=tx;cy=ty;pw.style.left=cx+'px';pw.style.top=cy+'px';
+  const p=pos(e);[tx,ty]=clamp(i,p[0],p[1]);cx=tx;cy=ty;pw.style.translate=cx+'px '+cy+'px';
   pw.classList.add('on');cancelAnimationFrame(mv);mv=requestAnimationFrame(follow);
   cancelAnimationFrame(sr);const v=items[i].querySelector('video');
-  if(v){try{v.currentTime=0}catch(_){}v.play().catch(()=>{})}else scroll(items[i].firstElementChild)}
+  if(v){v.play().catch(()=>{})}else scroll(items[i].firstElementChild)}
  function hide(i){if(act!==i)return;act=-1;pw.classList.remove('on');cancelAnimationFrame(sr);
-  const v=items[i].querySelector('video');setTimeout(()=>{if(act!==i&&v)v.pause()},350)}
+  const v=items[i].querySelector('video');setTimeout(()=>{if(act!==i&&v){v.pause();v.currentTime=0}},350)}
  function pos(e){const b=st.getBoundingClientRect();return[(e.clientX-b.left)/S,(e.clientY-b.top)/S]}
  const L=[...document.querySelectorAll('#sw-idx li')];
  let DIM=true;window.setDIM=v=>DIM=v; // 사진 호버 때 다른 사진: false 같은 밝기(기본) / true 어둡게(목차 호버는 그대로 어둡게)

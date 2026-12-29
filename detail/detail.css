@@ -87,6 +87,7 @@ h1{left:calc(var(--u)*1090);top:calc(var(--u)*190);font:400 calc(var(--u)*66)/.9
 h1 em{font-style:normal;color:var(--b)}
 .pv{position:absolute;overflow:hidden;background:#111}
 .pv img{position:absolute;left:0;top:0;width:100%;display:block;will-change:transform}
+.pv .roll{position:absolute;left:0;top:0;width:100%;will-change:transform}.pv .roll img{position:static;height:auto;will-change:auto}
 .pv .chip{position:absolute;left:calc(var(--u)*14);bottom:calc(var(--u)*12);font:calc(var(--u)*14) 'IBM Plex Mono';color:#fff;border:1px solid rgba(255,255,255,.6);padding:calc(var(--u)*4) calc(var(--u)*7);letter-spacing:.04em}
 /* split */
 #split{position:relative;height:calc(100vh * 3.4)}

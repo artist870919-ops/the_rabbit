@@ -2,17 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hatched by Jihyun</title>
 <link rel="icon" href="../img/nav/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../img/nav/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/nav/apple-touch-icon.png">
-<script>(function(){function f(){if(!(matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700))location.replace('../index.html')}f();addEventListener('resize',f)})();</script>
+<script>(function(){function f(){if(!(matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width,screen.height)<700||innerWidth<innerHeight&&innerWidth<=1100)))location.replace('../'+({'#rabbit':'rabbit.html','#gallery':'index.html#works','#medongaule':'detail/medongaule.html','#zara':'detail/zara.html','#dewytree':'detail/dewytree.html','#hm':'detail/hm.html','#innisfree':'detail/innisfree.html'}[location.hash]||'index.html'+(window.atGal&&atGal()?'#works':'')))}f();addEventListener('resize',f)})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Lusitana:wght@400;700&display=swap">
 <link rel="stylesheet" href="../css/pretendard.css">
-<link rel="stylesheet" href="main.css?v=1230">
-<link rel="stylesheet" href="foot.css?v=1230">
-<link rel="stylesheet" href="rabbit.css?v=1230">
+<link rel="stylesheet" href="main.css?v=1231">
+<link rel="stylesheet" href="foot.css?v=1231">
+<link rel="stylesheet" href="rabbit.css?v=1231">
 </head>
 <body>
 <header class="bar">
@@ -56,10 +56,10 @@
   </ul>
 </nav>
 <p id="toast" role="status"></p>
-<script src="parts.js?v=1230"></script>
-<script src="one.js?v=1230"></script>
-<script src="rabbit.js?v=1230"></script>
-<script src="foot.js?v=1230"></script>
-<script src="main.js?v=1230"></script>
+<script src="parts.js?v=1231"></script>
+<script src="one.js?v=1231"></script>
+<script src="rabbit.js?v=1231"></script>
+<script src="foot.js?v=1231"></script>
+<script src="main.js?v=1231"></script>
 </body>
 </html>

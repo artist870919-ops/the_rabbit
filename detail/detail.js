@@ -3,8 +3,16 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s);
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const pv=$('#pv'),long=$('#long'),hero=$('#hero');
+// 미리보기: 브라우저가 따로 움직이게 해서(WAAPI) 다른 일이 있어도 끊기지 않음. 속도는 1920 기준 초당 240px. 호버하면 멈춤
+let rk='',roll=null;
+const rollFit=()=>{const d=Math.max(1,long.offsetHeight-pv.offsetHeight),T=1000+d/(240*innerWidth/1920)*1000+1200,q=roll.currentTime!=null?(roll.currentTime/roll._T)%1:0;
+ roll.effect.setKeyframes([{transform:'translateY(0)',offset:0},{transform:'translateY(0)',offset:1000/T},{transform:`translateY(${-d}px)`,offset:1-1200/T},{transform:`translateY(${-d}px)`,offset:1}]);
+ roll.effect.updateTiming({duration:T});roll._T=T;roll.currentTime=q*T};
+if(long.classList.contains('roll')&&!RM)roll=long.animate([{transform:'translateY(0)'},{transform:'translateY(0)'}],{duration:1000,iterations:Infinity}),roll._T=1000;
+// 아래쪽 영상은 미리보기가 먼저 다 뜬 뒤에 받음
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('video.vid').forEach(v=>{v.preload='auto'}),1200));
 let off=0,paused=false,last=performance.now();
-pv.addEventListener('mouseenter',()=>{paused=true;if(long.tagName==='VIDEO')long.pause()});pv.addEventListener('mouseleave',()=>{paused=false;if(long.tagName==='VIDEO'&&!RM)long.play().catch(()=>{})});
+pv.addEventListener('mouseenter',()=>{paused=true;if(roll)roll.pause();if(long.tagName==='VIDEO')long.pause()});pv.addEventListener('mouseleave',()=>{paused=false;if(roll)roll.play();if(long.tagName==='VIDEO'&&!RM)long.play().catch(()=>{})});
 const shots=[...document.querySelectorAll('.shot')],lis=[...document.querySelectorAll('#memo li')];
 const RS=[...document.querySelectorAll('#track .slide')].map(s=>[s.dataset.lab,s.dataset.b,s.dataset.s]);
 const S=(el,o)=>{for(const k in o)el.style[k]=o[k]};
@@ -84,7 +92,7 @@ function f(now){
  $('#prog').style.opacity=1-nq;
  {const bf=$('#before');if(bf){const o=clamp((t-.7)*3.3)*ex;bf.style.opacity=o;bf.style.pointerEvents=o>.5?'auto':'none'}}
  // 미리보기 저절로 흐름, 호버 멈춤
- if(long.tagName==='IMG'&&!RM&&!paused&&long.naturalHeight){const ih=long.offsetHeight,bh=pv.offsetHeight;off+=dt/1000*150/22001;if(off*ih>ih-bh+ih*.01)off=0;long.style.transform=`translateY(${-Math.min(off*ih,ih-bh)}px)`;}
+ if(roll){const k=pv.style.width+pv.style.height;if(k!==rk){rk=k;rollFit()}}
  // 나눈 판: 스크롤이 단계(01·02·03)를 정하고, 화면은 그 단계 자리(y192)로 부드럽게 착 붙음. 왼쪽 글도 같은 순간 바뀜
  const sp=$('#split'),sr=sp.getBoundingClientRect(),sq=clamp(-sr.top/(sp.offsetHeight-vh)),N=shots.length;
  const best=Math.min(N-1,Math.floor(sq*N));sCur=RM?best:sCur+(best-sCur)*Math.min(1,dt/1000*7);if(Math.abs(best-sCur)<.001)sCur=best;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(/^#(rabbit|about)$/.test(location.hash))location.replace('rabbit.html')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>(function(){function f(){if((matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700))location.replace('m/mobile.html'+({'#works':'#v3-4','#footer':'#v3-6','#rabbit':'#v3-7','#about':'#v3-8'}[location.hash]||''))}f();addEventListener('resize',f)})();</script>
+<script>(function(){function f(){if((matchMedia('(max-width:767px)').matches||matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width,screen.height)<700||innerWidth<innerHeight&&innerWidth<=1100)))location.replace('m/mobile.html'+({'#works':'#gallery','#footer':'#v3-6','#rabbit':'#rabbit','#about':'#v3-8'}[location.hash]||''))}f();addEventListener('resize',f)})();</script>
 <title>Hatched by Jihyun</title>
 <link rel="icon" href="img/nav/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/nav/favicon-32.png" sizes="32x32" type="image/png">
@@ -17,10 +17,10 @@
 <link rel="stylesheet" href="css/nav01.css">
 <link rel="stylesheet" href="sections/intro/intro.css">
 <link rel="stylesheet" href="sections/header01/header01.css">
-<link rel="stylesheet" href="sections/works/works.css">
+<link rel="stylesheet" href="sections/works/works.css?v=1231">
 <link rel="stylesheet" href="sections/footer/footer.css">
-<link rel="stylesheet" href="css/lap.css"> 
-<script src="js/lap.js"></script>
+<link rel="stylesheet" href="css/lap.css?v=1231"> 
+<script src="js/lap.js?v=1231"></script>
 </head>
 <body>
 
@@ -115,7 +115,7 @@ a set of banners and a team film.</span></p>
 <script src="sections/intro/intro.js"></script>
 <script src="sections/header01/header01-data.js"></script>
 <script src="sections/header01/header01.js"></script>
-<script src="sections/works/works.js"></script>
+<script src="sections/works/works.js?v=1231"></script>
 <script src="sections/footer/footer.js"></script>
 <script src="js/scroll-btn.js"></script>
 <script src="js/sbar.js"></script>
