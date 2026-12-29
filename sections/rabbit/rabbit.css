@@ -33,7 +33,7 @@
 #rabbit .en .c{--cw:155px;--ch:50px}#rabbit .kr .c{--cw:117px;--ch:40px}
 #rabbit .pb{position:relative;white-space:pre}#rabbit .nw{white-space:nowrap}
 #rabbit .pbox{position:absolute;left:50%;top:5px;width:23.3px;height:29px;margin-left:-11.65px;background:url(../../img/rabbit/egg_ivory.png) center/contain no-repeat}
-#rabbit img[src$="hatch12.png"],#rabbit #draw{border-radius:4px}
+#rabbit img[src*="hatch12"],#rabbit #draw{border-radius:4px}
 /* 괄호 속 알: 안에서 두 번 건드리는 것처럼 바닥을 축으로 살짝 흔들리고 쉼(3.4초마다) */
 #rabbit .en .pbox{top:10.6px}#rabbit .kr .pbox{top:6.4px}/* 알: 괄호의 세로 한가운데(실제 획 기준으로 잼) */
 #rabbit .pbox{transform-origin:50% 88%;animation:egg 3.4s ease-in-out infinite}

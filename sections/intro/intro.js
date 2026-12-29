@@ -115,7 +115,7 @@ const fromEgg = d => d.replace(/^M ([\d.]+) ([\d.]+)/, (m, x, y) => `M ${rk(+x, 
 const SPD = .7;
 const seq = [1,2,3,4,5,6,7,8,9,10,11,12];
 const dur = [300,250,290,130,240,200,280,150,320,300,300,0].map(d => Math.round(d * SPD));
-const pics = seq.map(n => { const im = new Image(); im.src = IMG + 'hatch_' + String(n).padStart(2, '0') + '.png'; im.alt = ''; rab.appendChild(im); return im; });
+const pics = seq.map(n => { const im = new Image(); im.src = IMG + 'hatch_' + String(n).padStart(2, '0') + '.webp'; im.alt = ''; rab.appendChild(im); return im; });
 const imgs = seq.map(n => pics[n - 1]);
 const P1 = 'M 959 657.6 C 962.5 645.1 971.8 616.8 981 603.6 C 992.5 587.1 1008.56 557.99 1023 539.6 C 1034 525.6 1057.5 499.77 1067 489.6';
 const P2 = 'M 961.5 654.6 C 988 606.44 1130.2 505.71 1487 488.1';
@@ -319,14 +319,14 @@ function render(s) {
 // 로딩 중 알이 떨릴 때마다(3.4초마다) 두 번씩 '툭, 툭' 길어져 세 번째 떨림에 완성 → 그대로 떨어짐
 const crks = document.querySelectorAll('.crk');
 let crackLv = 0; const crackT = []; const NC = 12;
-function setCrack(n) { crackLv = n; crks.forEach(c => { c.src = IMG + 'crack_' + Math.max(1, n) + '.png'; c.style.opacity = n ? .6 : 0; }); }
+function setCrack(n) { crackLv = n; crks.forEach(c => { c.src = IMG + 'crack_' + Math.max(1, n) + '.webp'; c.style.opacity = n ? .6 : 0; }); }
 function crackFinish() {
   crOn = false;
   if (crackLv >= NC) return;
   crackT.forEach(clearTimeout); crackT.length = 0;
   for (let n = crackLv + 1, i = 0; n <= NC; n++, i++) crackT.push(setTimeout(() => setCrack(n), i * 60));
 }
-for (let n = 1; n <= NC; n++) { const im = new Image(); im.src = IMG + 'crack_' + n + '.png'; }
+for (let n = 1; n <= NC; n++) { const im = new Image(); im.src = IMG + 'crack_' + n + '.webp'; }
 // 알 떨림(3.4초마다, 40%부터)에 맞춰 떨림 한 번에 4번 '툭툭툭툭' 금이 길어짐 → 3번째 떨림에 완성
 // 화면에 실제로 그려지는 시간만 셈(requestAnimationFrame): 탭·미리보기가 안 보이는 동안엔 멈춰 있다가, 보이기 시작하면 0.6초 뒤 시작
 // 시작 대기도 0.6→0.2초. 등장 시작부터 금 완성까지 약 4.4초 → 약 2.5초

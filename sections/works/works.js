@@ -1,12 +1,14 @@
 /* Hatched by Jihyun · Selected Works 목록과 미리보기 */
+/* 첫 화면을 먼저 띄우고, 이 섹션 그림은 그다음에 */
+const LATER=f=>document.readyState==="complete"?f():addEventListener("load",()=>setTimeout(f,200),{once:true});
 const RB='img/works/rabbit/', PV='img/works/preview/';
 
 {
-const I={"flop_01o":"","flop_01":"","back_01":RB+"back_01.png","back_02":RB+"back_02.png","back_03":RB+"back_03.png","back_04":RB+"back_04.png","back_05":RB+"back_05.png","back_06":RB+"back_06.png","back_07":RB+"back_07.png","back_08":RB+"back_08.png","run_01":RB+"run_01.png","run_02":RB+"run_02.png","run_03":RB+"run_03.png","run_04":RB+"run_04.png","run_05":RB+"run_05.png","run_06":RB+"run_06.png","run_07":RB+"run_07.png","run_08":RB+"run_08.png","run_09":RB+"run_09.png","run_10":RB+"run_10.png","look_01":RB+"look_01.png","look_02":RB+"look_02.png","look_03":RB+"look_03.png","look_04":RB+"look_04.png","look_05":RB+"look_05.png","look_06":RB+"look_06.png","look_07":RB+"look_07.png","look_08":RB+"look_08.png","look_09":RB+"look_09.png","look_10":RB+"look_10.png"},M={"flop":[0,0,0,0],"run": [167.0, 173.9, 95.6, 176.5], "look": [134.6, 173.4, 63.8, 178.3]},BB=[278.5, 472.0, 471.1, 130.4];
+const I={"flop_01o":"","flop_01":"","back_01":RB+"back_01.webp","back_02":RB+"back_02.webp","back_03":RB+"back_03.webp","back_04":RB+"back_04.webp","back_05":RB+"back_05.webp","back_06":RB+"back_06.webp","back_07":RB+"back_07.webp","back_08":RB+"back_08.webp","run_01":RB+"run_01.webp","run_02":RB+"run_02.webp","run_03":RB+"run_03.webp","run_04":RB+"run_04.webp","run_05":RB+"run_05.webp","run_06":RB+"run_06.webp","run_07":RB+"run_07.webp","run_08":RB+"run_08.webp","run_09":RB+"run_09.webp","run_10":RB+"run_10.webp","look_01":RB+"look_01.png","look_02":RB+"look_02.png","look_03":RB+"look_03.png","look_04":RB+"look_04.png","look_05":RB+"look_05.png","look_06":RB+"look_06.png","look_07":RB+"look_07.png","look_08":RB+"look_08.png","look_09":RB+"look_09.png","look_10":RB+"look_10.png"},M={"flop":[0,0,0,0],"run": [167.0, 173.9, 95.6, 176.5], "look": [134.6, 173.4, 63.8, 178.3]},BB=[278.5, 472.0, 471.1, 130.4];
 const sec=document.getElementById('works'),st=document.getElementById('sw-st'),wrap=document.getElementById('sw-wrap');
 const secTop=()=>sec.getBoundingClientRect().top+scrollY;   // 한 페이지 안에서 이 섹션의 위치
 let S=1;const fit=()=>{S=document.documentElement.clientWidth/1920;st.style.transform=`scale(${S})`;wrap.style.height=(window.LAP&&S<.923?LAP.H:2962)*S+'px' };fit();addEventListener('resize',fit);
-Object.values(I).forEach(src=>{const im=new Image();im.src=src});
+LATER(()=>Object.values(I).forEach(src=>{if(src){const im=new Image();im.src=src}}));
 // back rabbit
 const bk=document.getElementById('sw-bk');{bk.style.width='108px';bk.style.height='183px';bk.style.left='529px';bk.style.top='934px'}
 let bq=[];const bset=n=>bk.src=I['back_'+n];bset('01');
@@ -86,13 +88,14 @@ const tm=null,i=0;
  const Hs=W.map(r=>{const d=document.createElement('div');d.className='hit';box(d,r);pvs.appendChild(d);return d});
  const W0=W.map(r=>[...r]),relay=()=>{const on=window.LAP&&S<.923,n=on?LAP.W:W0;G=on?LAP.G:2036;W.forEach((r,i)=>{n[i].forEach((v,j)=>r[j]=v);box(V[i],r);box(Hs[i],r)})};relay();addEventListener('resize',relay);
  const DT=['medongaule','zara','innisfree','hm','dewytree'];Hs.forEach((d,i)=>d.addEventListener('click',()=>{location.href='detail/'+DT[i]+'.html'})); 
- const IT=['<video src="'+PV+'pv_medongaule.mp4" muted loop playsinline preload="auto"></video>',
-  '<div class="sc"><img src="'+PV+'pv_zara.jpg" alt=""></div>',
-  '<video src="'+PV+'pv_innisfree.mp4" muted loop playsinline preload="auto"></video>',
-  '<video src="'+PV+'pv_hm.mp4" muted loop playsinline preload="auto"></video>',
+ const IT=['<video src="'+PV+'pv_medongaule.mp4" muted loop playsinline preload="none"></video>',
+  '<div class="sc"><img loading="lazy" src="'+PV+'pv_zara.jpg" alt=""></div>',
+  '<video src="'+PV+'pv_innisfree.mp4" muted loop playsinline preload="none"></video>',
+  '<video src="'+PV+'pv_hm.mp4" muted loop playsinline preload="none"></video>',
   '<div class="dw"><img src="'+PV+'pv_dewy_0.jpg" alt=""><img src="'+PV+'pv_dewy_1.jpg" alt=""><img src="'+PV+'pv_dewy_2.jpg" alt=""></div>'];
  const pw=document.createElement('div');pw.id='sw-pw';
  pw.innerHTML='<img class="pk" src="'+PV+'peek_back.png" alt=""><div class="win">'+IT.map(h=>'<div class="it">'+h+'</div>').join('')+'</div><img class="pk" src="'+PV+'peek_front.png" alt="">';
+ {const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();pw.querySelectorAll('video').forEach(v=>{v.preload='auto';v.load()});pw.querySelectorAll('img').forEach(m=>m.loading='eager')},{rootMargin:'60% 0px'});o.observe(sec)}
  pvs.appendChild(pw);const items=[...pw.querySelectorAll('.it')];
  let PW=480,PH=270; const TOPROOM=100;window.SW_SIZE=(w,h)=>{PW=w;PH=h;const e=document.getElementById('sw-pw');e.style.width=w+'px';e.style.height=h+'px'};
  let act=-1,tx=0,ty=0,cx=0,cy=0,mv=0,sr=0;
@@ -129,7 +132,7 @@ const tm=null,i=0;
  let DIM=true;window.setDIM=v=>DIM=v; // 사진 호버 때 다른 사진: false 같은 밝기(기본) / true 어둡게(목차 호버는 그대로 어둡게)
  // 뒷모습 토끼 고개: 지금 그림에서 이어서 한 장씩(처음부터 다시 재생 X). 방향을 바꿀 땐 고개를 01(가운데)까지 내린 다음 뒤집고 다시 올림
  const bk=document.getElementById('sw-bk'),FR=['01','02','03','04','05','06','07','08'];let tq=0,flipped=false;
- Object.keys(I).filter(k=>k.startsWith('back_')).forEach(k=>{const m=new Image();m.src=I[k];if(m.decode)m.decode().catch(()=>{})});
+ LATER(()=>Object.keys(I).filter(k=>k.startsWith('back_')).forEach(k=>{const m=new Image();m.src=I[k];if(m.decode)m.decode().catch(()=>{})}));
  function curIdx(){const s=bk.getAttribute('src');const k=FR.findIndex(n=>I['back_'+n]===s);return k<0?0:k}
  bk.style.transformOrigin='46.86% 50%'; // 엉덩이(몸통) 가운데 = 그림 가로 261/557 → 뒤집어도 엉덩이 자리 그대로
  function face(left){flipped=left;bk.style.transform=left?'scaleX(-1)':''}
@@ -151,7 +154,7 @@ const tm=null,i=0;
 }
 
 {
-const GR=[...Array(10)].map((_,i)=>RB+'groom_'+String(i+1).padStart(2,'0')+'.png'),gr=document.getElementById('sw-gr');GR.forEach(u=>{const i=new Image();i.src=u});
+const GR=[...Array(10)].map((_,i)=>RB+'groom_'+String(i+1).padStart(2,'0')+'.webp'),gr=document.getElementById('sw-gr');LATER(()=>GR.forEach(u=>{const i=new Image();i.src=u}));
 const H=[400,260,420,320,520,320,520,420,260,1100];let gi=0,gt=null;gr.src=GR[0];
 const gstep=()=>{gr.src=GR[gi];const ms=H[gi];gi=(gi+1)%10;gt=setTimeout(gstep,ms)};
 new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&gt===null){gi=0;gstep()}else if(!v&&gt!==null){clearTimeout(gt);gt=null}},{threshold:.5}).observe(gr);}
